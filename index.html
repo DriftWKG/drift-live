@@ -61,7 +61,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .sgn{font-size:12.5px;color:var(--mute);text-align:right}
 .sig em.g{color:#22c55e}.sig em.y{color:#facc15}.sig em.r{color:#ef4444}
 .wrap{position:relative;margin-top:10px}
-.chart{height:clamp(180px,30vh,280px);background:var(--tile);border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.chart{touch-action:pan-y;cursor:grab;height:clamp(180px,30vh,280px);background:var(--tile);border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .chart::-webkit-scrollbar{display:none}
 .chart svg{display:block}
 .lt1lab{position:absolute;right:10px;font-size:11px;font-weight:600;pointer-events:none;background:var(--tile);padding:0 3px;border-radius:3px}
@@ -222,11 +222,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <dt>Watts @ LT1</dt><dd>Average power after the warm-up while lactate was at or under LT1. If it climbs ride to ride, you are getting fitter.</dd>
     <dt>EF</dt><dd>Watts per heartbeat. Drift compares the two halves after the warm-up, from 10 minutes in.</dd>
     <dt>VO2 cost</dt><dd>Oxygen your 30-second power costs, from watts and weight: the same formula the Lab uses.</dd>
-    <dt>Chart</dt><dd>Power, heart rate and lactate share one line: your average power, your heart-rate limit and LT1. Swipe left to look back; the numbers then show that moment and the clock turns grey. Swipe right or tap Live to return.</dd>
+    <dt>Chart</dt><dd>Power, heart rate and lactate share one line: your average power, your heart-rate limit and LT1. Slide it to look back: the numbers show the moment at the right edge, and the clock turns grey. Tap anywhere on the chart to see that exact moment (a dotted line marks it). Tap Live to return.</dd>
     <dt>Fuel</dt><dd>The countdown by the clock beeps and tells you how many grams to take.</dd>
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.20</b> The chart slides with your finger everywhere, including inside other apps; tap it to see any moment; an opened file is at least two screens wide.</li>
     <li><b>0.19</b> Open file: load any finished .fit (watch, Rouvy, Drift Live) or Drift Live .json and see all its numbers, alpha 1 and lactate worked out from the beats, with the chart to swipe back through. Hike has its own limit and LT1.</li>
     <li><b>0.18</b> Ride or Hike: on a hike, GPS pace, grade-adjusted pace, distance, grade and climb, with effort from the Lab's walking model; the .fit gets the GPS track and the right sport. Drop-out alarm for the strap, the Kickr and the GPS.</li>
     <li><b>0.17</b> The lactate light is now a coloured frame around the whole screen. Breathing rate from your beats (checked against your Forerunner: within about 2 breaths a minute). Every raw sensor packet saved with its time; strap and trainer battery shown when low; connection drop-outs logged; α1, lactate and artifacts added to the .fit; true medians in the beat filter.</li>
@@ -476,12 +477,14 @@ function tick() {
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const lastN = (a, n) => mean(a.slice(-n));
 let follow = true;   // true: the chart sits at the right edge and the tiles show live numbers
-function render() { draw(); tiles(follow ? ride.t : viewT()); }
-function viewT() { const el = $('chart'), W = el.clientWidth; return Math.max(1, Math.min(ride.t, Math.round((el.scrollLeft + W - 8) / (W - 16) * 1200))); }
+let pick = null;   // a moment tapped on the chart (seconds), shown until the chart moves or Live is tapped
+function render() { draw(); tiles(follow ? ride.t : pick != null ? pick : viewT()); }
+const spanOf = r => r.review ? Math.max(300, Math.min(1200, Math.round(r.t / 2))) : 1200;   /* seconds per screen width: 20 min live; an opened file is at least two screens wide so there is always room to slide */
+function viewT() { const el = $('chart'), W = el.clientWidth; return Math.max(1, Math.min(ride.t, Math.round((el.scrollLeft + W - 8) / (W - 16) * spanOf(ride)))); }
 function tiles(t) {
   const r = ride, mm = Math.floor(t / 60), hh = Math.floor(mm / 60), past = t < r.t;
   $('clock').textContent = (hh ? hh + ':' + String(mm % 60).padStart(2, '0') : mm) + ':' + String(t % 60).padStart(2, '0');
-  $('clock').classList.toggle('past', past); $('live').hidden = !past;
+  $('clock').classList.toggle('past', past); $('live').hidden = !past; $('live').textContent = r.review ? 'End ▶' : 'Live ▶';
   const P = r.p.slice(0, t), H = r.h.slice(0, t).filter(v => v > 0);
   const FT1 = foot() && r.sp, md = r.mode;
   if (FT1) {   // on foot: 30-s pace, grade-adjusted pace, distance, moving average pace
@@ -536,7 +539,7 @@ function tiles(t) {
   else { $('vo').textContent = '–'; $('vod').textContent = 'ml/kg/min'; }
 }
 function draw() {   // the whole ride, 20 minutes per screen width; the box scrolls sideways
-  const el = $('chart'), W = el.clientWidth, Hh = el.clientHeight, r = ride, t = r.t, span = 20 * 60;
+  const el = $('chart'), W = el.clientWidth, Hh = el.clientHeight, r = ride, t = r.t, span = spanOf(r);
   const FW = Math.max(W, 16 + t / span * (W - 16)), top = 10, bot = 20, X = s => 8 + s / span * (W - 16);
   const after = r.p.slice(Math.min(r.p.length, S.warm * 60)), pa = after.length > 60 ? mean(after) : (mean(r.p) || 200);
   const maxL = Math.max(LT1() + 1.2, ...r.lac.map(q => q[1] + 0.25)), up = maxL - LT1(), dn = LT1() - 1, f = dn / (dn + up), yl = top + (Hh - top - bot) * (1 - f);
@@ -554,12 +557,22 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   let pp = '', hp = '', run = 0; const cs = [0]; for (const v of r.p) cs.push(cs[cs.length - 1] + v);
   for (let s = 0; s < t; s += 5) { const a = Math.max(0, s - 29), p = (cs[s + 1] - cs[a]) / (s + 1 - a); pp += X(s).toFixed(1) + ',' + yP(p).toFixed(1) + ' '; if (r.h[s]) hp += X(s).toFixed(1) + ',' + yH(r.h[s]).toFixed(1) + ' '; }
   g += `<polyline fill="none" stroke="var(--pw)" stroke-width="1.6" points="${pp}"/><polyline fill="none" stroke="var(--hr)" stroke-width="1.8" points="${hp}"/>`;
+  if (pick != null && !follow) g += `<line x1="${X(pick)}" x2="${X(pick)}" y1="${top}" y2="${Hh - bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const sv = $('svg'); sv.setAttribute('width', FW); sv.setAttribute('height', Hh); sv.setAttribute('viewBox', `0 0 ${FW} ${Hh}`); sv.innerHTML = g;
   $('lt1lab').style.top = (yl - 18) + 'px';
   if (follow) el.scrollLeft = el.scrollWidth;
 }
-$('chart').addEventListener('scroll', () => { if (!ride) return; const el = $('chart'); follow = el.scrollLeft + el.clientWidth >= el.scrollWidth - 6; tiles(follow ? ride.t : viewT()); }, { passive: true });
-$('live').onclick = () => { follow = true; if (ride) render(); };
+{ // slide the chart with a finger or mouse ourselves, so it works even where the app around the page would take a sideways swipe
+  const el = $('chart'); let dn = null;
+  el.addEventListener('pointerdown', e => { dn = { x: e.clientX, s: el.scrollLeft, id: e.pointerId }; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
+  el.addEventListener('pointermove', e => { if (!dn || e.pointerId !== dn.id) return; if (Math.abs(e.clientX - dn.x) >= 8) pick = null; el.scrollLeft = dn.s - (e.clientX - dn.x); });
+  el.addEventListener('pointerup', e => { if (dn && Math.abs(e.clientX - dn.x) < 8 && ride && ride.t > 0) {   // a tap: show that moment
+      const W = el.clientWidth, x = el.scrollLeft + e.clientX - el.getBoundingClientRect().left; pick = Math.max(1, Math.min(ride.t, Math.round((x - 8) / (W - 16) * spanOf(ride)))); follow = false; draw(); tiles(pick); }
+    dn = null; });
+  el.addEventListener('pointercancel', () => { dn = null; });
+}
+$('chart').addEventListener('scroll', () => { if (!ride) return; const el = $('chart'); follow = el.scrollLeft + el.clientWidth >= el.scrollWidth - 6; if (follow) pick = null; tiles(follow ? ride.t : pick != null ? pick : viewT()); }, { passive: true });
+$('live').onclick = () => { follow = true; pick = null; if (ride) render(); };
 
 // ---- stoplight: green safely under LT1, yellow close under it, red over it; a cue when the light changes and holds 15 s (none in the warm-up)
 // load multiplier from estimated lactate: easy green 0.6x rising to 1.0x where yellow starts, yellow 1.0-1.25x,
