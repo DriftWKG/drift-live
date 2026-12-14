@@ -216,21 +216,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <dt>Open file</dt><dd>Opens a finished outing: a .fit from your watch, Rouvy or Drift Live, or Drift Live's .json. Every tile and the chart fill in as if it were live, with alpha 1, lactate, signal and breathing worked out from the beats with the same maths (it needs a file with beat-to-beat data: Log HRV on the watch). Swipe the chart to look back. Start begins a new outing.</dd>
     <dt>Ride or Hike</dt><dd>Pick what you're doing before you start. On a hike the phone's GPS gives pace per mile, grade-adjusted pace (the flat pace that costs the same), distance, grade and climb. The hike has its own heart-rate limit and LT1 in Settings (the same as the bike to start). Effort comes from the Lab's own walking model and is turned into bike-equivalent watts, so load, EF, VO2 cost and the chart work just as on the bike. Pace @ LT1 is your grade-adjusted pace while green. Keep this screen on: Chrome pauses GPS when the screen goes off.</dd>
     <dt>Drop-out alarm</dt><dd>If the strap goes quiet for 6 seconds, or the Kickr for 20 seconds or the GPS for 15, the frame flashes, you hear low beeps and a voice says what was lost, so you can fix it before much data is missed. When it comes back you hear that too. Every drop-out is logged in the saved data.</dd>
-    <dt>Coloured frame</dt><dd>The border around the screen is your DFA alpha 1 light, visible from the corner of your eye. Green: alpha 1 above 0.75, under LT1. Orange: 0.75 to 0.70, at LT1. Red: under 0.70, over LT1. Both points can be changed in Settings. After the warm-up a change that holds 15 seconds is announced: one high beep for green, two for orange, three low for red, then a voice.</dd>
-    \1Load starts as TSS from your power and FTP (an hour at FTP is 100), then each second is weighted by alpha 1: 0.6× at 1.0 and above, rising to 1.0× at 0.75 (LT1), 1.0–1.25× in orange, a jump to 1.5× in red, and 0.5× more for every mmol of estimated lactate beyond that, up to 3×. \2 is the multiplier right now. The arrow points to the estimated time until fully recovered, 0.2 hours per load point: a rule of thumb for now, to be tuned against your waking heart rate. Without beat data the load uses intensity alone.</dd>
+    <dt>Coloured frame</dt><dd>The border around the screen is your DFA alpha 1 light, visible from the corner of your eye. Green: alpha 1 above 0.75, under LT1. Orange: 0.75 to 0.70, near LT1. Red: under 0.70, past LT1 (your LT1 is 0.70). Both points can be changed in Settings. After the warm-up a change that holds 15 seconds is announced: one high beep for green, two for orange, three low for red, then a voice.</dd>
+    \1Load starts as TSS from your power and FTP (an hour at FTP is 100), then each second is weighted by alpha 1: 0.6× at 1.0 and above, rising to 1.0× at 0.75, 1.0–1.25× in orange, a jump to 1.5× in red, and 0.5× more for every mmol of estimated lactate beyond that, up to 3×. \2 is the multiplier right now. The arrow points to the estimated time until fully recovered, 0.2 hours per load point: a rule of thumb for now, to be tuned against your waking heart rate. Without beat data the load uses intensity alone.</dd>
     <dt>Power</dt><dd>3-second power large; average for the ride, 10 and 30 seconds underneath.</dd>
     <dt>Heart rate</dt><dd>Beats against your limit, the ride average, and signal. Signal counts artifacts, beats the strap missed, doubled or mistimed: now (last minute) and for the whole ride. 0% is perfect, under 1% good, up to 5% fair; over 5% switches the lactate estimate off and you hear a warning.</dd>
     <dt>Breathing</dt><dd>Breaths a minute, read from the tiny rise and fall of your heart rate with each breath (median of the last 90 seconds). Needs a clean signal; shows – until it has a minute of beats.</dd>
-    <dt>Alpha 1 · lactate</dt><dd>DFA alpha 1 from the last 2 minutes of beats, averaged over 3 minutes: the big number. Near 1.0 or above is easy; it falls as you work harder. The estimated lactate in brackets follows from it: 1.0 = 1.2 mmol, 0.75 = your LT1 (2.1), 0.5 = 4.0. Good to about ±1 mmol.</dd>
+    <dt>Alpha 1 · lactate</dt><dd>DFA alpha 1 from the last 2 minutes of beats, averaged over 3 minutes: the big number. Near 1.0 or above is easy; it falls as you work harder. The estimated lactate in brackets follows from it: 1.0 = 1.2 mmol, 0.70 = your LT1 (2.1), 0.5 = 4.0. Good to about ±1 mmol.</dd>
     \1orange and red\2orange and red is the extra recovery that time has cost you, compared with riding the same watts at the top of green (1.0×).</dd>
-    <dt>Watts @ LT1</dt><dd>Average power after the warm-up while alpha 1 stayed above 0.75 (green). If it climbs ride to ride, you are getting fitter.</dd>
+    <dt>Watts @ LT1</dt><dd>Average power after the warm-up while alpha 1 stayed at or above 0.70 (under LT1: green or orange). If it climbs ride to ride, you are getting fitter.</dd>
     <dt>EF</dt><dd>Watts per heartbeat. Drift compares the two halves after the warm-up, from 10 minutes in.</dd>
     <dt>VO2 cost</dt><dd>Oxygen your 30-second power costs, from watts and weight: the same formula the Lab uses.</dd>
-    <dt>Chart</dt><dd>Power, heart rate and alpha 1 share one line: your average power, your heart-rate limit and LT1 (alpha 1 0.75). Alpha 1 is drawn upside down, so harder is higher and the shading shows time past LT1. Slide it to look back: the numbers show the moment at the right edge, and the clock turns grey. Tap anywhere on the chart to see that exact moment (a dotted line marks it). Tap Live to return.</dd>
+    <dt>Chart</dt><dd>Power, heart rate and alpha 1 share one line: your average power, your heart-rate limit and LT1 (alpha 1 0.70, where red starts). Alpha 1 is drawn upside down, so harder is higher and the shading shows time past LT1. Slide it to look back: the numbers show the moment at the right edge, and the clock turns grey. Tap anywhere on the chart to see that exact moment (a dotted line marks it). Tap Live to return.</dd>
     <dt>Fuel</dt><dd>The countdown by the clock beeps and tells you how many grams to take.</dd>
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
     <li><b>0.22</b> One-tap switch beside Ride/Hike (the three colour dots): turns the green, orange and red alerts on or off. Drop-out and fuel alerts still sound.</li>
     <li><b>0.21</b> Alpha 1 leads: the big number and the chart line, with estimated lactate in brackets. Green above 0.75, orange from 0.75 (LT1), red under 0.70; both editable. Lactate now 2.1 at alpha 1 0.75 to match your LT1.</li>
     <li><b>0.20</b> The chart slides with your finger everywhere, including inside other apps; tap it to see any moment; an opened file is at least two screens wide.</li>
@@ -275,7 +276,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.22', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.23', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -402,7 +403,7 @@ function alpha1(rr) {
   let num = 0, den = 0; for (let i = 0; i < L.length; i++) { num += (L[i] - lm) * (F[i] - fm); den += (L[i] - lm) ** 2; }
   return num / den;
 }
-const estLac = a => { const L = S.lt1; return a >= 1 ? 1.2 : a >= 0.75 ? 1.2 + (1 - a) / 0.25 * (L - 1.2) : Math.min(6, L + (0.75 - a) / 0.25 * (4 - L)); };   // the Lab's mapping (14 Dec 2026): alpha 1 of 1.0 = 1.2 mmol, 0.75 = LT1 (2.1), 0.5 = 4.0
+const estLac = a => { const L = S.lt1, R = AR(); return a >= 1 ? 1.2 : a >= R ? 1.2 + (1 - a) / (1 - R) * (L - 1.2) : Math.min(6, L + (R - a) / Math.max(0.05, R - 0.5) * (4 - L)); };   // 0.23 (14 Dec 2026, he asked): LT1 is where red starts, alpha 1 0.70 = 2.1 mmol; 1.0 = 1.2, 0.5 = 4.0
 
 // ---- Bluetooth
 const BT = navigator.bluetooth;
@@ -505,11 +506,11 @@ function tiles(t) {
   if (!FT1) $('cad').textContent = r.c[t - 1] || '–';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
   const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z;
-  if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'at LT1' : 'under LT1'); }
+  if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'near LT1' : 'under LT1'); }
   else { $('la').textContent = '–'; $('lad').textContent = t < 130 ? 'needs 2 min of beats' : 'beats too noisy: wet the strap'; }
   { const BR = (r.br || []).filter(q => q[0] <= t), b = BR[BR.length - 1]; $('brv').textContent = b && t - b[0] < 40 ? Math.round(b[1]) + ' /min' : '–'; }
-  const AR = (r.art || []).filter(q => q[0] <= t), ar = AR[AR.length - 1], sg = $('sg');
-  const sr = $('sgr'), tot = AR.filter(q => q.length > 2).pop();
+  const ARt = (r.art || []).filter(q => q[0] <= t), ar = ARt[ARt.length - 1], sg = $('sg');
+  const sr = $('sgr'), tot = ARt.filter(q => q.length > 2).pop();
   if (demo || !tot || !tot[3]) { sr.textContent = demo ? 'demo' : '–'; sr.className = ''; $('sgn').textContent = ''; }
   else { const pc = tot[2] / tot[3] * 100; sr.textContent = tot[2] === 0 ? 'perfect 0%' : pc.toFixed(1) + '%'; $('sgn').textContent = tot[2].toLocaleString() + ' bad of ' + tot[3].toLocaleString() + ' beats'; sr.className = tot[2] === 0 ? 'g' : pc < 1 ? 'g' : pc <= 5 ? 'y' : 'r'; }
   if (demo) { sg.textContent = 'demo'; sg.className = ''; }
@@ -526,8 +527,8 @@ function tiles(t) {
   if (t >= w + 600) { const mid = Math.floor((w + t) / 2), e1 = ef(w, mid), e2 = ef(mid, t), dr = (e1 - e2) / e1 * 100; $('dr').textContent = 'drift ' + (dr > 0 ? '+' : '−') + Math.abs(dr).toFixed(1) + '%'; }
   else $('dr').textContent = 'from ' + (S.warm + 10) + ' min';
   // watts at LT1: average power over the 5-s stretches after the warm-up when the light was green
-  { let s = 0, n = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AO()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.p[i] > 0) { s += r.p[i]; n++; }
-    if (FT1 && n >= 300) { let vs = 0, vn = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AO()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.sp[i] >= MOVE) { vs += flatSpeed(vo2Foot(r.sp[i], r.gr[i] || 0, md), md); vn++; } n = vn; s = vn ? MI / (vs / vn) : 0; }
+  { let s = 0, n = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AR()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.p[i] > 0) { s += r.p[i]; n++; }
+    if (FT1 && n >= 300) { let vs = 0, vn = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AR()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.sp[i] >= MOVE) { vs += flatSpeed(vo2Foot(r.sp[i], r.gr[i] || 0, md), md); vn++; } n = vn; s = vn ? MI / (vs / vn) : 0; }
     if (n >= 300) { $('wl').textContent = FT1 ? mmss(s) : Math.round(s / n); $('wld').textContent = 'over ' + Math.round(n / 60) + ' min'; } else { $('wl').textContent = '–'; $('wld').textContent = t > w ? Math.floor(n / 60) + ' of 5 min' : 'after warm-up'; } }
   // load (TSS from normalised power and FTP) -> estimated recovery hours (rule of thumb: 0.2 h per point at IF 0.8, more when harder)
   //   each second's share of the load is multiplied by how far lactate sat from LT1 (see mult); hours = 0.2 per load point
@@ -548,7 +549,7 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   const el = $('chart'), W = el.clientWidth, Hh = el.clientHeight, r = ride, t = r.t, span = spanOf(r);
   const FW = Math.max(W, 16 + t / span * (W - 16)), top = 10, bot = 20, X = s => 8 + s / span * (W - 16);
   const after = r.p.slice(Math.min(r.p.length, S.warm * 60)), pa = after.length > 60 ? mean(after) : (mean(r.p) || 200);
-  const a0 = AO(), minA = Math.min(a0 - 0.25, ...r.lac.map(q => (q[2] != null ? q[2] : 1) - 0.03)), up = a0 - minA, dn = 0.5, f = dn / (dn + up), yl = top + (Hh - top - bot) * (1 - f);   /* alpha 1 drawn upside down: harder is higher, the line is LT1 (0.75) */
+  const a0 = AR(), minA = Math.min(a0 - 0.25, ...r.lac.map(q => (q[2] != null ? q[2] : 1) - 0.03)), up = a0 - minA, dn = 0.5, f = dn / (dn + up), yl = top + (Hh - top - bot) * (1 - f);   /* alpha 1 drawn upside down: harder is higher, the line is LT1 (0.75) */
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const yP = v => yl - (cl(v, pa - 25, pa + 25 * (1 - f) / f) - pa) / (25 * (1 - f) / f) * (yl - top);
   const hv0 = r.h.filter(v => v > 0), hRef = r.mode && r.mode !== 'ride' && hv0.length ? Math.round(mean(hv0)) : CAP();   /* on foot heart rate sits far under the cap: centre it on the outing's average */
@@ -589,7 +590,7 @@ function mult(a) {
   return Math.max(0.6, 1 - 0.4 * (a - AO()) / Math.max(0.05, 1 - AO()));
 }
 const zoneOf = a => a < AR() ? 'r' : a <= AO() ? 'y' : 'g';   // by alpha 1: green above 0.75, orange 0.75 to 0.70, red under 0.70
-const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green.', y: 'Orange. At L T 1.', r: 'Red. Over L T 1. Ease off 10 watts.' };
+const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green.', y: 'Orange. Near L T 1.', r: 'Red. Over L T 1. Ease off 10 watts.' };
 let zone = null, pend = null, pendN = 0, actx = null;
 function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
 function beep(f, n) { if (!actx) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
