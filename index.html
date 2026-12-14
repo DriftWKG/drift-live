@@ -227,10 +227,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <dt>EF</dt><dd>Watts per heartbeat. Drift compares the two halves after the warm-up, from 10 minutes in.</dd>
     <dt>VO2 cost</dt><dd>Oxygen your 30-second power costs, from watts and weight: the same formula the Lab uses.</dd>
     <dt>Chart</dt><dd>Power, heart rate and alpha 1 share one line: your average power, your heart-rate limit and LT1 (alpha 1 0.70, where red starts). Alpha 1 is drawn upside down, so harder is higher and the shading shows time past LT1. Slide it to look back: the numbers show the moment at the right edge, and the clock turns grey. Tap anywhere on the chart to see that exact moment (a dotted line marks it). Tap Live to return.</dd>
-    <dt>Fuel</dt><dd>The countdown by the clock beeps and tells you how many grams to take.</dd>
+    <dt>Fuel</dt><dd>The countdown by the clock beeps and says "Fuel" every 10 minutes (change it in Settings).</dd>
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.24</b> The fuel reminder just says Fuel, no grams.</li>
     <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
     <li><b>0.22</b> One-tap switch beside Ride/Hike (the three colour dots): turns the green, orange and red alerts on or off. Drop-out and fuel alerts still sound.</li>
     <li><b>0.21</b> Alpha 1 leads: the big number and the chart line, with estimated lactate in brackets. Green above 0.75, orange from 0.75 (LT1), red under 0.70; both editable. Lactate now 2.1 at alpha 1 0.75 to match your LT1.</li>
@@ -268,7 +269,7 @@ try { const o = JSON.parse(localStorage.getItem('driftLiveSettings') || '{}'); i
 for (const id in F) { $(id).value = S[F[id]]; $(id).onchange = () => { const v = +$(id).value; if (v > 0 || ((id === 'sFuel' || id === 'sCarb') && v === 0 && $(id).value !== '')) S[F[id]] = v; else $(id).value = S[F[id]]; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} fuelText(); if (ride) render(); }; }
 const CAP = () => foot() ? S.hcap : S.cap, LT1 = () => S.lt1, AO = () => foot() ? S.hao : S.ao, AR = () => foot() ? S.har : S.ar;   /* the hike has its own limit and colour points (same as the bike to start) */
 const feedG = () => Math.round(S.carb * S.fuel / 60);
-function fuelText() { $('fuelSay').textContent = +S.fuel > 0 ? 'Every ' + S.fuel + ' minutes: ' + (feedG() > 0 ? 'take ' + feedG() + ' g of carbs.' : 'a fuel reminder.') : 'Fuel reminder off.'; }
+function fuelText() { $('fuelSay').textContent = +S.fuel > 0 ? 'Every ' + S.fuel + ' minutes: a fuel reminder.' : 'Fuel reminder off.'; }
 fuelText();
 
 // ---- live state: one sample a second while running
@@ -276,7 +277,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.23', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.24', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -521,7 +522,7 @@ function tiles(t) {
     const ms = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), NOM = { g: 0.8, y: 1.1, r: 1.5 };
     $('zg').textContent = ms(zc.g); $('zy').textContent = ms(zc.y); $('zr').textContent = ms(zc.r);
     for (const z of 'gyr') $('m' + z).textContent = (zc[z] ? zm[z] / zc[z] : NOM[z]).toFixed(1) + '×'; }
-  if (+S.fuel > 0 && r.t > 0 && !r.review) { const iv = S.fuel * 60, left = iv - (t % iv), fe = $('fuel'), now = t % iv < 30 && t >= iv; fe.className = 'fuel' + (now ? ' now' : ''); fe.textContent = now ? 'Fuel now' + (feedG() > 0 ? ' · ' + feedG() + ' g' : '') : 'Fuel ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); } else $('fuel').textContent = '';
+  if (+S.fuel > 0 && r.t > 0 && !r.review) { const iv = S.fuel * 60, left = iv - (t % iv), fe = $('fuel'), now = t % iv < 30 && t >= iv; fe.className = 'fuel' + (now ? ' now' : ''); fe.textContent = now ? 'Fuel now' + (false ? '' : '') : 'Fuel ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); } else $('fuel').textContent = '';
   const w = S.warm * 60, ef = (a, b) => { let p = 0, h = 0; for (let i = a; i < b; i++) if (r.h[i] > 0) { p += r.p[i]; h += r.h[i]; } return h ? p / h : 0; };
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
   if (t >= w + 600) { const mid = Math.floor((w + t) / 2), e1 = ef(w, mid), e2 = ef(mid, t), dr = (e1 - e2) / e1 * 100; $('dr').textContent = 'drift ' + (dr > 0 ? '+' : '−') + Math.abs(dr).toFixed(1) + '%'; }
@@ -599,7 +600,7 @@ function cue(z) {
   beep(z === 'g' ? 880 : z === 'y' ? 660 : 440, z === 'g' ? 1 : z === 'y' ? 2 : 3);
   if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z]); u.rate = 1.05; setTimeout(() => speechSynthesis.speak(u), z === 'g' ? 400 : z === 'y' ? 700 : 950); }
 }
-function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(feedG() > 0 ? 'Fuel. Take ' + feedG() + ' grams of carbs.' : 'Fuel.'); setTimeout(() => speechSynthesis.speak(u), 1400); } }
+function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Fuel.')   /* 0.24 (he asked): just 'Fuel', no grams */; setTimeout(() => speechSynthesis.speak(u), 1400); } }
 function cueCheck(a) {
   const z = zoneOf(a);
   const quiet = ride.t < S.warm * 60;   /* no cues in the warm-up: alpha 1 is unsettled there */
