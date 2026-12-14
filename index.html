@@ -68,7 +68,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .live{position:absolute;right:8px;top:8px;font:700 15px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--ok);color:#06210f;cursor:pointer}
 .clock.past{color:var(--mute)}
 .ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.mode{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--btn);border:1px solid var(--line)}
+.mrow{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:6px}
+.zsw{display:flex;align-items:center;gap:5px;padding:0 14px;min-height:50px;border-radius:14px;background:var(--btn);border:1px solid var(--line);color:var(--ink);font-weight:700}.zsw i{width:12px;height:12px;border-radius:50%}.zsw i.g{background:#22c55e}.zsw i.y{background:#f97316}.zsw i.r{background:#ef4444}.zsw span{margin-left:4px;min-width:2.2em;text-align:left}.zsw[aria-checked=false]{color:var(--mute)}.zsw[aria-checked=false] i{background:transparent;box-shadow:inset 0 0 0 2px var(--mute)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--btn);border:1px solid var(--line)}
 .ctl .mode button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--mute)}.ctl .mode button[aria-pressed=true]{background:var(--tile);color:var(--ink);box-shadow:0 0 0 1px var(--line)}.ctl .mode button:disabled{opacity:.45}
 .frame.lost{animation:lost .5s steps(2) 8}@keyframes lost{50%{border-color:#fff;box-shadow:inset 0 0 30px rgba(255,255,255,.6)}}
 button{font:600 16px Barlow,system-ui,sans-serif;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -150,7 +152,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><button class="live" id="live" hidden>Live ▶</button></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="ctl">
-    <div class="mode" id="mode" role="group" aria-label="Activity"><button data-m="ride">Ride</button><button data-m="hike">Hike</button></div>
+    <div class="mrow"><div class="mode" id="mode" role="group" aria-label="Activity"><button data-m="ride">Ride</button><button data-m="hike">Hike</button></div><button class="zsw" id="bZc" role="switch" aria-checked="true" aria-label="Colour alerts"><i class="g"></i><i class="y"></i><i class="r"></i><span id="bZct">On</span></button></div>
     <button id="bP" class="pair"><i class="led" id="lP"></i><span id="bPt">Connect Kickr</span></button>
     <button id="bH" class="pair"><i class="led" id="lH"></i>Connect H10</button>
     <button id="bGo" class="go">Start</button>
@@ -229,6 +231,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.22</b> One-tap switch beside Ride/Hike (the three colour dots): turns the green, orange and red alerts on or off. Drop-out and fuel alerts still sound.</li>
     <li><b>0.21</b> Alpha 1 leads: the big number and the chart line, with estimated lactate in brackets. Green above 0.75, orange from 0.75 (LT1), red under 0.70; both editable. Lactate now 2.1 at alpha 1 0.75 to match your LT1.</li>
     <li><b>0.20</b> The chart slides with your finger everywhere, including inside other apps; tap it to see any moment; an opened file is at least two screens wide.</li>
     <li><b>0.19</b> Open file: load any finished .fit (watch, Rouvy, Drift Live) or Drift Live .json and see all its numbers, alpha 1 and lactate worked out from the beats, with the chart to swipe back through. Hike has its own limit and LT1.</li>
@@ -272,7 +275,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.21', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.22', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -591,7 +594,7 @@ let zone = null, pend = null, pendN = 0, actx = null;
 function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
 function beep(f, n) { if (!actx) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
 function cue(z) {
-  if (+S.snd === 0) return;
+  if (+S.snd === 0 || S.zc === false) return;   // 0.22: the green/orange/red switch mutes only the colour cues
   beep(z === 'g' ? 880 : z === 'y' ? 660 : 440, z === 'g' ? 1 : z === 'y' ? 2 : 3);
   if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z]); u.rate = 1.05; setTimeout(() => speechSynthesis.speak(u), z === 'g' ? 400 : z === 'y' ? 700 : 950); }
 }
@@ -799,6 +802,8 @@ $('fOpen').onchange = async () => {
   } catch (e) { msg('Could not open ' + f.name + ': ' + e.message); }
 };
 applyMode();
+const zcShow = () => { const on = S.zc !== false; $('bZc').setAttribute('aria-checked', String(on)); $('bZct').textContent = on ? 'On' : 'Off'; };
+zcShow(); $('bZc').onclick = () => { S.zc = S.zc === false; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} zcShow(); audioOn(); if (S.zc) { beep(880, 1); msg('Colour alerts on.'); } else { window.speechSynthesis && speechSynthesis.cancel(); msg('Colour alerts off. Drop-out alarms still sound.'); } };
 window.__driftTest = { onHr, onCps, onPos, buildFit, openFit, analyse, ride: () => ride };   /* lets a test feed fake sensor packets */
 const ro = new ResizeObserver(() => ride && render()); ro.observe($('chart'));
 }
