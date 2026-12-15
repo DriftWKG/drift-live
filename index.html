@@ -291,6 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.43</b> Push cues: the plain ones are silent now (just the green banner); only the funny lines are spoken.</li>
     <li><b>0.42</b> Demo 2 (bottom buttons): plays all 70 push lines at random, with the alpha 1 card, what to do and the banner, in a robot voice. Push cues on a real ride use the robot voice too.</li>
     <li><b>0.41</b> New push lines: drill-instructor and movie lines, City Slicker, more swearing.</li>
     <li><b>0.40</b> Push cues: after 20 minutes, when alpha 1 (3-min average) is 0.92 or higher and your heart rate is more than 5 bpm under your limit, at most once every 10 minutes the voice tells you there is room to push: usually a plain cue, about 1 in 3 times a funny one (10 per alpha band, 0.92 up to 1.20+). The green banner shows 'Push harder'. The colour-cue switch mutes them too.</li>
@@ -354,7 +355,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.42', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.43', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -794,7 +795,7 @@ function pushCheck(a) {
   const fun = Math.random() < 1 / 3, ser = ['Alpha ' + A + '. Room to push: add ' + w + ' watts.', 'Alpha ' + A + '. Still easy. Try ' + w + ' watts more.', 'Alpha ' + A + '. Plenty under L T 1. Push a little harder.'];
   const line = fun ? PUSH_FUN[k][pushPick('f' + k, 10)] : ser[pushPick('s' + k, 3)];
   banner('Push harder · alpha ' + A, 'g'); logEv('push ' + A + (fun ? ' fun' : ''));
-  if (+S.snd === 0) return; beep(1100, 1); say(line, 500, false, true);
+  if (+S.snd === 0 || !fun) return; beep(1100, 1); say(line, 500, false, true);   /* 0.43: serious cues are silent (banner only); only the funny lines are spoken */
 }
 // 0.42: Demo 2 plays the push lines one after another at random (every band), with the alpha 1 card and banner, in the robot voice
 let d2 = null;
