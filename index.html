@@ -26,7 +26,7 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
 .app{padding-block:14px 18px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.bar h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.02em}
+.bar h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em}
 .clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
 .dot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
 .dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rule)}
@@ -65,6 +65,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .chart::-webkit-scrollbar{display:none}
 .chart svg{display:block}
 .key{position:absolute;right:8px;bottom:22px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--tile) 82%,transparent);padding:2px 6px;border-radius:8px}.key i{width:10px;height:3px;border-radius:2px;margin-left:5px}.key i:first-child{margin-left:0}
+.scl{position:absolute;left:8px;font-size:10px;font-weight:700;pointer-events:none;background:color-mix(in srgb,var(--tile) 82%,transparent);padding:1px 5px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}#sTop{top:4px}#sBot{bottom:22px}.scl em,.lt1lab em{font-style:normal}.scl em+em::before,.lt1lab em+em::before{content:" · ";color:var(--mute)}
 .lt1lab{position:absolute;right:10px;font-size:11px;font-weight:600;pointer-events:none;background:var(--tile);padding:0 3px;border-radius:3px}
 .live{position:absolute;right:8px;top:8px;font:700 15px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--ok);color:#06210f;cursor:pointer}
 .clock.past{color:var(--mute)}
@@ -94,7 +95,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .mres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mres div{background:var(--tile);border-radius:14px;padding:10px 12px}.mres small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.mres b{font-size:30px;font-variant-numeric:tabular-nums}
 .mres .light{grid-column:1/-1;font-size:18px;font-weight:700}.mres .light.g{background:var(--g);color:#0b0d10}.mres .light.y{background:var(--y);color:#0b0d10}.mres .light.r{background:var(--r);color:#0b0d10}
 .mh{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.mh td,.mh th{padding:5px 4px;text-align:right;border-bottom:1px solid var(--rule)}.mh th{color:var(--mute);font-size:12px;font-weight:600}.mh td:first-child,.mh th:first-child{text-align:left}
-.tile span.dr{font-size:17px;white-space:nowrap;font-weight:700;color:var(--mute)}.tile span.dr.g{color:var(--g)}.tile span.dr.y{color:var(--y)}.tile span.dr.r{color:var(--r)}.tile span.dr2{font-size:12px;margin-top:0;color:var(--mute)}
+.efT{grid-column:span 2}.efm{display:flex;gap:22px;align-items:flex-end;margin-top:2px}.efm div{display:flex;flex-direction:column}.efm span{color:var(--mute);font-size:12px;margin-top:2px}.tile .efm b{font-size:clamp(34px,9vw,52px)}.tile b.dr{color:var(--mute)}.tile b.dr.g{color:var(--g)}.tile b.dr.y{color:var(--y)}.tile b.dr.r{color:var(--r)}
+.efc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:8px}.efc>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}.efc>b{font-size:18px;color:var(--mute)}.efc i{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.efc em{display:block;font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.efx{margin:7px 0 0;font-size:13px;line-height:1.3;color:var(--mute)}.efx b{font-size:inherit;color:var(--ink)}
 .rprow{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}.rprow[hidden]{display:none}.rprow button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif}
 .du b.g{color:var(--g)}.du b.y{color:var(--y)}.du b.r{color:var(--r)}.du{grid-column:span 2}.du span em{font-style:normal;color:var(--ink)}
 .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -117,12 +120,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .grid u{text-decoration:none;color:var(--mute);font-size:13px}
 .grid select{font:600 16px Barlow,system-ui,sans-serif;min-height:46px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink)}
 .small{font-size:13px!important;color:var(--mute)!important;margin:10px 0 0}
-@media(max-width:480px){.bar h1{display:none}}
+.bar .dot{display:none}   /* 0.33: the Power and HR dots are gone from the top: the signal shows it; the app name sits there instead */
 @media(max-width:700px){
   .app{padding-block:6px 14px}
   .bar{margin-bottom:6px}.clock{font-size:26px}.lrow{margin-bottom:6px}.load{font-size:14px}
   .tiles{gap:6px}
-  .big{grid-row:auto;grid-column:span 2}.la,.zt{grid-column:span 2}
+  .big{grid-row:auto;grid-column:span 2}.la,.zt,.sm{grid-column:span 2}.efT{grid-column:1/-1}.efT .efm b{font-size:40px}.efc em{font-size:14px}
   .tile{padding:5px 9px 7px;border-radius:10px}
   .tile small{font-size:10.5px}
   .tile span{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -130,7 +133,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .du{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.du small{grid-column:1/-1}.du b{grid-row:2/4}.du span{margin:0}
   .zt b{font-size:clamp(28px,8.4vw,44px);gap:6px}.zt b span{overflow:visible;text-overflow:clip}
   .rows{margin-top:3px;gap:0}.rows i{font-size:12.5px}.rows em{font-size:21px}.zt .rows em{font-size:19px}.rows .sig em{font-size:15px}.sgn{font-size:11px}
-  .wrap{margin-top:6px}.chart{height:clamp(180px,calc(100svh - 515px),340px)}
+  .wrap{margin-top:6px}.chart{height:clamp(180px,calc(100svh - 705px),340px)}
 }
 </style>
 
@@ -158,12 +161,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile la" id="laT"><small>Alpha 1 · lactate est.</small><b id="la">–</b><span id="lad">needs 2 min of beats</span></div>
     <div class="tile zt"><small>Zone time</small><b><i class="zd g" aria-label="Green"></i><i class="mx" id="mg">0.8×</i><span id="zg">0:00</span></b>
       <div class="rows"><div class="zy"><i><i class="zd y" aria-label="Orange"></i><i class="mx" id="my">1.1×</i><strong class="ex" id="ey"></strong></i><em id="zy">0:00</em></div><div class="zr"><i><i class="zd r" aria-label="Red"></i><i class="mx" id="mr">1.5×</i><strong class="ex" id="er"></strong></i><em id="zr">0:00</em></div></div></div>
-    <div class="tile sm"><small id="wlL">Watts @ LT1</small><b id="wl">–</b><span id="wld">after warm-up</span></div>
-    <div class="tile sm"><small>EF · drift</small><b id="ef">–</b><span id="dr" class="dr">from 30 min</span><span id="dr2" class="dr2"></span></div>
+    <div class="tile efT" id="efT"><small>Efficiency factor (EF) = watts ÷ heart rate</small>
+      <div class="efm"><div><b id="ef">–</b><span>whole ride</span></div><div><b id="dr" class="dr">–</b><span>drift</span></div></div>
+      <div class="efc"><div><i id="h1L">First half</i><em id="h1">–</em></div><b>→</b><div><i id="h2L">Second half</i><em id="h2">–</em></div></div>
+      <p class="efx" id="efx"></p></div>
     <div class="tile sm"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
   </div>
-  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--la)"></i>Lactate</span><button class="live" id="live" hidden>Live ▶</button></div>
+  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="scl" id="sTop"></span><span class="scl" id="sBot"></span><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--la)"></i>Lactate</span><button class="live" id="live" hidden>Live ▶</button></div>
   <div class="rprow" id="rpRow" hidden><button id="bRp">▶ Play</button><button id="bSpd">10×</button></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="ctl">
@@ -262,6 +267,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.33</b> The top shows Drift Live instead of the Power and HR dots. Chart values: the LT1 line shows its lactate (2.1 mmol), heart rate (your cap) and power (the line sits at your average watts); the top and bottom corners show where each line's scale ends. Watts @ LT1 tile removed (it was the average power). EF is now a big card right under alpha 1: EF for the whole ride, the drift in colour, and the two halves it compares (watts ÷ heart rate = EF for each), with a line saying what the drift means.</li>
     <li><b>0.32</b> Small key on the chart: blue power, red heart rate, yellow lactate.</li>
     <li><b>0.31</b> No sound at all from the background trick: it is gone, so stay on the Drift Live screen while riding (if the phone ever pauses it, that time is still left out, not counted as zero). Replay from any point: tap the chart to pick a moment, then Play from there; during a replay a tap on the chart jumps there.</li>
     <li><b>0.30</b> Replay: an opened ride gets Play and a speed button (1, 2, 3, 4, 5, 10, 20, 30, 50×). Switching apps mid-ride: if the phone pauses the ride, that time is left out instead of counted as zero. Load line reads ~N h recovery. Chart heart rate runs from 120 to the cap, so it moves. Zone time counts every second. Durability removed. EF shows drift in colour, first half against second half. Signal shows clean beats (100% is perfect).</li>
@@ -315,7 +321,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.32', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.33', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -394,7 +400,7 @@ function applyMode() {
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   $('bPt').textContent = f ? 'Start GPS' : 'Connect Kickr'; $('dP').textContent = f ? 'GPS' : 'Power';
   $('pwL').textContent = f ? 'Pace /mi · 30 s' : 'Power · 3 sec'; $('l10').textContent = f ? 'Adjusted' : '10 s'; $('l30').textContent = f ? 'Distance' : '30 s';
-  $('wlL').textContent = f ? 'Pace @ LT1' : 'Watts @ LT1'; $('cadL').textContent = f ? 'Grade' : 'Cadence'; $('cadd').textContent = f ? 'climb 0 ft' : 'rpm';
+  $('cadL').textContent = f ? 'Grade' : 'Cadence'; $('cadd').textContent = f ? 'climb 0 ft' : 'rpm';
   lockMode();
 }
 function lockMode() { const busy = ride && !ride.done && !demo && ride.t > 0; document.querySelectorAll('#mode button').forEach(b => b.disabled = !!busy && b.getAttribute('aria-pressed') !== 'true'); }
@@ -590,13 +596,19 @@ function tiles(t) {
   if (+S.fuel > 0 && r.t > 0 && !r.review) { const iv = S.fuel * 60, left = iv - (t % iv), fe = $('fuel'), now = t % iv < 30 && t >= iv; fe.className = 'fuel' + (now ? ' now' : ''); fe.textContent = now ? 'Fuel now' + (false ? '' : '') : 'Fuel ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); } else $('fuel').textContent = '';
   const w = S.warm * 60, ef = (a, b) => { let p = 0, h = 0; for (let i = a; i < b; i++) if (r.h[i] > 0) { p += r.p[i]; h += r.h[i]; } return h ? p / h : 0; };
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
-  if (t >= w + 600) { const mid = Math.floor((w + t) / 2), e1 = ef(w, mid), e2 = ef(mid, t), dr = (e1 - e2) / e1 * 100;   /* drift: the second half of the riding after the warm-up against the first half; + = EF fell */
-    $('dr').textContent = (dr > 0 ? '+' : '−') + Math.abs(dr).toFixed(1) + '%'; $('dr').className = 'dr ' + (dr <= 3 ? 'g' : dr <= 5 ? 'y' : 'r'); $('dr2').textContent = e1.toFixed(2) + ' → ' + e2.toFixed(2); }
-  else { $('dr').textContent = 'from ' + (S.warm + 10) + ' min'; $('dr').className = 'dr'; $('dr2').textContent = ''; }
-  // watts at LT1: average power over the 5-s stretches after the warm-up when the light was green
-  { let s = 0, n = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AR()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.p[i] > 0) { s += r.p[i]; n++; }
-    if (FT1 && n >= 300) { let vs = 0, vn = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AR()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.sp[i] >= MOVE) { vs += flatSpeed(vo2Foot(r.sp[i], r.gr[i] || 0, md), md); vn++; } n = vn; s = vn ? MI / (vs / vn) : 0; }
-    if (n >= 300) { $('wl').textContent = FT1 ? mmss(s) : Math.round(s / n); $('wld').textContent = 'over ' + Math.round(n / 60) + ' min'; } else { $('wl').textContent = '–'; $('wld').textContent = t > w ? Math.floor(n / 60) + ' of 5 min' : 'after warm-up'; } }
+  { const half = (a, b) => { let p = 0, h = 0, n = 0; for (let i = a; i < b; i++) if (r.h[i] > 0) { p += r.p[i]; h += r.h[i]; n++; } return n ? { p: p / n, h: h / n, e: p / h } : null; };
+    const unit = foot() ? '' : ' W';
+    if (t >= w + 600) { const mid = Math.floor((w + t) / 2), A = half(w, mid), B = half(mid, t);   /* drift: the second half of the riding after the warm-up against the first half; + = EF fell */
+      if (A && B) { const dr = (A.e - B.e) / A.e * 100, c = dr <= 3 ? 'g' : dr <= 5 ? 'y' : 'r';
+        $('dr').textContent = (dr > 0 ? '+' : '−') + Math.abs(dr).toFixed(1) + '%'; $('dr').className = 'dr ' + c;
+        $('h1L').textContent = 'First half ' + mmss(w) + '–' + mmss(mid); $('h2L').textContent = 'Second half ' + mmss(mid) + '–' + mmss(t);
+        $('h1').textContent = Math.round(A.p) + unit + ' ÷ ' + Math.round(A.h) + ' = ' + A.e.toFixed(2); $('h2').textContent = Math.round(B.p) + unit + ' ÷ ' + Math.round(B.h) + ' = ' + B.e.toFixed(2);
+        $('efx').innerHTML = dr < -1 ? '<b>EF went up.</b> The same heart rate is buying more watts as you settle in. Good.'
+          : c === 'g' ? '<b>Steady.</b> Heart rate is not creeping up at the same watts. Under 3% is steady.'
+          : c === 'y' ? '<b>Creeping.</b> Heart rate is rising for the same watts (3–5%). Check heat, fluids and carbs.'
+          : '<b>Big drift.</b> Heart rate is rising a lot for the same watts (over 5%). Ease off, cool down, drink and fuel.'; } }
+    else { $('dr').textContent = '–'; $('dr').className = 'dr'; $('h1L').textContent = 'First half'; $('h2L').textContent = 'Second half'; $('h1').textContent = '–'; $('h2').textContent = '–';
+      $('efx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min. It splits the ride after the warm-up into two halves and compares their EF. If EF falls, your heart is working harder for the same watts. Under 3% is steady.'; } }
   // load (TSS from normalised power and FTP) -> estimated recovery hours (rule of thumb: 0.2 h per point at IF 0.8, more when harder)
   //   each second's share of the load is multiplied by how far lactate sat from LT1 (see mult); hours = 0.2 per load point
   { let s4 = 0, sm = 0, n = 0, run = 0, j = -1, mNow = 1; const lacOK = LS.length > 0, ex = { g: 0, y: 0, r: 0 };
@@ -634,7 +646,11 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   g += `<polyline fill="none" stroke="var(--pw)" stroke-width="1.6" points="${pp}"/><polyline fill="none" stroke="var(--hr)" stroke-width="1.8" points="${hp}"/>`;
   if (pick != null && !follow) g += `<line x1="${X(pick)}" x2="${X(pick)}" y1="${top}" y2="${Hh - bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const sv = $('svg'); sv.setAttribute('width', FW); sv.setAttribute('height', Hh); sv.setAttribute('viewBox', `0 0 ${FW} ${Hh}`); sv.innerHTML = g;
-  $('lt1lab').style.top = (yl - 18) + 'px'; $('keyP').textContent = foot0 ? 'Effort' : 'Power';
+  $('lt1lab').style.top = (yl - 18) + 'px';
+  { const e = (c, s) => `<em style="color:var(--${c})">${s}</em>`, lac = a => estLac(a).toFixed(1) + ' mmol';   /* 0.33: values on the scale: the LT1 line, the top and the bottom of the chart */
+    $('lt1lab').innerHTML = '<em>LT1</em>' + e('la', S.lt1.toFixed(1) + ' mmol') + e('hr', hRef + ' bpm') + e('pw', Math.round(pa) + ' W');
+    $('sTop').innerHTML = e('pw', Math.round(pa + 25 * (1 - f) / f) + ' W') + e('hr', Math.round(hRef + (yl - top) / k) + ' bpm') + e('la', lac(minA));
+    $('sBot').innerHTML = e('pw', Math.round(pa - 25) + ' W') + e('hr', Math.round(hLo) + ' bpm') + e('la', lac(a0 + dn)); } $('keyP').textContent = foot0 ? 'Effort' : 'Power';
   if (follow) el.scrollLeft = r.tFull ? Math.max(0, X(t) + 8 - W) : el.scrollWidth;   /* a replay keeps its play-head at the right edge */
 }
 { // slide the chart with a finger or mouse ourselves, so it works even where the app around the page would take a sideways swipe
@@ -918,7 +934,7 @@ function showSum() {
   h += '<h3>Zones</h3><div class="zbar"><i style="width:' + pc('g') + '%;background:var(--g)"></i><i style="width:' + pc('y') + '%;background:var(--y)"></i><i style="width:' + pc('r') + '%;background:var(--r)"></i></div>';
   h += '<p class="small" style="margin:0 0 6px">Green ' + mm(zc.g) + ' · Orange ' + mm(zc.y) + ' · Red ' + mm(zc.r) + '</p>';
   h += '<div class="sg2">' + box(foot0 ? 'Pace' : 'Power', $('pa').textContent + (foot0 ? ' /mi' : ' W'), 'average') + box('Heart rate', H.length ? Math.round(mean(H)) : '–', 'average · peak ' + (H.length ? Math.max(...H) : '–'))
-    + box(foot0 ? 'Pace @ LT1' : 'Watts @ LT1', $('wl').textContent, $('wld').textContent) + box('EF', $('ef').textContent, drTxt)
+    + box('EF', $('ef').textContent, drTxt)
     + box('Load', ($('load').textContent.match(/Load (\d+)/) || [])[1] || '–', 'recovery ' + (($('load').textContent.match(/~(\d+ h)/) || [])[1] || '–'))
     + box('Signal', $('sgr').textContent, $('sgn').textContent || 'beats the strap missed') + '</div>';
   if (!foot0) h += estHtml(r, T);
