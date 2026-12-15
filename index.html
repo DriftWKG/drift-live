@@ -93,7 +93,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .mres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mres div{background:var(--tile);border-radius:14px;padding:10px 12px}.mres small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.mres b{font-size:30px;font-variant-numeric:tabular-nums}
 .mres .light{grid-column:1/-1;font-size:18px;font-weight:700}.mres .light.g{background:var(--g);color:#0b0d10}.mres .light.y{background:var(--y);color:#0b0d10}.mres .light.r{background:var(--r);color:#0b0d10}
 .mh{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.mh td,.mh th{padding:5px 4px;text-align:right;border-bottom:1px solid var(--rule)}.mh th{color:var(--mute);font-size:12px;font-weight:600}.mh td:first-child,.mh th:first-child{text-align:left}
-.tile span.dr{font-size:15px;font-weight:700;color:var(--mute)}.tile span.dr.g{color:var(--g)}.tile span.dr.y{color:var(--y)}.tile span.dr.r{color:var(--r)}.tile span.dr2{font-size:12px;margin-top:0;color:var(--mute)}
+.tile span.dr{font-size:17px;white-space:nowrap;font-weight:700;color:var(--mute)}.tile span.dr.g{color:var(--g)}.tile span.dr.y{color:var(--y)}.tile span.dr.r{color:var(--r)}.tile span.dr2{font-size:12px;margin-top:0;color:var(--mute)}
 .rprow{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}.rprow[hidden]{display:none}.rprow button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif}
 .du b.g{color:var(--g)}.du b.y{color:var(--y)}.du b.r{color:var(--r)}.du{grid-column:span 2}.du span em{font-style:normal;color:var(--ink)}
 .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -158,7 +158,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile zt"><small>Zone time</small><b><i class="zd g" aria-label="Green"></i><i class="mx" id="mg">0.8×</i><span id="zg">0:00</span></b>
       <div class="rows"><div class="zy"><i><i class="zd y" aria-label="Orange"></i><i class="mx" id="my">1.1×</i><strong class="ex" id="ey"></strong></i><em id="zy">0:00</em></div><div class="zr"><i><i class="zd r" aria-label="Red"></i><i class="mx" id="mr">1.5×</i><strong class="ex" id="er"></strong></i><em id="zr">0:00</em></div></div></div>
     <div class="tile sm"><small id="wlL">Watts @ LT1</small><b id="wl">–</b><span id="wld">after warm-up</span></div>
-    <div class="tile sm"><small>EF</small><b id="ef">–</b><span id="dr" class="dr">drift from 30 min</span><span id="dr2" class="dr2"></span></div>
+    <div class="tile sm"><small>EF · drift</small><b id="ef">–</b><span id="dr" class="dr">from 30 min</span><span id="dr2" class="dr2"></span></div>
     <div class="tile sm"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
   </div>
@@ -211,8 +211,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Sound</h3>
-  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sBg">Keep recording in background<select id="sBg"><option value="1">On</option><option value="0">Off</option></select></label></div>
-  <p class="small">Keep recording in background: lets you switch apps (music) mid-ride without the phone pausing the ride, by playing an inaudible sound. If it stops your music app, turn it off; then any time the phone pauses the page is left out of the ride, not counted as zero.</p>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
   <p class="small">Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
 </dialog>
 
@@ -262,7 +261,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
-    <li><b>0.30</b> Replay: an opened ride gets Play and a speed button (1, 2, 3, 4, 5, 10, 20, 30, 50×). Keep recording in background (Settings): switching apps mid-ride no longer freezes the ride, and if the phone does pause it, that time is left out instead of counted as zero. Load line reads ~N h recovery. Chart heart rate runs from 120 to the cap, so it moves. Zone time counts every second. Durability removed. EF shows drift in colour, first half against second half. Signal shows clean beats (100% is perfect).</li>
+    <li><b>0.31</b> No sound at all from the background trick: it is gone, so stay on the Drift Live screen while riding (if the phone ever pauses it, that time is still left out, not counted as zero). Replay from any point: tap the chart to pick a moment, then Play from there; during a replay a tap on the chart jumps there.</li>
+    <li><b>0.30</b> Replay: an opened ride gets Play and a speed button (1, 2, 3, 4, 5, 10, 20, 30, 50×). Switching apps mid-ride: if the phone pauses the ride, that time is left out instead of counted as zero. Load line reads ~N h recovery. Chart heart rate runs from 120 to the cap, so it moves. Zone time counts every second. Durability removed. EF shows drift in colour, first half against second half. Signal shows clean beats (100% is perfect).</li>
     <li><b>0.29</b> Ride summary: LT1 is only estimated when the ride reached the LT1 line; an all-green ride now says LT1 is above the watts you rode instead of guessing (it said 277 W on a 200 W easy hour).</li>
     <li><b>0.28</b> Alpha 1 check tile removed (it only measured part of the warm-up); Durability gets the full row. The ride summary adds the Lab's estimates from the ride: LT1, LT2 (FTP), VO2max and FatMax.</li>
     <li><b>0.27</b> Everything from the redesign preview, in this look: a Durability tile (alpha 1, heart rate and watts, first 30 min after the warm-up against the last 30) and an Alpha 1 check tile (alpha 1 at your check power, ride after ride; set it in Settings). Ride summary at Finish with a verdict, what the ride did for you, energy, recovery and a Save summary button; the demo opens it at the end. Morning check (rMSSD, resting heart rate, alpha 1, breathing) from the footer.</li>
@@ -313,7 +313,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.30', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.31', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -589,8 +589,8 @@ function tiles(t) {
   const w = S.warm * 60, ef = (a, b) => { let p = 0, h = 0; for (let i = a; i < b; i++) if (r.h[i] > 0) { p += r.p[i]; h += r.h[i]; } return h ? p / h : 0; };
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
   if (t >= w + 600) { const mid = Math.floor((w + t) / 2), e1 = ef(w, mid), e2 = ef(mid, t), dr = (e1 - e2) / e1 * 100;   /* drift: the second half of the riding after the warm-up against the first half; + = EF fell */
-    $('dr').textContent = 'drift ' + (dr > 0 ? '+' : '−') + Math.abs(dr).toFixed(1) + '%'; $('dr').className = 'dr ' + (dr <= 3 ? 'g' : dr <= 5 ? 'y' : 'r'); $('dr2').textContent = e1.toFixed(2) + ' → ' + e2.toFixed(2); }
-  else { $('dr').textContent = 'drift from ' + (S.warm + 10) + ' min'; $('dr').className = 'dr'; $('dr2').textContent = ''; }
+    $('dr').textContent = (dr > 0 ? '+' : '−') + Math.abs(dr).toFixed(1) + '%'; $('dr').className = 'dr ' + (dr <= 3 ? 'g' : dr <= 5 ? 'y' : 'r'); $('dr2').textContent = e1.toFixed(2) + ' → ' + e2.toFixed(2); }
+  else { $('dr').textContent = 'from ' + (S.warm + 10) + ' min'; $('dr').className = 'dr'; $('dr2').textContent = ''; }
   // watts at LT1: average power over the 5-s stretches after the warm-up when the light was green
   { let s = 0, n = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AR()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.p[i] > 0) { s += r.p[i]; n++; }
     if (FT1 && n >= 300) { let vs = 0, vn = 0; for (const q of LS) if (q[0] > w && aOf(q) >= AR()) for (let i = q[0] - 5; i < q[0]; i++) if (i >= 0 && r.sp[i] >= MOVE) { vs += flatSpeed(vo2Foot(r.sp[i], r.gr[i] || 0, md), md); vn++; } n = vn; s = vn ? MI / (vs / vn) : 0; }
@@ -612,7 +612,7 @@ function tiles(t) {
 }
 function draw() {   // the whole ride, 20 minutes per screen width; the box scrolls sideways
   const el = $('chart'), W = el.clientWidth, Hh = el.clientHeight, r = ride, t = r.t, span = spanOf(r);
-  const FW = Math.max(W, 16 + t / span * (W - 16)), top = 10, bot = 20, X = s => 8 + s / span * (W - 16);
+  const FW = Math.max(W, 16 + (r.tFull || t) / span * (W - 16))   /* 0.31: a replay keeps the whole ride's width, so you can swipe ahead and tap */, top = 10, bot = 20, X = s => 8 + s / span * (W - 16);
   const after = r.p.slice(Math.min(r.p.length, S.warm * 60)), pa = after.length > 60 ? mean(after) : (mean(r.p) || 200);
   const a0 = AR(), minA = Math.min(a0 - 0.25, ...r.lac.map(q => (q[2] != null ? q[2] : 1) - 0.03)), up = a0 - minA, dn = 0.5, f = dn / (dn + up), yl = top + (Hh - top - bot) * (1 - f);   /* alpha 1 drawn upside down: harder is higher, the line is LT1 (0.75) */
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -633,18 +633,19 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   if (pick != null && !follow) g += `<line x1="${X(pick)}" x2="${X(pick)}" y1="${top}" y2="${Hh - bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const sv = $('svg'); sv.setAttribute('width', FW); sv.setAttribute('height', Hh); sv.setAttribute('viewBox', `0 0 ${FW} ${Hh}`); sv.innerHTML = g;
   $('lt1lab').style.top = (yl - 18) + 'px';
-  if (follow) el.scrollLeft = el.scrollWidth;
+  if (follow) el.scrollLeft = r.tFull ? Math.max(0, X(t) + 8 - W) : el.scrollWidth;   /* a replay keeps its play-head at the right edge */
 }
 { // slide the chart with a finger or mouse ourselves, so it works even where the app around the page would take a sideways swipe
   const el = $('chart'); let dn = null;
   el.addEventListener('pointerdown', e => { dn = { x: e.clientX, s: el.scrollLeft, id: e.pointerId }; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
   el.addEventListener('pointermove', e => { if (!dn || e.pointerId !== dn.id) return; if (Math.abs(e.clientX - dn.x) >= 8) pick = null; el.scrollLeft = dn.s - (e.clientX - dn.x); });
   el.addEventListener('pointerup', e => { if (dn && Math.abs(e.clientX - dn.x) < 8 && ride && ride.t > 0) {   // a tap: show that moment
-      const W = el.clientWidth, x = el.scrollLeft + e.clientX - el.getBoundingClientRect().left; pick = Math.max(1, Math.min(ride.t, Math.round((x - 8) / (W - 16) * spanOf(ride)))); follow = false; draw(); tiles(pick); }
+      const W = el.clientWidth, x = el.scrollLeft + e.clientX - el.getBoundingClientRect().left; pick = Math.max(1, Math.min(rp ? rp.full.t : ride.t, Math.round((x - 8) / (W - 16) * spanOf(ride))));
+      if (rp) { rp.t = pick; rp.last = performance.now(); ride = rpCut(rp.full, pick); pick = null; follow = true; render(); } else { follow = false; draw(); tiles(pick); } rpShow(); }
     dn = null; });
   el.addEventListener('pointercancel', () => { dn = null; });
 }
-$('chart').addEventListener('scroll', () => { if (!ride) return; const el = $('chart'); follow = el.scrollLeft + el.clientWidth >= el.scrollWidth - 6; if (follow) pick = null; tiles(follow ? ride.t : pick != null ? pick : viewT()); }, { passive: true });
+$('chart').addEventListener('scroll', () => { if (!ride || rp) return; const el = $('chart'); follow = el.scrollLeft + el.clientWidth >= el.scrollWidth - 6; if (follow) pick = null; tiles(follow ? ride.t : pick != null ? pick : viewT()); if (ride.review) rpShow(); }, { passive: true });
 $('live').onclick = () => { if (rp) { rpEnd(); return; } follow = true; pick = null; if (ride) render(); };
 
 // ---- stoplight: green safely under LT1, yellow close under it, red over it; a cue when the light changes and holds 15 s (none in the warm-up)
@@ -692,22 +693,15 @@ function sigCheck(ar) {
   if (ar == null || ar <= 0.05) { sigBad = 0; if (ar != null && ar < 0.02) sigWarned = false; return; }
   if (++sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); say('Poor heart signal. Wet or move the strap.', 700, true); }
 }
-// 0.30: keep recording when he switches apps. Chrome freezes a hidden page unless it is playing sound, so a riding page plays a
-// very quiet noise loop (about -67 dB: inaudible, but above Chrome's -72 dB "audible" line). Settings switch; if it pauses his music, turn it off.
-let kaNode = null;
-function keepAlive(on) { try {
-  if (on && !kaNode && S.bg !== false && actx) { const n = actx.sampleRate * 2, b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * 0.0008; kaNode = actx.createBufferSource(); kaNode.buffer = b; kaNode.loop = true; kaNode.connect(actx.destination); kaNode.start(); }
-  else if (!on && kaNode) { kaNode.stop(); kaNode.disconnect(); kaNode = null; } } catch (e) {} }
-$('sBg').value = S.bg === false ? '0' : '1'; $('sBg').onchange = () => { S.bg = $('sBg').value === '1'; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} if (timer && !demo) keepAlive(S.bg); };
 // 0.30: replay an opened ride at 1 to 50x: the ride is cut at the play-head and drawn as if it were live
 const SPEEDS = [1, 2, 3, 4, 5, 10, 20, 30, 50], PS = ['p', 'h', 'c', 'sp', 'gr', 'd', 'al'], EV = ['alpha', 'lac', 'art', 'br', 'brRaw'];
 let rp = null;
 function rpCut(full, t) { const c = Object.assign({}, full, { t, tFull: full.t }); for (const k of PS) if (Array.isArray(full[k])) c[k] = full[k].slice(0, t); for (const k of EV) if (Array.isArray(full[k])) c[k] = full[k].filter(q => q[0] <= t); return c; }
-function rpShow() { $('rpRow').hidden = !(ride && (ride.review || rp)) || !!(timer && !demo); $('bRp').textContent = rp && rp.on ? '❚❚ Pause' : rp ? '▶ Resume' : '▶ Play'; $('bSpd').textContent = (S.rpSpd || 10) + '×'; }
+function rpShow() { $('rpRow').hidden = !(ride && (ride.review || rp)) || !!(timer && !demo); $('bRp').textContent = rp && rp.on ? '❚❚ Pause' : rp ? '▶ Resume ' + mmss(Math.floor(rp.t)) : pick != null ? '▶ Play from ' + mmss(pick) : '▶ Play'; $('bSpd').textContent = (S.rpSpd || 10) + '×'; }
 function rpEnd() { if (!rp) return; clearInterval(rp.iv); ride = rp.full; rp = null; follow = true; pick = null; if (ride) render(); rpShow(); }
 $('bRp').onclick = () => {
   if (!ride) return; if (rp && rp.on) { clearInterval(rp.iv); rp.on = false; rpShow(); return; }
-  if (!rp) rp = { full: ride, t: 1 }; rp.on = true; rp.last = performance.now();
+  if (!rp) { rp = { full: ride, t: pick != null ? pick : 1 }; pick = null; ride = rpCut(rp.full, Math.floor(rp.t)); follow = true; render(); } rp.on = true; rp.last = performance.now();
   rp.iv = setInterval(() => { const n = performance.now(); rp.t += (n - rp.last) / 1000 * (S.rpSpd || 10); rp.last = n;
     if (rp.t >= rp.full.t) { rpEnd(); msg('Replay finished.'); return; } ride = rpCut(rp.full, Math.max(1, Math.floor(rp.t))); follow = true; pick = null; render(); }, 100);
   rpShow(); };
@@ -718,8 +712,8 @@ $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd')
 // ---- controls
 async function keepAwake() { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (timer && document.visibilityState === 'visible') keepAwake(); });
-function start() { audioOn(); rpEnd(); live.lastTick = Date.now(); if (!demo) keepAlive(true); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / 30 : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
-function stop() { keepAlive(false); if (timer && !demo) { tick(); stopAt(); } clearInterval(timer); timer = null; $('bGo').textContent = ride && !ride.done ? 'Resume' : 'Start'; lockMode(); try { wake && wake.release(); } catch (e) {} save(); }
+function start() { audioOn(); rpEnd(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / 30 : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
+function stop() { if (timer && !demo) { tick(); stopAt(); } clearInterval(timer); timer = null; $('bGo').textContent = ride && !ride.done ? 'Resume' : 'Start'; lockMode(); try { wake && wake.release(); } catch (e) {} save(); }
 function stopAt() { if (ride && !demo && timer) { ride.stops = (ride.stops || []).concat([Date.now()]); logEv('pause'); } }
 function save() { if (!ride || demo || ride.review) return; ride.savedAt = Date.now(); try { localStorage.setItem('driftLiveRide', JSON.stringify(ride)); } catch (e) { msg('Phone storage is full: tap Finish & save soon so nothing is lost.'); } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
@@ -907,7 +901,7 @@ function showSum() {
   const aOf = q => q[2] != null ? q[2] : 1, zc = zoneSecs(r.lac, T).zc;
   const zt = zc.g + zc.y + zc.r, pc = z => zt ? zc[z] / zt * 100 : 0, mm = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h' : m + ' min'; };
   const D = durab(r, T), c = checkA(r), H = r.h.filter(v => v > 0), drop = D.late && D.early.a != null && D.late.a != null ? D.late.a - D.early.a : null, foot0 = r.mode === 'hike';
-  const drTxt = $('dr').textContent, drV = /drift/.test(drTxt) ? parseFloat(drTxt.replace('−', '-').replace(/[^\d.+-]/g, '')) : null;
+  const drTxt = $('dr').textContent, drV = /%/.test(drTxt) ? parseFloat(drTxt.replace('−', '-').replace(/[^\d.+-]/g, '')) : null;
   let cls, head, next;
   if (zt < 600) { cls = ''; head = 'Too short for a verdict.'; next = 'Alpha 1 needs about 10 minutes of clean beats.'; }
   else if (pc('r') <= 10) { cls = 'g'; head = foot0 ? 'Easy and under LT1 the whole way.' : 'Controlled: under LT1 for ' + Math.round(100 - pc('r')) + '% of the ride.'; next = foot0 ? 'Good aerobic time. Nothing to change.' : 'Next LT1 ride: same watts. Add 2 W once heart rate at this power has come down.'; }
