@@ -119,6 +119,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sumv{border-radius:16px;padding:14px 16px;margin:4px 0 10px;background:var(--tile)}.sumv.g{background:var(--g);color:#0b0d10}.sumv.y{background:var(--y);color:#0b0d10}.sumv.r{background:var(--r);color:#0b0d10}
 .sumv b{display:block;font-size:20px;line-height:1.25}.sumv span{display:block;margin-top:4px;font-size:15px;font-weight:600}
 .zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--tile);margin:6px 0 4px}.zbar i{display:block}
+.gain{padding-left:18px;margin:0;font-size:15px;line-height:1.45}.gain li{margin:0 0 8px}
 .sg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg2 div{background:var(--tile);border-radius:14px;padding:9px 12px}.sg2 small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.sg2 b{font-size:24px;font-variant-numeric:tabular-nums}.sg2 span{display:block;font-size:13px;color:var(--mute)}
 .mres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mres div{background:var(--tile);border-radius:14px;padding:10px 12px}.mres small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.mres b{font-size:30px;font-variant-numeric:tabular-nums}
 .mres .light{grid-column:1/-1;font-size:18px;font-weight:700}.mres .light.g{background:var(--g);color:#0b0d10}.mres .light.y{background:var(--y);color:#0b0d10}.mres .light.r{background:var(--r);color:#0b0d10}
@@ -250,6 +251,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <dialog class="sheet" id="dSum" aria-labelledby="dSumH">
   <header><h2 id="dSumH">Ride summary</h2><button class="x" data-close aria-label="Close">✕</button></header>
   <div id="sumBody"></div>
+  <div class="ctl" style="grid-template-columns:1fr;margin-top:14px"><button class="go" id="bSumSave">Save summary</button></div>
 </dialog>
 
 <dialog class="sheet" id="dMorn" aria-labelledby="dMornH">
@@ -291,7 +293,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
-    <li><b>0.30 preview</b> Tips moved here from the main screen. Voice fixed on Android (it only beeped): it now says Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test it in Settings → Sound.</li>
+    <li><b>0.30 preview</b> Ride summary adds what the ride did for you (base, fat use, heart, durability), energy and carbs burned, recovery time and what to eat, and a Save summary button. The demo opens its summary when it ends.</li>
+    <li><b>0.30 preview</b> Tips removed. Voice fixed on Android (it only beeped): it now says Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test it in Settings → Sound.</li>
     <li><b>0.30 preview</b> Durability tile (first 30 min after the warm-up against the last 30), Check α1 (alpha 1 at your check power, ride after ride), a Morning check screen and a Ride summary with a verdict at Finish. New look: alpha 1 and your zone on top, the chart under it, and six tiles you can change (hold one). Calmer dark colours, nothing removed.</li>
     <li><b>0.24</b> The fuel reminder just says Fuel, no grams.</li>
     <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
@@ -541,7 +544,7 @@ function onFtms(v) {   // Indoor Bike Data: flags (16 bit); speed unless bit 0; 
 function tick() {
   if (!ride) return;
   const now = Date.now();
-  if (demo) { const i = demo.i; if (i >= DEMO.p1.length) { stop(); msg('Demo finished.'); return; } live.pw = DEMO.p1[i]; live.hr = DEMO.hr[Math.floor(i / DEMO.dt)] || live.hr; live.cad = DEMO.cad[Math.floor(i / DEMO.dt)] || 0; live.pwAt = live.hrAt = now; demo.i++; }
+  if (demo) { const i = demo.i; if (i >= DEMO.p1.length) { stop(); msg('Demo finished.'); setTimeout(showSum, 300); return; } live.pw = DEMO.p1[i]; live.hr = DEMO.hr[Math.floor(i / DEMO.dt)] || live.hr; live.cad = DEMO.cad[Math.floor(i / DEMO.dt)] || 0; live.pwAt = live.hrAt = now; demo.i++; }
   const fresh = (at, v) => now - at < 4000 ? v : 0;
   // one sample per second of riding, timed by the wall clock: if the phone delays the timer, the missed seconds are filled, never dropped
   const sg = ride.segs && ride.segs[ride.segs.length - 1], target = demo || !sg ? ride.t + 1 : sg[1] + Math.floor((now - sg[0]) / 1000);
@@ -743,7 +746,7 @@ document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { if (b
 $('bGo').onclick = () => timer ? stop() : start();
 $('bEnd').onclick = () => {
   if (!ride) return; stop();
-  if (demo) { msg('Demo stopped.'); return; }
+  if (demo) { msg('Demo stopped.'); if (ride.t >= 600) setTimeout(showSum, 300); return; }
   ride.done = true; save(); try { localStorage.setItem('driftLiveLast', JSON.stringify(ride)); } catch (e) {}
   lockMode(); const name = 'Drift Live ' + (ride.mode && ride.mode !== 'ride' ? ride.mode + ' ' : '') + new Date(ride.start).toLocaleString('sv').slice(0, 16).replace(':', '-').replace(' ', ' ');
   lastFiles = { fit: new File([buildFit(ride)], name + '.fit', { type: 'application/octet-stream' }), json: new File([JSON.stringify(ride)], name + '.json', { type: 'application/json' }) };
@@ -972,10 +975,46 @@ function showSum() {
     + box('Alpha 1 check', c && c.ok && c.a != null ? c.a.toFixed(2) : '–', c && c.ok && c.a != null ? 'at ' + Math.round(c.p) + ' W' + (prev.length ? ' · last ' + prev.length + ': ' + mean(prev.map(x => x.a)).toFixed(2) : '') : 'min ' + Math.max(0, S.warm - 10) + '–' + S.warm + ' at ' + S.chk + ' W')
     + box('Load', ($('load').textContent.match(/Load (\d+)/) || [])[1] || '–', 'recovery ' + (($('load').textContent.match(/→ (.+)$/) || [])[1] || '–'))
     + box('Signal', $('sgr').textContent, $('sgn').textContent || 'beats the strap missed') + '</div>';
+  h += gains(r, T, zc, pc, mm, drop, foot0);
   h += '<p class="small">Alpha 1 bands: green above ' + AO().toFixed(2) + ', orange to ' + AR().toFixed(2) + ', red under. Lactate is an estimate from alpha 1, about ±1 mmol.</p>';
   $('sumBody').innerHTML = h; $('dSum').showModal();
 }
 $('bSum').onclick = showSum;
+// what the ride did for you and the recovery: plain rules of thumb from the ride's own numbers
+function gains(r, T, zc, pc, mm, drop, foot0) {
+  const aer = zc.g + zc.y, P = (r.p || []).slice(0, T), kJ = P.reduce((s, v) => s + (v || 0), 0) / 1000;
+  const kcal = foot0 || kJ < 1 ? null : Math.round(kJ / 4.184 / 0.23);   // about 23% of the energy burned ends up as watts
+  const cf = (pc('g') * 0.5 + pc('y') * 0.65 + pc('r') * 0.8) / 100 || 0.55, carbG = kcal ? Math.round(kcal * cf / 4) : null, fatG = kcal ? Math.round(kcal * (1 - cf) / 9) : null;
+  const L = [], li = (k, s) => L.push('<li><b>' + k + '</b> ' + s + '</li>');
+  if (aer >= 2700) li('Aerobic base.', mm(aer) + ' under LT1 (green and orange). This is the time that builds mitochondria and capillaries in your legs, so the same watts cost you less over the coming weeks.');
+  else if (aer >= 600) li('Base maintenance.', mm(aer) + ' under LT1. Keeps the base ticking over; the big gains come from 60 to 120 minutes there.');
+  if (zc.g >= 1800) li('Fat use.', mm(zc.g) + ' in green trains your muscles to burn more fat, which saves glycogen for late in long rides.');
+  if (aer >= 1800) li('Heart.', 'Long steady riding raises the blood your heart pumps per beat, which is why heart rate at the same power drops over the weeks.');
+  if (T >= 5400) li('Durability.', 'Past 90 minutes the ride trains you to hold power while tired' + (drop != null ? ': today alpha 1 moved ' + (drop >= 0 ? '+' : '−') + Math.abs(drop).toFixed(2) + ' from the first to the last 30 min (' + (drop >= -0.05 ? 'very steady' : drop >= -0.10 ? 'some fade' : 'clear fade') + ').' : '.'));
+  if (pc('r') > 30) li('Red time.', mm(zc.r) + ' past LT1 adds fatigue faster than it adds base. Easier next time gives more benefit for less recovery.');
+  let h = L.length ? '<h3>What this ride did for you</h3><ul class="gain">' + L.join('') + '</ul>' : '';
+  const ld = $('load').textContent, load = +((ld.match(/Load (\d+)/) || [])[1] || 0), hm = ld.match(/→ (\d+) h/), ready = hm ? +hm[1] : null;
+  const box = (l, v, s) => '<div><small>' + l + '</small><b>' + v + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>';
+  if (!foot0) h += '<h3>Energy</h3><div class="sg2">' + box('Burned', kcal ? kcal + ' kcal' : '–', kcal ? Math.round(kJ) + ' kJ of work' : 'needs power')
+    + box('Carbs · fat', carbG ? carbG + ' g · ' + fatG + ' g' : '–', 'estimated from your zones') + '</div>';
+  const kg = S.kg || 73.5, tm = ready == null || demo ? '' : new Date((r.start || Date.now()) + T * 1000 + ready * 3600e3).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  const rec = [];
+  rec.push('<li><b>Recovered in about ' + (ready == null ? '–' : ready + ' h') + '</b>' + (tm ? ' (around ' + tm + ')' : '') + ', from load ' + load + '. ' + (ready == null ? '' : ready <= 18 ? 'An easy LT1 ride tomorrow is fine.' : ready <= 30 ? 'Tomorrow: easy or short, keep it green.' : 'Tomorrow: rest or a very easy spin.') + '</li>');
+  rec.push('<li><b>Eat within an hour:</b> ' + Math.round(kg * 0.3) + '–' + Math.round(kg * 0.5) + ' g protein and ' + (carbG ? 'about ' + Math.round(Math.min(carbG, kg * 1.2) / 10) * 10 + ' g carbs' : 'some carbs') + ' to refill what the ride used.</li>');
+  rec.push('<li><b>Fluids:</b> weigh yourself before and after; drink about 1.5 L for every kg lost.</li>');
+  rec.push('<li><b>Check tomorrow:</b> a Morning check heart rate more than 5 above normal means you are not recovered yet.</li>');
+  h += '<h3>Recovery</h3><ul class="gain">' + rec.join('') + '</ul>';
+  h += '<p class="small">Energy, carbs and recovery are rules of thumb from your power, alpha 1 zones and load, not measurements.</p>';
+  return h;
+}
+$('bSumSave').onclick = () => {
+  const d = new Date((ride && ride.start) || Date.now()), nm = 'Drift ride summary ' + d.toLocaleDateString('sv') + (demo ? ' demo' : '') + '.html';
+  const css = ':root{--g:#22c55e;--y:#f97316;--r:#ef4444}body{font:16px/1.45 system-ui,sans-serif;background:#090b0f;color:#f4f5f7;max-width:640px;margin:0 auto;padding:18px}h1{font-size:22px;margin:0 0 4px}h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a919e;margin:18px 0 8px}.small{font-size:13px;color:#8a919e}'
+    + '.sumv{border-radius:16px;padding:14px 16px;margin:4px 0 10px;background:#12151b}.sumv.g{background:var(--g);color:#0b0d10}.sumv.y{background:var(--y);color:#0b0d10}.sumv.r{background:var(--r);color:#0b0d10}.sumv b{display:block;font-size:20px}.sumv span{display:block;margin-top:4px;font-weight:600}'
+    + '.zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#12151b}.zbar i{display:block}.sg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg2 div{background:#12151b;border-radius:14px;padding:9px 12px}.sg2 small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a919e}.sg2 b{font-size:22px}.sg2 span{display:block;font-size:13px;color:#8a919e}.gain{padding-left:18px;margin:0}.gain li{margin:0 0 8px}';
+  const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + nm.replace('.html', '') + '</title><style>' + css + '</style><h1>Drift Live ride summary</h1>' + $('sumBody').innerHTML;
+  download(new File([html], nm, { type: 'text/html' })); msg('Saved ' + nm + ' to Downloads.');
+};
 // ---- 0.30: morning check (off the main screen): rMSSD, resting heart rate, alpha 1 and breathing from 2 minutes lying still
 const MK = 'driftLiveMorning';
 let morn = null;
