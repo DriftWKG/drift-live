@@ -34,11 +34,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto;letter-spacing:.01em}
 .clock.past{color:var(--mute)}
 /* hero: alpha 1 and the zone */
-.hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;margin-top:8px;padding:10px 16px 12px 18px;border-radius:18px;background:var(--tile);position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;margin-top:6px;padding:8px 16px 10px 18px;border-radius:18px;background:var(--tile);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--faint);transition:background .4s}
 .hero.g::before{background:var(--g)}.hero.y::before{background:var(--y)}.hero.r::before{background:var(--r)}
 .hero small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.hero b{display:block;font-size:clamp(64px,19vw,96px);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hero b{display:block;font-size:clamp(60px,18vw,92px);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .hz{display:grid;gap:2px;justify-items:end;text-align:right}
 .hz strong{font-size:clamp(22px,6.4vw,30px);font-weight:700;line-height:1.05;color:var(--mute)}
 .hero.g .hz strong{color:var(--g)}.hero.y .hz strong{color:var(--y)}.hero.r .hz strong{color:var(--r)}
@@ -46,7 +46,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .hz .nb{font-size:13px;color:var(--mute);font-weight:500}
 /* chart */
 .wrap{position:relative;margin-top:8px}
-.chart{touch-action:pan-y;cursor:grab;height:clamp(170px,calc(100svh - 548px),360px);background:var(--tile);border-radius:18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.chart{touch-action:pan-y;cursor:grab;height:clamp(170px,calc(100svh - var(--above,520px) - 14px),440px);background:var(--tile);border-radius:18px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .chart::-webkit-scrollbar{display:none}
 .chart svg{display:block}
 .lg{position:absolute;left:12px;top:8px;display:flex;gap:10px;font-size:11px;font-weight:700;letter-spacing:.04em;pointer-events:none}
@@ -76,7 +76,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 #sg.g,#sgr.g{color:var(--g)}#sg.y,#sgr.y{color:var(--warn)}#sg.r,#sgr.r{color:var(--r)}
 .sgn{font-size:11.5px;color:var(--mute);margin-top:2px}
 .pool{display:none}
-.tip{font-size:12px;color:var(--faint);text-align:center;margin:8px 0 0}
+.tip{font-size:12px;color:var(--faint);text-align:center;margin:6px 0 0}.tip[hidden]{display:none}
 /* controls */
 .msg{font-size:14px;color:var(--warn);margin:8px 2px 0;min-height:1.2em}
 .msg .mini{display:inline-block;font:600 14px Barlow,system-ui,sans-serif;min-height:40px;padding:0 12px;margin:6px 6px 0 0;border-radius:10px;border:0;background:var(--btn);color:var(--ink)}
@@ -121,7 +121,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .pick button small{font-size:12px;color:var(--mute);font-weight:500}
 .pick button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--ok)}
 .pick button.shown{opacity:.6}
-@media(min-width:700px){.slots{grid-template-columns:repeat(3,1fr)}.chart{height:clamp(200px,calc(100svh - 470px),420px)}}
+@media(min-width:700px){.slots{grid-template-columns:repeat(3,1fr)}.chart{height:clamp(200px,calc(100svh - var(--above,470px) - 14px),480px)}}
 /* ---- look B: Zone (the hero fills with the zone colour; tiles flat on the background with hairlines) ---- */
 [data-look=B] .hero{background:var(--tile)}[data-look=B] .hero::before{width:auto;right:0;opacity:.9}
 [data-look=B] .hero>*{position:relative}[data-look=B] .hero.g b,[data-look=B] .hero.y b,[data-look=B] .hero.r b,[data-look=B] .hero.g small,[data-look=B] .hero.y small,[data-look=B] .hero.r small,[data-look=B] .hero.g .hz *,[data-look=B] .hero.y .hz *,[data-look=B] .hero.r .hz *{color:#0b0d10!important}
@@ -131,7 +131,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 [data-look=C] .hero{grid-template-columns:1fr;justify-items:center;text-align:center;background:transparent;padding:2px 0 4px;gap:0}[data-look=C] .hero::before{display:none}
 [data-look=C] .hero small{display:none}[data-look=C] .hero b{font-size:clamp(84px,27vw,124px)}
 [data-look=C] .hz{justify-items:center;text-align:center;display:flex;gap:10px;align-items:baseline}[data-look=C] .hz .nb{display:none}
-[data-look=C] .chart{height:clamp(170px,calc(100svh - 470px),400px);background:transparent;border-radius:0;border-block:1px solid var(--rule)}[data-look=C] .lt1lab{background:var(--bg)}
+[data-look=C] .chart{background:transparent;border-radius:0;border-block:1px solid var(--rule)}[data-look=C] .lt1lab{background:var(--bg)}
 [data-look=C] .slots{grid-template-columns:repeat(3,1fr);gap:0}[data-look=C] .card{background:transparent;border-radius:0;padding:8px 6px;height:clamp(84px,11.5svh,100px);align-items:center;text-align:center}
 [data-look=C] .slots>.card:not(:nth-child(3n)){border-right:1px solid var(--rule)}[data-look=C] .slots>.card:nth-child(-n+3){border-bottom:1px solid var(--rule)}
 [data-look=C] .card>b{font-size:clamp(28px,8.6vw,40px)}[data-look=C] .mini{gap:6px;font-size:11.5px;justify-content:center}[data-look=C] .mini i:nth-child(n+3){display:none}
@@ -152,11 +152,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
   <section class="hero" id="laT" aria-label="Alpha 1 and zone">
     <div><small>Alpha 1</small><b id="la">–</b></div>
-    <div class="hz"><strong id="zw">Waiting</strong><span id="lad"></span><span class="nb" id="lan">needs 2 min of beats</span></div>
+    <div class="hz"><strong id="zw">Waiting</strong><span><span id="lad"></span> <span class="nb" id="lan">needs 2 min of beats</span></span></div>
   </section>
-  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><div class="lg" aria-hidden="true"><i class="p" id="lgP">Power</i><i class="h">HR</i><i class="a">α1</i></div><span class="lt1lab" id="lt1lab">LT1</span><button class="live" id="live" hidden>Live ▶</button></div>
   <div class="slots" id="slots"></div>
-  <p class="tip">Hold a tile to change it</p>
+  <p class="tip" id="tip">Hold a tile to change it</p>
+  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><div class="lg" aria-hidden="true"><i class="p" id="lgP">Power</i><i class="h">HR</i><i class="a">α1</i></div><span class="lt1lab" id="lt1lab">LT1</span><button class="live" id="live" hidden>Live ▶</button></div>
   <div class="pool" id="pool">
     <div class="card pw" data-k="pw"><small id="pwL">Power · 3 sec</small><b id="p3">–</b><div class="mini"><i>Avg <em id="pa">–</em></i><i><span id="l10">10 s</span> <em id="p10">–</em></i><i><span id="l30">30 s</span> <em id="p30">–</em></i></div></div>
     <div class="card hr" data-k="hr"><small>Heart rate</small><b id="hr">–</b><div class="mini"><i id="hrd">&nbsp;</i><i>Avg <em id="ha">–</em></i></div></div>
@@ -540,7 +540,7 @@ function tiles(t) {
   if (!FT1) $('cad').textContent = r.c[t - 1] || '–';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
   const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'hero ' + z; $('zw').textContent = z === 'r' ? 'Past LT1' : z === 'y' ? 'Near LT1' : z === 'g' ? 'Under LT1' : (L ? 'Paused' : 'Waiting'); $('light').className = 'frame ' + z;
-  if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol)'; $('lan').textContent = 'lactate estimate'; }
+  if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol)'; $('lan').textContent = 'est.'; }
   else { $('la').textContent = '–'; $('lad').textContent = ''; $('lan').textContent = t < 130 ? 'needs 2 min of beats' : 'beats too noisy: wet the strap'; }
   { const BR = (r.br || []).filter(q => q[0] <= t), b = BR[BR.length - 1]; $('brv').textContent = b && t - b[0] < 40 ? Math.round(b[1]) + ' /min' : '–'; }
   const ARt = (r.art || []).filter(q => q[0] <= t), ar = ARt[ARt.length - 1], sg = $('sg');
@@ -851,7 +851,7 @@ function pickTile(slotI) {
   for (const k of Object.keys(TILE_NAMES)) {
     const b = document.createElement('button'); b.innerHTML = '<span>' + TILE_NAMES[k][0] + '</span><small>' + TILE_NAMES[k][1] + '</small>';
     if (k === cur) b.setAttribute('aria-current', 'true'); else if (keys.includes(k)) b.className = 'shown';
-    b.onclick = () => { const j = keys.indexOf(k); if (j >= 0) keys[j] = cur; keys[slotI] = k; S.tiles = keys; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} layTiles(); d.close(); if (ride) tiles(follow ? ride.t : pick != null ? pick : viewT()); };
+    b.onclick = () => { S.tileTip = 1; const j = keys.indexOf(k); if (j >= 0) keys[j] = cur; keys[slotI] = k; S.tiles = keys; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} layTiles(); $('tip').hidden = true; fitChart(); d.close(); if (ride) tiles(follow ? ride.t : pick != null ? pick : viewT()); };
     box.appendChild(b);
   }
   d.showModal();
@@ -864,8 +864,10 @@ $('tileReset').onclick = () => { S.tiles = TILE_DEF.slice(); try { localStorage.
   for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('slots').addEventListener(ev, end);
   $('slots').addEventListener('contextmenu', e => e.preventDefault());
 }
-$('sLook').value = S.look || 'A'; $('sLook').onchange = () => { S.look = $('sLook').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} setLook(); if (ride) draw(); };
-layTiles();
+$('sLook').value = S.look || 'A'; $('sLook').onchange = () => { S.look = $('sLook').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} setLook(); fitChart(); if (ride) draw(); };
+function fitChart() { const el = $('chart'), top = el.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty('--above', Math.round(top) + 'px'); }
+window.addEventListener('resize', () => { fitChart(); if (ride) draw(); });
+layTiles(); $('tip').hidden = !!S.tileTip; fitChart();
 
 applyMode();
 const zcShow = () => { const on = S.zc !== false; $('bZc').setAttribute('aria-checked', String(on)); $('bZct').textContent = on ? 'On' : 'Off'; };
