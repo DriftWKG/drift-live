@@ -26,7 +26,8 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
 .app{padding-block:14px 18px;padding-left:max(3vw,12px,env(safe-area-inset-left,0px));padding-right:max(3vw,12px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.bar h1{font-size:20px;margin:0;font-weight:700;letter-spacing:.02em}
+.bar h1.al{color:#0b0d10;padding:2px 10px;border-radius:8px;animation:alIn .25s ease-out}.bar h1.al.g{background:var(--g)}.bar h1.al.y{background:#facc15}.bar h1.al.o{background:var(--y)}.bar h1.al.r{background:var(--r);color:#fff}@keyframes alIn{from{transform:scale(.92);opacity:.3}}
+.bar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:20px;margin:0;font-weight:700;letter-spacing:.02em}
 .clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin-left:auto}
 .dot{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
 .dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rule)}
@@ -98,6 +99,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .efT{grid-column:span 2}.efm{display:flex;gap:22px;align-items:flex-end;margin-top:2px}.efm div{display:flex;flex-direction:column}.efm span{color:var(--mute);font-size:12px;margin-top:2px}.tile .efm b{font-size:clamp(34px,9vw,52px)}.tile b.dr{color:var(--mute)}.tile b.dr.g{color:var(--g)}.tile b.dr.y{color:var(--y)}.tile b.dr.r{color:var(--r)}
 .efc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:8px}.efc>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}.efc>b{font-size:18px;color:var(--mute)}.efc i{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.efc em{display:block;font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hrrT b{font-size:clamp(30px,6vw,52px);color:var(--hr)}.hrrT span{color:var(--mute)}
+.efT{position:relative}.qdot{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer}.qdot::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--mute);border:1.5px solid var(--mute)}body.quiet .qdot::after{background:none}body.quiet .efT:not(.enT) .efc,body.quiet .efT .efx{display:none}.efT small{padding-right:22px}
 .efc.en{grid-template-columns:1fr 1fr}.efc.en>div:first-child em{color:var(--y)}.efc.en>div:last-child em{color:var(--pw)}.tile b.fnow{color:var(--mute)}
 .tile.xs{padding-top:6px;padding-bottom:7px}.tile.xs b{font-size:clamp(26px,6vw,40px)}
 .efx{margin:7px 0 0;font-size:13px;line-height:1.3;color:var(--mute)}.efx b{font-size:inherit;color:var(--ink)}
@@ -108,7 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sheet{width:min(560px,100vw);max-width:100vw;max-height:88svh;margin:auto auto 0;padding:0 18px 22px;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px rgba(0,0,0,.5);overflow-y:auto}
 @media(min-width:700px){.sheet{margin:auto;border-radius:20px}}
 @media(min-width:900px) and (orientation:landscape){   /* 0.34: wide screens (Surface, laptop): all cards in two rows of six, so the chart fits under them */
-  .app{max-width:none}.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.tiles>.tile{order:9}.tiles>.pw{order:1}.tiles>.hr{order:2}.tiles>.hrrT{order:3}.tiles>.la{order:4}.tiles>.zt{order:5}.tiles>.efT{order:6}.tiles>.sm:has(#cad){order:7}.tiles>.efT+.efT{order:8}.tiles>.enT{grid-column:span 3}.tiles .zt b{font-size:clamp(24px,4.3vh,50px);gap:4px}.tiles .rows .sig em{font-size:clamp(13px,2vh,20px)}.tiles .rows .sig i{font-size:12px}.tiles .rows i{font-size:12px}.efc i{font-size:10px}.efc em{font-size:13px}.efc{gap:4px}.efc>div{padding:4px 6px}.hrrT b{font-size:clamp(30px,5vh,52px)}.hrrT span{font-size:12.5px}.big{grid-row:auto}
+  .app{max-width:none}.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.tiles>.tile{order:9}.tiles>.pw{order:1}.tiles>.hr{order:2}.tiles>.hrrT{order:3}.tiles>.la{order:4}.tiles>.zt{order:5}.tiles>.efT{order:6}.tiles>.efT+.efT{order:8}.tiles>.enT{grid-column:span 3}.tiles .zt b{font-size:clamp(24px,4.3vh,50px);gap:4px}.tiles .rows .sig em{font-size:clamp(13px,2vh,20px)}.tiles .rows .sig i{font-size:12px}.tiles .rows i{font-size:12px}.efc i{font-size:10px}.efc em{font-size:13px}.efc{gap:4px}.efc>div{padding:4px 6px}.hrrT b{font-size:clamp(30px,5vh,52px)}.hrrT span{font-size:12.5px}.big{grid-row:auto}
   .big b{font-size:clamp(52px,9.5vh,110px)}.la b{font-size:clamp(40px,7.5vh,80px)}.zt b{font-size:clamp(30px,5.5vh,60px)}.sm b{font-size:clamp(30px,5.5vh,60px)}.xs b{font-size:clamp(26px,4.5vh,48px)}
   .tile .efm b{font-size:clamp(32px,5.5vh,56px)}.efc em{font-size:14px}.efx{font-size:12.5px}.tile{padding:7px 11px 8px}
   .rows em{font-size:clamp(18px,3.2vh,30px)}.rows i{font-size:13px}.rows .sig em{font-size:clamp(15px,2.4vh,22px)}
@@ -134,7 +136,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .app{padding-block:6px 14px}
   .bar{margin-bottom:6px}.clock{font-size:26px}.lrow{margin-bottom:6px}.load{font-size:14px}
   .tiles{gap:6px}
-  .big{grid-row:auto;grid-column:span 2}.la,.zt,.sm{grid-column:span 2}.hrrT{grid-column:1/-1;display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:10px}.hrrT b{font-size:26px}.hrrT span{margin:0;font-size:12.5px}.efT{grid-column:1/-1}.efT .efm b{font-size:40px}.efc em{font-size:14px}
+  .big{grid-row:auto;grid-column:span 2}body:not(.allc) .tiles>.pc{display:none}.la,.zt{grid-column:span 2}.sm{grid-column:span 1}.sm b,.xs b{font-size:23px}.sm small{font-size:9.5px;letter-spacing:.03em}.sm span{font-size:10.5px}.big b{font-size:46px!important}.tiles{gap:5px}.tile{padding:4px 9px 6px}.rows em{font-size:18px}.rows i{font-size:12px}.zt .rows em{font-size:17px}.la b{font-size:38px}.zt b{font-size:clamp(24px,7vw,36px)!important}.tiles .efT .efm b{font-size:30px!important}.efc em{font-size:12.5px}.efc>div{padding:3px 7px}.lrow{margin-bottom:4px}.bar{margin-bottom:2px}.tiles .efT .efm b{font-size:34px}.efx{font-size:12px;margin-top:5px}.efc{margin-top:5px}.hrrT{grid-column:1/-1;display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:10px}.hrrT b{font-size:26px}.hrrT span{margin:0;font-size:12.5px}.efT{grid-column:1/-1}.efT .efm b{font-size:40px}.efc em{font-size:14px}
   .tile{padding:5px 9px 7px;border-radius:10px}
   .tile small{font-size:10.5px}
   .tile span{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -149,7 +151,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
 <div class="app">
   <div class="bar">
-    <h1>Drift Lab Live</h1>
+    <h1 id="appName">Drift Lab Live</h1>
     <span class="dot" id="dP">Power</span>
     <span class="dot" id="dH">HR</span>
     <span class="fuel" id="fuel"></span>
@@ -171,15 +173,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile la" id="laT"><small>Alpha 1 · lactate est.</small><b id="la">–</b><span id="lad">needs 2 min of beats</span></div>
     <div class="tile zt"><small>Zone time</small><b><i class="zd g" aria-label="Green"></i><i class="mx" id="mg">0.8×</i><span id="zg">0:00</span></b>
       <div class="rows"><div class="zy"><i><i class="zd y" aria-label="Orange"></i><i class="mx" id="my">1.1×</i><strong class="ex" id="ey"></strong></i><em id="zy">0:00</em></div><div class="zr"><i><i class="zd r" aria-label="Red"></i><i class="mx" id="mr">1.5×</i><strong class="ex" id="er"></strong></i><em id="zr">0:00</em></div></div></div>
-    <div class="tile efT" id="efT"><small>Efficiency factor (EF) = watts ÷ heart rate</small>
+    <div id="efHold" hidden><!-- 0.37: EF card removed at his word (CLI kept); its numbers still feed the CLI halves -->
       <div class="efm"><div><b id="ef">–</b><span>whole ride</span></div><div><b id="dr" class="dr">–</b><span>drift</span></div></div>
       <div class="efc"><div><i id="h1L">First half</i><em id="h1">–</em></div><b>→</b><div><i id="h2L">Second half</i><em id="h2">–</em></div></div>
-      <p class="efx" id="efx"></p></div>
-    <div class="tile efT"><small>Cardiac load index (CLI) = heart rate ÷ W/kg · lower is better</small>
+      <p id="efx"></p></div>
+    <div class="tile efT"><button type="button" class="qdot" id="qDot" aria-label="Show or hide the words"></button><small>Cardiac load index (CLI) = heart rate ÷ W/kg · lower is better</small>
       <div class="efm"><div><b id="cli">–</b><span>whole ride</span></div><div><b id="cdr" class="dr">–</b><span>drift</span></div></div>
       <div class="efc"><div><i id="c1L">First half</i><em id="c1">–</em></div><b>→</b><div><i id="c2L">Second half</i><em id="c2">–</em></div></div>
       <p class="efx" id="cx"></p></div>
-    <div class="tile efT enT"><small>Energy · fuel from lactate</small>
+    <div class="tile efT enT pc"><small>Energy · fuel from lactate</small>
       <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span>carbs now</span></div></div>
       <div class="efc en"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div></div></div>
     <div class="tile sm"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
@@ -238,7 +240,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Sound</h3>
-  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
   <p class="small">Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
 </dialog>
 
@@ -288,6 +290,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.37</b> A small dot in the CLI card hides or shows its words (the halves and what it means). EF card removed; CLI (heart rate ÷ W/kg) is the full card, with its drift and the two halves. The phone drops the energy card, shows CLI small (value and drift) and puts cadence, VO2 cost, VO2max and weight in one row; the computer shows everything. Settings → Cards on the phone can bring energy back. Alerts show at the top in place of the app name for a few seconds, in their colour: green, orange or red zone changes, fuel, a lost or returning sensor, poor signal.</li>
     <li><b>0.36</b> Renamed Drift Lab Live.</li>
     <li><b>0.35</b> Energy card: active kcal, carbs and fat burned (share and grams) and the carb share right now, from your lactate estimate second by second. HR reserve card sits beside heart rate and shows how much of the reserve you are using now. VO2max estimate card beside VO2 cost: the Lab's model when the ride pins LT1, otherwise from steady stretches using your heart-rate reserve. Max and resting heart rate in Settings.</li>
     <li><b>0.34</b> Fits any window: on wide screens (Surface, laptop) the cards sit in two rows of six and the chart fills what is left; on any screen the chart sizes itself to the window. CLI card under EF (heart rate ÷ W/kg, lower is better) with its own drift, halves and meaning. HR reserve card (max − resting, today's morning check if you did one, and where your heart rate sits in it now) and a Weight card. Max and resting heart rate in Settings.</li>
@@ -345,7 +348,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.36', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.37', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -406,6 +409,7 @@ function footSample(v, f) {   // one second on foot
 // ---- drop-out alarm: beeps, voice and a flashing frame if the strap, trainer or GPS goes quiet mid-ride
 const watch = { h: { seen: 0, lost: 0, at: 0 }, p: { seen: 0, lost: 0, at: 0 } };
 function alarm(say0, text) {
+  banner(say0.replace('G P S', 'GPS').replace('.', ''), 'r');
   msg(text); const fr = $('light'); fr.classList.remove('lost'); void fr.offsetWidth; fr.classList.add('lost'); setTimeout(() => fr.classList.remove('lost'), 4200);
   if (+S.snd === 0) return; beep(330, 3); setTimeout(() => beep(330, 3), 1000);
   say(say0, 2000, true);
@@ -414,7 +418,7 @@ function watchdog(now) {
   if (demo || !timer) return;
   const chk = (k, at, drop, lim, sayN, name, fix) => { const w = watch[k]; if (at) w.seen = 1; if (!w.seen) return; const lost = drop || now - at > lim;
     if (lost && (!w.lost || now - w.at > 120000)) { w.lost = 1; w.at = now; logEv(name + ' lost'); alarm(sayN + ' lost.', name + ' lost: ' + fix); }
-    else if (!lost && w.lost) { w.lost = 0; logEv(name + ' back'); msg(name + ' back.'); say(sayN + ' back.'); } };
+    else if (!lost && w.lost) { w.lost = 0; logEv(name + ' back'); msg(name + ' back.'); banner(name + ' back', 'g'); say(sayN + ' back.'); } };
   chk('h', live.hrAt, live.hDrop, 6000, 'Heart rate', 'Heart rate', 'wet the strap and check it is snug. Reconnecting…');
   if (foot()) chk('p', gps.at, false, 15000, 'G P S', 'GPS', 'keep the app open on screen, out in the open.');
   else chk('p', live.pwAt, live.pDrop, 20000, 'Power', 'Power', 'check the Kickr is on. Reconnecting…');
@@ -580,7 +584,7 @@ let pick = null;   // a moment tapped on the chart (seconds), shown until the ch
 function render() { draw(); tiles(follow ? ride.t : pick != null ? pick : viewT()); if (fitChart()) draw(); }
 // 0.34: the chart fills what is left of the window, whatever the screen (phone, Surface, laptop); never under 180 px
 function fitChart() { const el = $('chart'), rp = $('rpRow').hidden ? 0 : $('rpRow').offsetHeight + 8, top = el.getBoundingClientRect().top + window.scrollY;
-  const h = Math.round(Math.max(window.innerWidth >= 900 ? 140 : 180, window.innerHeight - top - rp - 12)); if (Math.abs(el.offsetHeight - h) > 2) { el.style.height = h + 'px'; return true; } return false; }
+  const h = Math.round(Math.max(window.innerWidth >= 900 ? 140 : 150, window.innerHeight - top - rp - 12)); if (Math.abs(el.offsetHeight - h) > 2) { el.style.height = h + 'px'; return true; } return false; }
 window.addEventListener('resize', () => { if (fitChart() && ride) draw(); });
 setTimeout(() => { if (fitChart() && ride) draw(); }, 0);
 const spanOf = r => r.review ? Math.max(300, Math.min(1200, Math.round((r.tFull || r.t) / 2))) : 1200;   /* seconds per screen width: 20 min live; an opened file is at least two screens wide so there is always room to slide */
@@ -744,12 +748,17 @@ function say(text, delay = 0, urgent = false) {
 }
 document.addEventListener('pointerdown', voiceOn, { once: true, capture: true });
 function beep(f, n) { if (!actx) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
+// 0.37: every alert also shows for a few seconds in place of the app name at the top, then the name comes back
+let bnT = null;
+function banner(text, cls) { const h = $('appName'); clearTimeout(bnT); h.textContent = text; h.className = 'al ' + cls; void h.offsetWidth;
+  bnT = setTimeout(() => { h.textContent = 'Drift Lab Live'; h.className = ''; }, 2500); }
 function cue(z) {
+  if (S.zc !== false) banner(z === 'g' ? 'Green · steady' : z === 'y' ? 'Orange · near LT1 · hold' : foot() ? 'Red · over LT1 · slow down' : 'Red · over LT1 · ease 10 W', z === 'g' ? 'g' : z === 'y' ? 'o' : 'r');
   if (+S.snd === 0 || S.zc === false) return;   // 0.22: the green/orange/red switch mutes only the colour cues
   beep(z === 'g' ? 880 : z === 'y' ? 660 : 440, z === 'g' ? 1 : z === 'y' ? 2 : 3);
   say(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z], z === 'g' ? 400 : z === 'y' ? 700 : 950);
 }
-function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); say('Fuel.', 1400);   /* 0.24 (he asked): just 'Fuel', no grams */ }
+function fuelCue() { banner('Fuel · eat and drink', 'y'); if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); say('Fuel.', 1400);   /* 0.24 (he asked): just 'Fuel', no grams */ }
 function cueCheck(a) {
   const z = zoneOf(a);
   const quiet = ride.t < S.warm * 60;   /* no cues in the warm-up: alpha 1 is unsettled there */
@@ -762,7 +771,8 @@ function cueCheck(a) {
 let sigBad = 0, sigWarned = false;
 function sigCheck(ar) {
   if (ar == null || ar <= 0.05) { sigBad = 0; if (ar != null && ar < 0.02) sigWarned = false; return; }
-  if (++sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); say('Poor heart signal. Wet or move the strap.', 700, true); }
+  if (++sigBad === 6 && !sigWarned) banner('Poor signal · wet the strap', 'o');
+  if (sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); say('Poor heart signal. Wet or move the strap.', 700, true); }
 }
 // 0.30: replay an opened ride at 1 to 50x: the ride is cut at the play-head and drawn as if it were live
 const SPEEDS = [1, 2, 3, 4, 5, 10, 20, 30, 50], PS = ['p', 'h', 'c', 'sp', 'gr', 'd', 'al'], EV = ['alpha', 'lac', 'art', 'br', 'brRaw'];
@@ -777,6 +787,10 @@ $('bRp').onclick = () => {
     if (rp.t >= rp.full.t) { rpEnd(); msg('Replay finished.'); return; } ride = rpCut(rp.full, Math.max(1, Math.floor(rp.t))); follow = true; pick = null; render(); }, 100);
   rpShow(); };
 $('bSpd').onclick = () => { const i = SPEEDS.indexOf(S.rpSpd || 10); S.rpSpd = SPEEDS[(i + 1) % SPEEDS.length]; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} rpShow(); };
+document.body.classList.toggle('quiet', !!S.quiet);   /* 0.37: the dot in the CLI card hides or shows its words (the halves and the meaning line) */
+$('qDot').onclick = () => { S.quiet = !S.quiet; document.body.classList.toggle('quiet', S.quiet); try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} if (ride) render(); else fitChart(); };
+$('sPc').value = S.allc ? '1' : '0'; document.body.classList.toggle('allc', !!S.allc);
+$('sPc').onchange = () => { S.allc = $('sPc').value === '1'; document.body.classList.toggle('allc', S.allc); try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} if (ride) render(); };
 $('bVoice').onclick = () => { audioOn(); if (+S.snd !== 2) { msg('Cues are set to ' + (+S.snd ? 'beeps only' : 'off') + ': pick Beeps and voice.'); return; } beep(880, 1); say('Green. Steady. Fuel.', 300); };
 $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} audioOn(); if (S.snd) cue('g'); };
 
@@ -972,13 +986,13 @@ function showSum() {
   const aOf = q => q[2] != null ? q[2] : 1, zc = zoneSecs(r.lac, T).zc;
   const zt = zc.g + zc.y + zc.r, pc = z => zt ? zc[z] / zt * 100 : 0, mm = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h' : m + ' min'; };
   const D = durab(r, T), c = checkA(r), H = r.h.filter(v => v > 0), drop = D.late && D.early.a != null && D.late.a != null ? D.late.a - D.early.a : null, foot0 = r.mode === 'hike';
-  const drTxt = $('dr').textContent, drV = /%/.test(drTxt) ? parseFloat(drTxt.replace('−', '-').replace(/[^\d.+-]/g, '')) : null;
+  const drTxt = $('cdr').textContent, drV = /%/.test(drTxt) ? parseFloat(drTxt.replace('−', '-').replace(/[^\d.+-]/g, '')) : null;
   let cls, head, next;
   if (zt < 600) { cls = ''; head = 'Too short for a verdict.'; next = 'Alpha 1 needs about 10 minutes of clean beats.'; }
   else if (pc('r') <= 10) { cls = 'g'; head = foot0 ? 'Easy and under LT1 the whole way.' : 'Controlled: under LT1 for ' + Math.round(100 - pc('r')) + '% of the ride.'; next = foot0 ? 'Good aerobic time. Nothing to change.' : 'Next LT1 ride: same watts. Add 2 W once heart rate at this power has come down.'; }
   else if (pc('r') <= 30) { cls = 'y'; head = 'Mostly controlled: ' + mm(zc.r) + ' past LT1 (' + Math.round(pc('r')) + '%).'; next = 'Same watts next time and watch the last hour; ease 5 W if orange turns red.'; }
   else { cls = 'r'; head = 'Too much past LT1: ' + mm(zc.r) + ' (' + Math.round(pc('r')) + '% of the ride).'; next = foot0 ? 'Slow down a little on the climbs next time.' : 'Next: do not add watts until more of the ride stays green or orange. If red comes early, ease 5 W.'; }
-  if (drV != null && drV > 3) next += ' EF drift ' + drV.toFixed(1) + '%: check heat, fluids and carbs.';
+  if (drV != null && drV > 3) next += ' CLI drift +' + drV.toFixed(1) + '%: check heat, fluids and carbs.';
   const d = new Date(r.start || Date.now()), when = r.review ? r.review : d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const box = (l, v, s) => '<div><small>' + l + '</small><b>' + v + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>';
   const prev = checkList().filter(x => x.start !== r.start && (x.mode || 'ride') === (r.mode || 'ride')).slice(-5);
@@ -987,7 +1001,7 @@ function showSum() {
   h += '<h3>Zones</h3><div class="zbar"><i style="width:' + pc('g') + '%;background:var(--g)"></i><i style="width:' + pc('y') + '%;background:var(--y)"></i><i style="width:' + pc('r') + '%;background:var(--r)"></i></div>';
   h += '<p class="small" style="margin:0 0 6px">Green ' + mm(zc.g) + ' · Orange ' + mm(zc.y) + ' · Red ' + mm(zc.r) + '</p>';
   h += '<div class="sg2">' + box(foot0 ? 'Pace' : 'Power', $('pa').textContent + (foot0 ? ' /mi' : ' W'), 'average') + box('Heart rate', H.length ? Math.round(mean(H)) : '–', 'average · peak ' + (H.length ? Math.max(...H) : '–'))
-    + box('EF', $('ef').textContent, drTxt) + box('CLI', $('cli').textContent, $('cdr').textContent !== '–' ? 'drift ' + $('cdr').textContent : 'lower is better')
+    + box('CLI', $('cli').textContent, $('cdr').textContent !== '–' ? 'drift ' + $('cdr').textContent : 'lower is better')
     + box('Load', ($('load').textContent.match(/Load (\d+)/) || [])[1] || '–', 'recovery ' + (($('load').textContent.match(/~(\d+ h)/) || [])[1] || '–'))
     + box('Signal', $('sgr').textContent, $('sgn').textContent || 'beats the strap missed') + '</div>';
   if (!foot0) h += estHtml(r, T);
