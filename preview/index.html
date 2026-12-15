@@ -218,7 +218,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Look</h3>
-  <div class="grid one"><label for="sLook">Screen style<select id="sLook"><option value="A">A · Cards</option><option value="B">B · Zone</option><option value="C">C · Instrument</option></select></label></div>
+  <div class="grid one"><label for="sLook">Screen style<select id="sLook"><option value="B">Zone (default)</option><option value="A">Cards</option><option value="C">Instrument</option></select></label></div>
   <h3>Sound</h3>
   <div class="grid one"><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
   <p class="small">Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
@@ -298,7 +298,7 @@ const $ = id => document.getElementById(id);
 const S = { v: 2, mode: 'ride', cap: 152, lt1: 2.1, ao: 0.75, ar: 0.70, hcap: 152, hao: 0.75, har: 0.70, warm: 20, kg: 73.5, near: 0.3, snd: 2, fuel: 10, carb: 60, ftp: 300 };
 const F = { sCap: 'cap', sLt1: 'lt1', sAo: 'ao', sAr: 'ar', sHcap: 'hcap', sHao: 'hao', sHar: 'har', sWarm: 'warm', sKg: 'kg', sFuel: 'fuel', sCarb: 'carb', sFtp: 'ftp' };
 try { const o = JSON.parse(localStorage.getItem('driftLiveSettings') || '{}'); if ((o.v || 0) < 2) { delete o.fuel; o.v = 2; } Object.assign(S, o); if (S.mode !== 'ride' && S.mode !== 'hike') S.mode = 'ride'; } catch (e) {}
-const setLook = () => { document.documentElement.dataset.look = ['A', 'B', 'C'].includes(S.look) ? S.look : 'A'; }; setLook();   // 0.30 preview: three looks to choose from
+const setLook = () => { document.documentElement.dataset.look = ['A', 'B', 'C'].includes(S.look) ? S.look : 'B'; }; setLook();   // 0.30 preview: three looks to choose from
 for (const id in F) { $(id).value = S[F[id]]; $(id).onchange = () => { const v = +$(id).value; if (v > 0 || ((id === 'sFuel' || id === 'sCarb') && v === 0 && $(id).value !== '')) S[F[id]] = v; else $(id).value = S[F[id]]; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} fuelText(); if (ride) render(); }; }
 const CAP = () => foot() ? S.hcap : S.cap, LT1 = () => S.lt1, AO = () => foot() ? S.hao : S.ao, AR = () => foot() ? S.har : S.ar;   /* the hike has its own limit and colour points (same as the bike to start) */
 const feedG = () => Math.round(S.carb * S.fuel / 60);
@@ -864,7 +864,7 @@ $('tileReset').onclick = () => { S.tiles = TILE_DEF.slice(); try { localStorage.
   for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('slots').addEventListener(ev, end);
   $('slots').addEventListener('contextmenu', e => e.preventDefault());
 }
-$('sLook').value = S.look || 'A'; $('sLook').onchange = () => { S.look = $('sLook').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} setLook(); fitChart(); if (ride) draw(); };
+$('sLook').value = S.look || 'B'; $('sLook').onchange = () => { S.look = $('sLook').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} setLook(); fitChart(); if (ride) draw(); };
 function fitChart() { const el = $('chart'), top = el.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty('--above', Math.round(top) + 'px'); }
 window.addEventListener('resize', () => { fitChart(); if (ride) draw(); });
 layTiles(); $('tip').hidden = !!S.tileTip; fitChart();
