@@ -207,6 +207,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <button id="bAbout">About</button>
     <button id="bMorn">Morning check</button>
     <button id="bSum">Ride summary</button>
+    <button id="bDemo2">Demo 2: push lines</button>
   </div>
 </div>
 
@@ -290,6 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.42</b> Demo 2 (bottom buttons): plays all 70 push lines at random, with the alpha 1 card, what to do and the banner, in a robot voice. Push cues on a real ride use the robot voice too.</li>
     <li><b>0.41</b> New push lines: drill-instructor and movie lines, City Slicker, more swearing.</li>
     <li><b>0.40</b> Push cues: after 20 minutes, when alpha 1 (3-min average) is 0.92 or higher and your heart rate is more than 5 bpm under your limit, at most once every 10 minutes the voice tells you there is room to push: usually a plain cue, about 1 in 3 times a funny one (10 per alpha band, 0.92 up to 1.20+). The green banner shows 'Push harder'. The colour-cue switch mutes them too.</li>
     <li><b>0.39</b> CLI card: no description line, shorter title and smaller; on phones its numbers and the two halves sit side by side, and the chart is taller.</li>
@@ -352,7 +354,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.41', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.42', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -762,10 +764,10 @@ function audioOn() { try { actx = actx || new (window.AudioContext || window.web
 let vPrimed = false, vVoice = null, vTimer = null;
 function pickVoice() { try { const V = speechSynthesis.getVoices(); vVoice = V.find(v => /^en[-_]US/i.test(v.lang) && v.localService) || V.find(v => /^en[-_]US/i.test(v.lang)) || V.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
 function voiceOn() { if (vPrimed || !window.speechSynthesis) return; try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); vPrimed = true; } catch (e) {} }
-function say(text, delay = 0, urgent = false) {
-  if (+S.snd !== 2 || !window.speechSynthesis) return;
+function say(text, delay = 0, urgent = false, robot = false, done = null) {
+  if (+S.snd !== 2 || !window.speechSynthesis) { if (done) setTimeout(done, 2500); return; }
   clearTimeout(vTimer);
-  vTimer = setTimeout(() => { try { if (urgent) speechSynthesis.cancel(); speechSynthesis.resume(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (vVoice) u.voice = vVoice; u.rate = 1.05; u.volume = 1; speechSynthesis.speak(u); } catch (e) {} }, delay);
+  vTimer = setTimeout(() => { try { if (urgent) speechSynthesis.cancel(); speechSynthesis.resume(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (vVoice) u.voice = vVoice; u.rate = robot ? 0.92 : 1.05; u.pitch = robot ? 0.1 : 1; u.volume = 1; if (done) { u.onend = done; u.onerror = done; } speechSynthesis.speak(u); } catch (e) {} }, delay);
 }
 document.addEventListener('pointerdown', voiceOn, { once: true, capture: true });
 function beep(f, n) { if (!actx) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
@@ -792,8 +794,21 @@ function pushCheck(a) {
   const fun = Math.random() < 1 / 3, ser = ['Alpha ' + A + '. Room to push: add ' + w + ' watts.', 'Alpha ' + A + '. Still easy. Try ' + w + ' watts more.', 'Alpha ' + A + '. Plenty under L T 1. Push a little harder.'];
   const line = fun ? PUSH_FUN[k][pushPick('f' + k, 10)] : ser[pushPick('s' + k, 3)];
   banner('Push harder · alpha ' + A, 'g'); logEv('push ' + A + (fun ? ' fun' : ''));
-  if (+S.snd === 0) return; beep(1100, 1); say(line, 500);
+  if (+S.snd === 0) return; beep(1100, 1); say(line, 500, false, true);
 }
+// 0.42: Demo 2 plays the push lines one after another at random (every band), with the alpha 1 card and banner, in the robot voice
+let d2 = null;
+function demo2Stop() { if (!d2) return; clearTimeout(d2.tm); d2 = null; $('bDemo2').textContent = 'Demo 2: push lines'; $('proj').textContent = ''; $('laT').className = 'tile la'; $('la').textContent = '–'; $('lad').textContent = ''; $('light').className = 'frame'; msg('Demo 2 stopped.'); if (ride) render(); }
+function demo2Next() {
+  if (!d2) return;
+  if (!d2.bag.length) { for (let k = 0; k < 7; k++) for (let i = 0; i < 10; i++) d2.bag.push([k, i]); for (let i = d2.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d2.bag[i], d2.bag[j]] = [d2.bag[j], d2.bag[i]]; } }
+  const [k, i] = d2.bag.pop(), lo = k === 0 ? 0.92 : 0.95 + (k - 1) * 0.05, a = lo + Math.random() * (k === 6 ? 0.08 : k === 0 ? 0.03 : 0.05), A = a.toFixed(2), line = PUSH_FUN[k][i];
+  $('laT').className = 'tile la g'; $('light').className = 'frame g'; $('la').textContent = A; $('lad').textContent = '(' + estLac(a).toFixed(1) + ' mmol) under LT1 · push ' + PUSH_W[k] + ' W'; $('proj').textContent = '“' + line + '”';
+  banner('Push harder · alpha ' + A, 'g'); d2.n++; msg('Demo 2: line ' + d2.n + ' of 70 (band ' + ['0.92–0.95', '0.95–1.00', '1.00–1.05', '1.05–1.10', '1.10–1.15', '1.15–1.20', '1.20 and up'][k] + '). Tap Demo 2 again to stop.');
+  beep(1100, 1); let fired = false; const next = () => { if (fired || !d2) return; fired = true; d2.tm = setTimeout(demo2Next, 1800); };
+  say(line, 400, true, true, next); d2.tm = setTimeout(next, 12000);
+}
+$('bDemo2').onclick = () => { if (d2) { demo2Stop(); return; } if (timer && !demo) { msg('Finish or pause the ride first.'); return; } audioOn(); voiceOn(); if (demo) stop(); d2 = { bag: [], n: 0, tm: 0 }; $('bDemo2').textContent = 'Stop demo 2'; window.scrollTo(0, 0); demo2Next(); };
 function cue2(on) { banner(on ? 'Over LT2 · ease off now' : 'Back under LT2', on ? 'r2' : 'o'); if (+S.snd === 0) return;
   beep(330, 4); say(on ? 'Over L T 2. Ease off now.' : 'Back under L T 2.', 1300, true); }
 function fuelCue() { banner('Fuel · eat and drink', 'y'); if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); say('Fuel.', 1400);   /* 0.24 (he asked): just 'Fuel', no grams */ }
@@ -837,7 +852,7 @@ $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd')
 // ---- controls
 async function keepAwake() { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (timer && document.visibilityState === 'visible') keepAwake(); });
-function start() { audioOn(); rpEnd(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / 30 : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
+function start() { audioOn(); rpEnd(); if (d2) demo2Stop(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / 30 : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
 function stop() { if (timer && !demo) { tick(); stopAt(); } clearInterval(timer); timer = null; $('bGo').textContent = ride && !ride.done ? 'Resume' : 'Start'; lockMode(); try { wake && wake.release(); } catch (e) {} save(); }
 function stopAt() { if (ride && !demo && timer) { ride.stops = (ride.stops || []).concat([Date.now()]); logEv('pause'); } }
 function save() { if (!ride || demo || ride.review) return; ride.savedAt = Date.now(); try { localStorage.setItem('driftLiveRide', JSON.stringify(ride)); } catch (e) { msg('Phone storage is full: tap Finish & save soon so nothing is lost.'); } }
