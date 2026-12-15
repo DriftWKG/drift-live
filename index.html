@@ -115,6 +115,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .tile small{font-size:10.5px}
   .tile span{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .big b{font-size:62px}.la b,.zt b{font-size:44px}.sm b{font-size:28px}
+  .zt b{font-size:clamp(28px,8.4vw,44px);gap:6px}.zt b span{overflow:visible;text-overflow:clip}
   .rows{margin-top:3px;gap:0}.rows i{font-size:12.5px}.rows em{font-size:21px}.zt .rows em{font-size:19px}.rows .sig em{font-size:15px}.sgn{font-size:11px}
   .wrap{margin-top:6px}.chart{height:clamp(180px,calc(100svh - 515px),340px)}
 }
@@ -158,7 +159,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <button id="bGo" class="go">Start</button>
     <button id="bEnd">Finish &amp; save</button>
   </div>
-  <button class="hint" id="hint" aria-live="polite"><span class="hk" id="hk">Hint</span><span id="ht"></span><span class="hn">Tap for another</span></button>
   <div class="foot">
     <button id="bOpen">Open file</button>
     <button id="bDemo">Demo ride</button>
@@ -231,6 +231,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
     <li><b>0.25</b> Voice fixed on Android (it could beep without talking). Cues now: Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test voice button in Settings.</li>
     <li><b>0.24</b> The fuel reminder just says Fuel, no grams.</li>
     <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
@@ -278,7 +279,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.25', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.26', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -726,10 +727,6 @@ function buildFit(r) {
 }
 
 // ---- panels and hints
-const HINTS = ["Wet the H10's two ribbed electrode patches before every ride. A dry strap is the most common cause of artifacts, especially in the first 10 minutes before you start to sweat.", "Wear the strap snug, just under the chest muscles, with the sensor in the middle. If it slides when you breathe out hard, tighten it: a moving strap drops beats.", "Rinse the strap in water after each ride and let it dry unclipped from the sensor. Dried sweat salt hurts contact and wears the strap out sooner.", "The H10 can talk to two Bluetooth devices at once: your watch and this phone. Run Rouvy without heart rate so neither slot is taken.", "DFA alpha 1 near 1.0 means easy, about 0.75 is close to the first lactate threshold (LT1), and about 0.5 is close to the second (LT2).", "Alpha 1 needs about 2 minutes of clean beats and lags behind changes in effort. Change power by 5 to 10 W and give it a few minutes before judging.", "Wrist heart rate can't time each beat precisely enough for alpha 1. It needs a chest strap like the H10.", "Artifacts push alpha 1 down, which makes an easy ride look harder than it is. That is why the lactate estimate switches off above 5% bad beats.", "Heart rate creeping up at the same power is cardiac drift, from heat, fluid loss and fatigue. Under 5% drift over a long ride is a sign of a strong aerobic base.", "Indoors there is no wind to cool you. A strong fan in front cuts sweat loss and heart-rate drift, so your numbers stay comparable ride to ride.", "A warmer room raises heart rate at the same power. Ride in a similar temperature when you want to compare days.", "Most riders can absorb about 60 g of carbs an hour. Mixes of glucose and fructose let trained guts take up to about 90 g.", "Small, frequent feeds every 10 to 20 minutes keep blood sugar steadier than a big gulp every hour.", "Weigh yourself before and after a ride: each kilogram lost is roughly a litre of sweat you didn't replace.", "Sweat holds roughly 0.5 to 1.5 g of sodium per litre. On long indoor rides, salt in the bottle helps you hold on to the fluid you drink.", "Load (TSS) of 100 equals one hour at FTP. Under about 150 in a day is usually gone by the next day; well above that can take two days or more.", "Normalised power weighs surges more heavily than steady riding, so a choppy ride costs more than its average power suggests.", "Every litre of oxygen you use releases about 5 kcal. At 3 L/min you burn roughly 900 kcal an hour.", "Fat needs more oxygen per calorie than carbohydrate. That is part of why your body turns more to carbs as the effort rises.", "Most of an endurance athlete's training sits below LT1. Easy riding builds mitochondria and capillaries without the cost of hard days.", "Waking heart rate a few beats above your normal is a sign you haven't fully recovered. A good morning to keep the ride easy.", "Higher cadence moves some of the work from your leg muscles to your heart and lungs. Heart rate may rise a little, but your legs save fuel.", "Breathing rate climbing at steady power is an early sign of fatigue, often before heart rate shows it.", "Heart rate and alpha 1 take 10 to 15 minutes to settle. That is why the warm-up isn't counted in drift or watts at LT1, and why no cues sound during it.", "Your muscles store about 400 to 500 g of glycogen and your liver about 100 g. Long rides without carbs run the liver down first.", "Losing even 1 to 2% of body weight in sweat raises heart rate a few beats at the same power.", "One short night can raise your heart rate and lower your power at LT1 the next day. Sleep is training too.", "If the Kickr doesn't show up when you tap Connect, another app may be holding its Bluetooth. Close that app and try again.", "Keep the phone plugged in on long rides: a bright screen plus Bluetooth for two hours uses a lot of battery.", "Caffeine can nudge heart rate up a little. Take the same dose before rides you want to compare.", "Do a spindown on the Kickr now and then after a 10-minute warm-up so your watts stay accurate."];
-let hi = Math.floor(Math.random() * HINTS.length);
-function showHint(step) { hi = (hi + step) % HINTS.length; $('ht').textContent = HINTS[hi]; $('hk').textContent = 'Hint ' + (hi + 1) + ' of ' + HINTS.length; }
-showHint(0); $('hint').onclick = () => showHint(1);
 $('bSet').onclick = () => $('dSet').showModal(); $('bAbout').onclick = () => $('dAbout').showModal();
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
