@@ -173,7 +173,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
 <div class="app">
   <div class="bar">
-    <h1 id="appName">Test</h1>
+    <h1 id="appName">Drift Lab Live</h1>
     <span class="dot" id="dP">Power</span>
     <span class="dot" id="dH">HR</span>
     <span class="fuel" id="fuel"></span>
@@ -313,6 +313,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.50</b> Name back to Drift Lab Live (updates confirmed).</li>
     <li><b>0.49</b> Tighter cards (power and heart rate a little smaller, less padding) and a bigger chart, on the phone and the PC.</li>
     <li><b>0.48</b> Top-left name shows “Test” for now (checking that updates arrive). On a computer, the installed app’s window opens a little smaller (90% of the screen, centred).</li>
     <li><b>0.47</b> Drill sergeant rewritten: 15 lines per band, far more belligerent, no grandmothers, fewer puns (“Pedal, you sweaty sack of shit!”, “Go faster, you fat fuck!”). Push lines now come every 3–6 min at random while alpha 1 is 0.92 or more.</li>
@@ -383,7 +384,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, boss = null, bossAt = -1e9, bossGap = 1800, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.49', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.50', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -805,7 +806,7 @@ let bnT = null;
 function banner(text, cls) { const h = $('appName'); clearTimeout(bnT); bnOn = true; h.textContent = text; h.className = 'al ' + cls; void h.offsetWidth;
   bnT = setTimeout(() => { bnOn = false; nameShow(); }, 2500); }
 function nameShow() { const h = $('appName'); if (boss && ride) { const l = Math.max(0, boss.end - ride.t); h.textContent = 'Boss · hold ' + boss.w + ' W · ' + Math.floor(l / 60) + ':' + String(l % 60).padStart(2, '0'); h.className = 'al b'; } else { h.textContent = APPNAME; h.className = ''; } }
-const APPNAME = 'Test';   /* 0.48: TEMPORARY, he asked to see that updates reach his installed app; change back to 'Drift Lab Live' */
+const APPNAME = 'Drift Lab Live';
 // 0.48: installed app on a computer (own window): if it opens filling the screen, make the window a little smaller (90%) and centre it
 try { if (matchMedia('(display-mode: standalone)').matches && !/Android|iPhone|iPad/i.test(navigator.userAgent) && screen.availWidth >= 1000 && window.outerWidth >= screen.availWidth * 0.95) { const W = Math.round(screen.availWidth * 0.9), H = Math.round(screen.availHeight * 0.9); window.resizeTo(W, H); window.moveTo(Math.round((screen.availWidth - W) / 2) + (screen.availLeft || 0), Math.round((screen.availHeight - H) / 2) + (screen.availTop || 0)); } } catch (e) {}
 function cue(z) {
