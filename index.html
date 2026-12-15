@@ -146,6 +146,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .rows{margin-top:3px;gap:0}.rows i{font-size:12.5px}.rows em{font-size:21px}.zt .rows em{font-size:19px}.rows .sig em{font-size:15px}.sgn{font-size:11px}
   .wrap{margin-top:6px}.chart{height:clamp(180px,calc(100svh - 705px),340px)}
 }
+
+/* 0.49: tighter cards, more chart (he asked, phone and PC) */
+.tile.la>small{padding-right:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){
+.bar{margin-bottom:3px!important}.lrow{margin-bottom:4px!important}.tiles{gap:4px!important}
+.tiles .tile{padding:3px 9px 5px!important}
+.tiles .big b{font-size:40px!important;line-height:1.05}
+.tiles .rows{margin-top:2px;gap:0}.tiles .rows em{font-size:16px!important}.tiles .rows i{font-size:11.5px!important}.tiles .rows .sig em{font-size:13.5px!important}
+.tiles .la b{font-size:34px!important}.tiles .zt .rows em{font-size:15px!important}.tiles .zt b{font-size:clamp(22px,6.5vw,32px)!important}
+.tiles .sm b,.tiles .xs b{font-size:21px!important}
+.tiles .hrrT b{font-size:22px!important}.tiles .hrrT{padding-top:2px!important;padding-bottom:2px!important}
+.tiles .efT .efm b{font-size:24px!important}.tiles .la b{font-size:32px!important}.tiles .big b{font-size:38px!important}
+.tiles .tile>small{margin-bottom:0}
+.tiles .rows div{line-height:1.12}.tiles .sgn{font-size:10px!important;line-height:1.1}.tiles #hrd{line-height:1.1}
+}
+@media(min-width:900px) and (orientation:landscape){
+.tiles{gap:6px!important}.tiles .tile{padding:5px 10px 6px!important}
+.tiles .big b{font-size:clamp(42px,8vh,92px)!important;line-height:1.02}
+.tiles .rows{gap:0;margin-top:3px}.tiles .rows div{white-space:nowrap}
+.tiles .rows .sig i{font-size:11px!important}.tiles .rows .sig em{font-size:clamp(12px,1.8vh,18px)!important}
+.tiles .rows em{font-size:clamp(16px,2.9vh,26px)!important}
+}
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
@@ -291,6 +313,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.49</b> Tighter cards (power and heart rate a little smaller, less padding) and a bigger chart, on the phone and the PC.</li>
     <li><b>0.48</b> Top-left name shows “Test” for now (checking that updates arrive). On a computer, the installed app’s window opens a little smaller (90% of the screen, centred).</li>
     <li><b>0.47</b> Drill sergeant rewritten: 15 lines per band, far more belligerent, no grandmothers, fewer puns (“Pedal, you sweaty sack of shit!”, “Go faster, you fat fuck!”). Push lines now come every 3–6 min at random while alpha 1 is 0.92 or more.</li>
     <li><b>0.46</b> Speaker in the alpha 1 card: one tap turns every sound off or on (it shows a red X when off).</li>
@@ -360,7 +383,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, boss = null, bossAt = -1e9, bossGap = 1800, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.48', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.49', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -596,7 +619,7 @@ let pick = null;   // a moment tapped on the chart (seconds), shown until the ch
 function render() { draw(); tiles(follow ? ride.t : pick != null ? pick : viewT()); if (fitChart()) draw(); }
 // 0.34: the chart fills what is left of the window, whatever the screen (phone, Surface, laptop); never under 180 px
 function fitChart() { const el = $('chart'), rp = $('rpRow').hidden ? 0 : $('rpRow').offsetHeight + 8, top = el.getBoundingClientRect().top + window.scrollY;
-  const h = Math.round(Math.max(window.innerWidth >= 900 ? 140 : 230, window.innerHeight - top - rp - 12)); if (Math.abs(el.offsetHeight - h) > 2) { el.style.height = h + 'px'; return true; } return false; }
+  const h = Math.round(Math.max(window.innerWidth >= 900 ? 200 : 250, window.innerHeight - top - rp - 12)); if (Math.abs(el.offsetHeight - h) > 2) { el.style.height = h + 'px'; return true; } return false; }
 window.addEventListener('resize', () => { if (fitChart() && ride) draw(); });
 setTimeout(() => { if (fitChart() && ride) draw(); }, 0);
 const spanOf = r => r.review ? Math.max(300, Math.min(1200, Math.round((r.tFull || r.t) / 2))) : 1200;   /* seconds per screen width: 20 min live; an opened file is at least two screens wide so there is always room to slide */
