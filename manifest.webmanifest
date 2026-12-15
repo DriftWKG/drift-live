@@ -1,6 +1,6 @@
 {
-  "name": "Drift Live",
-  "short_name": "Drift Live",
+  "name": "Drift Lab Live",
+  "short_name": "Drift Lab Live",
   "description": "Live ride and hike screen: power or pace, heart rate, DFA alpha 1 lactate light.",
   "start_url": "./",
   "scope": "./",

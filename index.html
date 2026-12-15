@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<title>Drift Live</title>
+<title>Drift Lab Live</title>
 <meta name="claude:search" content="A live bike-ride screen for a phone on the handlebars. It connects over Bluetooth to a smart trainer for power and a chest strap for heart rate, then shows 3-, 10- and 30-second power, average power, heart rate against a limit, a live DFA alpha 1 lactate estimate, efficiency and drift, with a rolling chart. Includes a demo that replays a recorded ride.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f1115">
@@ -149,7 +149,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
 <div class="app">
   <div class="bar">
-    <h1>Drift Live</h1>
+    <h1>Drift Lab Live</h1>
     <span class="dot" id="dP">Power</span>
     <span class="dot" id="dH">HR</span>
     <span class="fuel" id="fuel"></span>
@@ -257,7 +257,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </dialog>
 
 <dialog class="sheet" id="dAbout" aria-labelledby="dAboutH">
-  <header><h2 id="dAboutH">About Drift Live</h2><button class="x" data-close aria-label="Close">✕</button></header>
+  <header><h2 id="dAboutH">About Drift Lab Live</h2><button class="x" data-close aria-label="Close">✕</button></header>
   <p>A live ride screen for steady rides paced by your own physiology: power from the Kickr, heart rate and beat-to-beat timing from the H10, and a lactate estimate from DFA alpha 1, all on one screen.</p>
   <h3>Getting connected</h3>
   <ul>
@@ -269,7 +269,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </ul>
   <h3>Reading the screen</h3>
   <dl>
-    <dt>Open file</dt><dd>Opens a finished outing: a .fit from your watch, Rouvy or Drift Live, or Drift Live's .json. Every tile and the chart fill in as if it were live, with alpha 1, lactate, signal and breathing worked out from the beats with the same maths (it needs a file with beat-to-beat data: Log HRV on the watch). Swipe the chart to look back. Start begins a new outing.</dd>
+    <dt>Open file</dt><dd>Opens a finished outing: a .fit from your watch, Rouvy or Drift Lab Live, or Drift Lab Live's .json. Every tile and the chart fill in as if it were live, with alpha 1, lactate, signal and breathing worked out from the beats with the same maths (it needs a file with beat-to-beat data: Log HRV on the watch). Swipe the chart to look back. Start begins a new outing.</dd>
     <dt>Ride or Hike</dt><dd>Pick what you're doing before you start. On a hike the phone's GPS gives pace per mile, grade-adjusted pace (the flat pace that costs the same), distance, grade and climb. The hike has its own heart-rate limit and LT1 in Settings (the same as the bike to start). Effort comes from the Lab's own walking model and is turned into bike-equivalent watts, so load, EF, VO2 cost and the chart work just as on the bike. Pace @ LT1 is your grade-adjusted pace while green. Keep this screen on: Chrome pauses GPS when the screen goes off.</dd>
     <dt>Drop-out alarm</dt><dd>If the strap goes quiet for 6 seconds, or the Kickr for 20 seconds or the GPS for 15, the frame flashes, you hear low beeps and a voice says what was lost, so you can fix it before much data is missed. When it comes back you hear that too. Every drop-out is logged in the saved data.</dd>
     <dt>Coloured frame</dt><dd>The border around the screen is your DFA alpha 1 light, visible from the corner of your eye. Green: alpha 1 above 0.75, under LT1. Orange: 0.75 to 0.70, near LT1. Red: under 0.70, past LT1 (your LT1 is 0.70). Both points can be changed in Settings. After the warm-up a change that holds 15 seconds is announced: one high beep for green, two for orange, three low for red, then a voice.</dd>
@@ -288,11 +288,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.36</b> Renamed Drift Lab Live.</li>
     <li><b>0.35</b> Energy card: active kcal, carbs and fat burned (share and grams) and the carb share right now, from your lactate estimate second by second. HR reserve card sits beside heart rate and shows how much of the reserve you are using now. VO2max estimate card beside VO2 cost: the Lab's model when the ride pins LT1, otherwise from steady stretches using your heart-rate reserve. Max and resting heart rate in Settings.</li>
     <li><b>0.34</b> Fits any window: on wide screens (Surface, laptop) the cards sit in two rows of six and the chart fills what is left; on any screen the chart sizes itself to the window. CLI card under EF (heart rate ÷ W/kg, lower is better) with its own drift, halves and meaning. HR reserve card (max − resting, today's morning check if you did one, and where your heart rate sits in it now) and a Weight card. Max and resting heart rate in Settings.</li>
-    <li><b>0.33</b> The top shows Drift Live instead of the Power and HR dots. Chart values: the LT1 line shows its lactate (2.1 mmol), heart rate (your cap) and power (the line sits at your average watts); the top and bottom corners show where each line's scale ends. Watts @ LT1 tile removed (it was the average power). EF is now a big card right under alpha 1: EF for the whole ride, the drift in colour, and the two halves it compares (watts ÷ heart rate = EF for each), with a line saying what the drift means.</li>
+    <li><b>0.33</b> The top shows Drift Lab Live instead of the Power and HR dots. Chart values: the LT1 line shows its lactate (2.1 mmol), heart rate (your cap) and power (the line sits at your average watts); the top and bottom corners show where each line's scale ends. Watts @ LT1 tile removed (it was the average power). EF is now a big card right under alpha 1: EF for the whole ride, the drift in colour, and the two halves it compares (watts ÷ heart rate = EF for each), with a line saying what the drift means.</li>
     <li><b>0.32</b> Small key on the chart: blue power, red heart rate, yellow lactate.</li>
-    <li><b>0.31</b> No sound at all from the background trick: it is gone, so stay on the Drift Live screen while riding (if the phone ever pauses it, that time is still left out, not counted as zero). Replay from any point: tap the chart to pick a moment, then Play from there; during a replay a tap on the chart jumps there.</li>
+    <li><b>0.31</b> No sound at all from the background trick: it is gone, so stay on the Drift Lab Live screen while riding (if the phone ever pauses it, that time is still left out, not counted as zero). Replay from any point: tap the chart to pick a moment, then Play from there; during a replay a tap on the chart jumps there.</li>
     <li><b>0.30</b> Replay: an opened ride gets Play and a speed button (1, 2, 3, 4, 5, 10, 20, 30, 50×). Switching apps mid-ride: if the phone pauses the ride, that time is left out instead of counted as zero. Load line reads ~N h recovery. Chart heart rate runs from 120 to the cap, so it moves. Zone time counts every second. Durability removed. EF shows drift in colour, first half against second half. Signal shows clean beats (100% is perfect).</li>
     <li><b>0.29</b> Ride summary: LT1 is only estimated when the ride reached the LT1 line; an all-green ride now says LT1 is above the watts you rode instead of guessing (it said 277 W on a 200 W easy hour).</li>
     <li><b>0.28</b> Alpha 1 check tile removed (it only measured part of the warm-up); Durability gets the full row. The ride summary adds the Lab's estimates from the ride: LT1, LT2 (FTP), VO2max and FatMax.</li>
@@ -303,7 +304,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <li><b>0.22</b> One-tap switch beside Ride/Hike (the three colour dots): turns the green, orange and red alerts on or off. Drop-out and fuel alerts still sound.</li>
     <li><b>0.21</b> Alpha 1 leads: the big number and the chart line, with estimated lactate in brackets. Green above 0.75, orange from 0.75 (LT1), red under 0.70; both editable. Lactate now 2.1 at alpha 1 0.75 to match your LT1.</li>
     <li><b>0.20</b> The chart slides with your finger everywhere, including inside other apps; tap it to see any moment; an opened file is at least two screens wide.</li>
-    <li><b>0.19</b> Open file: load any finished .fit (watch, Rouvy, Drift Live) or Drift Live .json and see all its numbers, alpha 1 and lactate worked out from the beats, with the chart to swipe back through. Hike has its own limit and LT1.</li>
+    <li><b>0.19</b> Open file: load any finished .fit (watch, Rouvy, Drift Lab Live) or Drift Lab Live .json and see all its numbers, alpha 1 and lactate worked out from the beats, with the chart to swipe back through. Hike has its own limit and LT1.</li>
     <li><b>0.18</b> Ride or Hike: on a hike, GPS pace, grade-adjusted pace, distance, grade and climb, with effort from the Lab's walking model; the .fit gets the GPS track and the right sport. Drop-out alarm for the strap, the Kickr and the GPS.</li>
     <li><b>0.17</b> The lactate light is now a coloured frame around the whole screen. Breathing rate from your beats (checked against your Forerunner: within about 2 breaths a minute). Every raw sensor packet saved with its time; strap and trainer battery shown when low; connection drop-outs logged; α1, lactate and artifacts added to the .fit; true medians in the beat filter.</li>
     <li><b>0.16</b> Saves a standard .fit file (share or upload anywhere) plus full data; seconds timed by the clock so none are lost; power averaged within each second; every beat kept to 0.1 ms; saved every 10 seconds.</li>
@@ -344,7 +345,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.35', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.36', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -546,7 +547,7 @@ function tick() {
   const now = Date.now();
   if (demo) { const i = demo.i; if (i >= DEMO.p1.length) { stop(); msg('Demo finished.'); setTimeout(showSum, 300); return; } live.pw = DEMO.p1[i]; live.hr = DEMO.hr[Math.floor(i / DEMO.dt)] || live.hr; live.cad = DEMO.cad[Math.floor(i / DEMO.dt)] || 0; live.pwAt = live.hrAt = now; demo.i++; }
   // 0.30: if the phone froze the page (switching apps), the missed time is a pause, never zero watts and zero heart rate
-  if (!demo && live.lastTick && now - live.lastTick > 6000 && ride.segs && ride.segs.length && !ride.done) { const gap = Math.round((now - live.lastTick) / 1000); ride.stops = (ride.stops || []).concat([live.lastTick]); ride.segs.push([now, ride.t]); (ride.gaps = ride.gaps || []).push([ride.t, gap]); logEv('gap ' + gap + ' s'); msg('The phone paused Drift Live for ' + gap + ' s: that time is left out, not counted as zero.'); }
+  if (!demo && live.lastTick && now - live.lastTick > 6000 && ride.segs && ride.segs.length && !ride.done) { const gap = Math.round((now - live.lastTick) / 1000); ride.stops = (ride.stops || []).concat([live.lastTick]); ride.segs.push([now, ride.t]); (ride.gaps = ride.gaps || []).push([ride.t, gap]); logEv('gap ' + gap + ' s'); msg('The phone paused Drift Lab Live for ' + gap + ' s: that time is left out, not counted as zero.'); }
   live.lastTick = now;
   const fresh = (at, v) => now - at < 4000 ? v : 0;
   // one sample per second of riding, timed by the wall clock: if the phone delays the timer, the missed seconds are filled, never dropped
@@ -795,7 +796,7 @@ $('bEnd').onclick = () => {
   if (!ride) return; stop();
   if (demo) { msg('Demo stopped.'); if (ride.t >= 600) setTimeout(showSum, 300); return; }
   ride.done = true; save(); try { localStorage.setItem('driftLiveLast', JSON.stringify(ride)); } catch (e) {}
-  lockMode(); const name = 'Drift Live ' + (ride.mode && ride.mode !== 'ride' ? ride.mode + ' ' : '') + new Date(ride.start).toLocaleString('sv').slice(0, 16).replace(':', '-').replace(' ', ' ');
+  lockMode(); const name = 'Drift Lab Live ' + (ride.mode && ride.mode !== 'ride' ? ride.mode + ' ' : '') + new Date(ride.start).toLocaleString('sv').slice(0, 16).replace(':', '-').replace(' ', ' ');
   lastFiles = { fit: new File([buildFit(ride)], name + '.fit', { type: 'application/octet-stream' }), json: new File([JSON.stringify(ride)], name + '.json', { type: 'application/json' }) };
   download(lastFiles.fit); showSaved(); keepCheck(ride); setTimeout(showSum, 300);
 };
@@ -829,9 +830,9 @@ function buildFit(r) {
   def(9, 23, [[253, 4, 0x86], [0, 1, 2], [1, 1, 2], [2, 2, 0x84], [27, 20, 7]]);
   const devName = s => Array.from(String(s || '').slice(0, 19).padEnd(20, '\0')).map(c => c.charCodeAt(0) & 127);
   put9 = (i, typ, nm) => { u8(9); u32(fts(t0)); u8(i); u8(typ); u16(255); devName(nm).forEach(u8); };
-  put9(0, 255, 'Drift Live phone'); const dv0 = (r.meta && r.meta.devices) || {}; if (dv0.hr) put9(1, 120, dv0.hr); if (dv0.power) put9(2, 11, dv0.power);
+  put9(0, 255, 'Drift Lab Live'); const dv0 = (r.meta && r.meta.devices) || {}; if (dv0.hr) put9(1, 120, dv0.hr); if (dv0.power) put9(2, 11, dv0.power);
   def(1, 21, [[253, 4, 0x86], [0, 1, 0], [1, 1, 0], [4, 1, 2]]);
-  // developer fields (Drift Live's own): alpha 1, lactate estimate, artifacts in the last minute; breathing goes in the standard field
+  // developer fields (Drift Lab Live's own): alpha 1, lactate estimate, artifacts in the last minute; breathing goes in the standard field
   def(7, 207, [[1, 16, 0x0d], [3, 1, 2]]); put(7, [[0x44,0x52,0x49,0x46,0x54,0x4c,0x49,0x56,0x45,0x30,0x30,0x30,0x30,0x30,0x30,0x31], 0]);
   const DF = [['alpha1', ''], ['lactate_est', 'mmol/L'], ['artifacts_1min', '%'], ['effort_watts', 'W']], FOOT = !!r.mode && r.mode !== 'ride' && !!r.sp;
   DF.forEach((d, i) => { const nm = Array.from(d[0].padEnd(16, '\0')).map(c => c.charCodeAt(0)), un = Array.from(d[1].padEnd(8, '\0')).map(c => c.charCodeAt(0)); defs[8] = null; u8(0x40 | 8); u8(0); u8(0); u16(206); u8(5); [[0, 1, 2], [1, 1, 2], [2, 1, 2], [3, 16, 7], [8, 8, 7]].forEach(f => { u8(f[0]); u8(f[1]); u8(f[2]); }); u8(8); u8(0); u8(i); u8(0x88); nm.forEach(u8); un.forEach(u8); });
@@ -882,7 +883,7 @@ $('bDemo').onclick = () => { rpEnd(); stop(); if (S.mode !== 'ride') { S.mode = 
 try { const o = JSON.parse(localStorage.getItem('driftLiveRide') || 'null'); if (o && !o.done && Date.now() - o.start < 4 * 3600e3 && o.t > 0) { if (o.segs && o.segs.length > (o.stops || []).length) o.stops = (o.stops || []).concat([o.savedAt || Date.now()]); ride = o; S.mode = o.mode || 'ride'; $('bGo').textContent = 'Resume'; render(); msg('Found an unfinished ride from ' + new Date(o.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. Tap Resume to carry on, or Demo/Start after Finish to begin fresh.'); } } catch (e) {}
 if (!BT) msg('Bluetooth is not available in this view. On the phone, open the page in Chrome itself to connect the Kickr and H10. The demo works anywhere.');
 
-// ---- open a finished outing: a .fit from any watch or app (needs beat-to-beat data for alpha 1) or Drift Live's own .json
+// ---- open a finished outing: a .fit from any watch or app (needs beat-to-beat data for alpha 1) or Drift Lab Live's own .json
 function readFit(buf) {   // a small FIT reader: records, beat-to-beat (hrv) and the sport; developer fields are skipped
   const dv = new DataView(buf), hs = dv.getUint8(0), end = hs + dv.getUint32(4, true), defs = {}, recs = [], rr = []; let sport = null, ascent = null, o = hs, lastTs = null;
   while (o < end && o < dv.byteLength) {
@@ -931,7 +932,7 @@ function analyse(r) {   // fill alpha 1, lactate, signal and breathing every 5 s
 function openFit(buf, name) {
   const F = readFit(buf); if (F.recs.length < 60) throw new Error('no per-second records in this file');
   const t0 = F.recs[0][253], n = F.recs[F.recs.length - 1][253] - t0 + 1, foot = [1, 11, 17].includes(F.sport);
-  const FE = 631065600, r = { v: 3, start: (t0 + FE) * 1000, t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [], mode: foot ? 'hike' : 'ride', sp: [], gr: [], d: [], al: [], ll: [], raw: null, log: [], review: name, done: true, ascent: F.ascent, meta: { app: 'Drift Live (opened file)' } };
+  const FE = 631065600, r = { v: 3, start: (t0 + FE) * 1000, t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [], mode: foot ? 'hike' : 'ride', sp: [], gr: [], d: [], al: [], ll: [], raw: null, log: [], review: name, done: true, ascent: F.ascent, meta: { app: 'Drift Lab Live (opened file)' } };
   const by = new Array(n).fill(null); for (const q of F.recs) { const k = q[253] - t0; if (k >= 0 && k < n) by[k] = q; }
   let lastQ = null; const keep = ride; ride = r;
   for (let k = 0; k < n; k++) {
@@ -1064,11 +1065,11 @@ function gains(r, T, zc, pc, mm, drop, foot0) {
   return h;
 }
 $('bSumSave').onclick = () => {
-  const d = new Date((ride && ride.start) || Date.now()), nm = 'Drift ride summary ' + d.toLocaleDateString('sv') + (demo ? ' demo' : '') + '.html';
+  const d = new Date((ride && ride.start) || Date.now()), nm = 'Drift Lab Live ride summary ' + d.toLocaleDateString('sv') + (demo ? ' demo' : '') + '.html';
   const css = ':root{--g:#22c55e;--y:#f97316;--r:#ef4444}body{font:16px/1.45 system-ui,sans-serif;background:#090b0f;color:#f4f5f7;max-width:640px;margin:0 auto;padding:18px}h1{font-size:22px;margin:0 0 4px}h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a919e;margin:18px 0 8px}.small{font-size:13px;color:#8a919e}'
     + '.sumv{border-radius:16px;padding:14px 16px;margin:4px 0 10px;background:#12151b}.sumv.g{background:var(--g);color:#0b0d10}.sumv.y{background:var(--y);color:#0b0d10}.sumv.r{background:var(--r);color:#0b0d10}.sumv b{display:block;font-size:20px}.sumv span{display:block;margin-top:4px;font-weight:600}'
     + '.zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#12151b}.zbar i{display:block}.sg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sg2 div{background:#12151b;border-radius:14px;padding:9px 12px}.sg2 small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a919e}.sg2 b{font-size:22px}.sg2 span{display:block;font-size:13px;color:#8a919e}.gain{padding-left:18px;margin:0}.gain li{margin:0 0 8px}';
-  const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + nm.replace('.html', '') + '</title><style>' + css + '</style><h1>Drift Live ride summary</h1>' + $('sumBody').innerHTML;
+  const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + nm.replace('.html', '') + '</title><style>' + css + '</style><h1>Drift Lab Live ride summary</h1>' + $('sumBody').innerHTML;
   download(new File([html], nm, { type: 'text/html' })); msg('Saved ' + nm + ' to Downloads.');
 };
 // ---- 0.27: morning check (off the main screen): rMSSD, resting heart rate, alpha 1 and breathing from 2 minutes lying still
