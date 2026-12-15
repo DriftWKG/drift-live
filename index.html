@@ -160,6 +160,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles .efT .efm b{font-size:24px!important}.tiles .la b{font-size:32px!important}.tiles .big b{font-size:38px!important}
 .tiles .tile>small{margin-bottom:0}
 .tiles .rows div{line-height:1.12}.tiles .sgn{font-size:10px!important;line-height:1.1}.tiles #hrd{line-height:1.1}
+/* 0.51 (he asked): power and heart rate a touch bigger; VO2max est. and weight off the phone; one row = CLI (half width) | VO2 cost | cadence */
+.tiles .big b{font-size:43px!important}.tiles .rows em{font-size:17px!important}.tiles .rows i{font-size:12px!important}
+.tiles .nph{display:none!important}.tiles .cadT{order:1}
+.tiles .cliT{grid-column:span 2!important;display:block!important;position:relative}
+.tiles .cliT .efm{display:flex!important;gap:10px;align-items:baseline;margin:0}
+.tiles .cliT .efm>div{display:flex;align-items:baseline;gap:4px}
+.tiles .cliT .efm b{font-size:21px!important}.tiles .cliT #cdr{font-size:15px!important}
+.tiles .cliT .efm>div:first-child span{display:none}.tiles .cliT .efm span{font-size:9.5px!important;margin:0!important;display:inline!important}.tiles .cliT .efm>div{flex-wrap:nowrap;white-space:nowrap}
+.tiles .cliT .efc{display:flex!important;gap:5px;align-items:baseline;margin:1px 0 0!important}
+.tiles .cliT .efc>div{padding:0!important;background:none!important;border:0!important}
+.tiles .cliT .efc i,.tiles .cliT .cq{display:none}.tiles .cliT .efc em{font-size:12px!important}.tiles .cliT .efc>b{font-size:11px}
 }
 @media(min-width:900px) and (orientation:landscape){
 .tiles{gap:6px!important}.tiles .tile{padding:5px 10px 6px!important}
@@ -199,17 +210,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="efm"><div><b id="ef">–</b><span>whole ride</span></div><div><b id="dr" class="dr">–</b><span>drift</span></div></div>
       <div class="efc"><div><i id="h1L">First half</i><em id="h1">–</em></div><b>→</b><div><i id="h2L">Second half</i><em id="h2">–</em></div></div>
       <p id="efx"></p></div>
-    <div class="tile efT"><button type="button" class="qdot" id="qDot" aria-label="Show or hide the words"></button><small>CLI = heart rate ÷ W/kg · lower is better</small>
+    <div class="tile efT cliT"><button type="button" class="qdot" id="qDot" aria-label="Show or hide the words"></button><small>CLI</small>
       <div class="efm"><div><b id="cli">–</b><span>whole ride</span></div><div><b id="cdr" class="dr">–</b><span>drift</span></div></div>
       <div class="efc"><div><i id="c1L">First half</i><em id="c1">–</em></div><b>→</b><div><i id="c2L">Second half</i><em id="c2">–</em></div></div>
       <p id="cx" hidden></p></div>
     <div class="tile efT enT pc"><small>Energy · fuel from lactate</small>
       <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span>carbs now</span></div></div>
       <div class="efc en"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div></div></div>
-    <div class="tile sm"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
+    <div class="tile sm cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
-    <div class="tile sm"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
-    <div class="tile sm xs"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
+    <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
+    <div class="tile sm xs nph"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
   <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="scl" id="sTop"></span><span class="scl" id="sBot"></span><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--la)"></i>Lactate</span><button class="live" id="live" hidden>Live ▶</button></div>
   <div class="rprow" id="rpRow" hidden><button id="bRp">▶ Play</button><button id="bSpd">10×</button></div>
@@ -313,6 +324,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.51</b> Phone: power and heart rate a touch bigger; VO2max est. and weight removed; CLI is now a small card (just CLI, its drift and the two halves) with VO2 cost and cadence beside it.</li>
     <li><b>0.50</b> Name back to Drift Lab Live (updates confirmed).</li>
     <li><b>0.49</b> Tighter cards (power and heart rate a little smaller, less padding) and a bigger chart, on the phone and the PC.</li>
     <li><b>0.48</b> Top-left name shows “Test” for now (checking that updates arrive). On a computer, the installed app’s window opens a little smaller (90% of the screen, centred).</li>
@@ -384,7 +396,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, boss = null, bossAt = -1e9, bossGap = 1800, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.50', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.51', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -706,7 +718,7 @@ function tiles(t) {
         const cA = A.h / (A.p / S.kg), cB = B.h / (B.p / S.kg), cd = (cB - cA) / cA * 100, cc = cd <= 3 ? 'g' : cd <= 5 ? 'y' : 'r';   /* 0.34: CLI drift, + = the heart pays more per W/kg */
         $('cdr').textContent = (cd > 0 ? '+' : '−') + Math.abs(cd).toFixed(1) + '%'; $('cdr').className = 'dr ' + cc;
         $('c1L').textContent = $('h1L').textContent; $('c2L').textContent = $('h2L').textContent;
-        $('c1').textContent = Math.round(A.h) + ' ÷ ' + (A.p / S.kg).toFixed(2) + ' = ' + cA.toFixed(1); $('c2').textContent = Math.round(B.h) + ' ÷ ' + (B.p / S.kg).toFixed(2) + ' = ' + cB.toFixed(1);
+        $('c1').innerHTML = '<span class="cq">' + Math.round(A.h) + ' ÷ ' + (A.p / S.kg).toFixed(2) + ' = </span>' + cA.toFixed(1); $('c2').innerHTML = '<span class="cq">' + Math.round(B.h) + ' ÷ ' + (B.p / S.kg).toFixed(2) + ' = </span>' + cB.toFixed(1);
         $('cx').innerHTML = cd < -1 ? '<b>CLI went down.</b> Fewer beats for each W/kg as you settle in. Good.'
           : cc === 'g' ? '<b>Steady.</b> Your heart is not paying more for each W/kg. Under 3% is steady.'
           : cc === 'y' ? '<b>Creeping.</b> Your heart is paying more for each W/kg (3–5%). Check heat, fluids and carbs.'
