@@ -259,6 +259,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.29</b> Ride summary: LT1 is only estimated when the ride reached the LT1 line; an all-green ride now says LT1 is above the watts you rode instead of guessing (it said 277 W on a 200 W easy hour).</li>
     <li><b>0.28</b> Alpha 1 check tile removed (it only measured part of the warm-up); Durability gets the full row. The ride summary adds the Lab's estimates from the ride: LT1, LT2 (FTP), VO2max and FatMax.</li>
     <li><b>0.27</b> Everything from the redesign preview, in this look: a Durability tile (alpha 1, heart rate and watts, first 30 min after the warm-up against the last 30) and an Alpha 1 check tile (alpha 1 at your check power, ride after ride; set it in Settings). Ride summary at Finish with a verdict, what the ride did for you, energy, recovery and a Save summary button; the demo opens it at the end. Morning check (rMSSD, resting heart rate, alpha 1, breathing) from the footer.</li>
     <li><b>0.25</b> Voice fixed on Android (it could beep without talking). Cues now: Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test voice button in Settings.</li>
@@ -308,7 +309,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.28', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.29', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -919,8 +920,10 @@ function lt1Est(r, T) {   // 2-min windows after the warm-up: average watts, hea
   if (near.length >= 5) return { p: mean(near.map(x => x.p)), h: hs(near), n: near.length, how: 'from ' + near.length * 2 + ' min near the LT1 line' };
   const n = W.length, mp = mean(W.map(x => x.p)), ma = mean(W.map(x => x.a)); let sxy = 0, sxx = 0; for (const x of W) { sxy += (x.p - mp) * (x.a - ma); sxx += (x.p - mp) ** 2; }
   const m = sxx ? sxy / sxx : 0, rng = Math.max(...W.map(x => x.p)) - Math.min(...W.map(x => x.p));
-  if (m < -0.001 && rng >= 25) { const p = mp + (R - ma) / m; if (p > 0.6 * mp && p < 1.4 * mp) return { p, h: null, how: 'from the alpha 1 vs watts line' }; }
-  return ma > R ? { lo: mp, why: 'stayed under LT1: at least ' + Math.round(mp) + ' W' } : { why: 'mostly over LT1: below ' + Math.round(mp) + ' W' };
+  // 0.29 (15 Dec): the line is only read where the ride crossed the LT1 line itself; an all-green ride gave 277 W by stretching it 75 W past the watts ridden
+  const aMin = Math.min(...W.map(x => x.a)), aMax = Math.max(...W.map(x => x.a)), pLo = Math.min(...W.map(x => x.p)), pHi = Math.max(...W.map(x => x.p));
+  if (m < -0.001 && rng >= 25 && aMin < R && aMax > R) { const p = mp + (R - ma) / m; if (p >= pLo - 10 && p <= pHi + 10) return { p, h: null, how: 'from the alpha 1 vs watts line' }; }
+  return ma > R ? { lo: pHi, why: 'alpha 1 never reached the LT1 line, even at your highest 2 min of ' + Math.round(pHi) + ' W' } : { why: 'mostly over LT1: below ' + Math.round(mp) + ' W' };
 }
 function estHtml(r, T) {
   const L = lt1Est(r, T), box = (l, v, s) => '<div><small>' + l + '</small><b>' + v + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>';
