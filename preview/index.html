@@ -195,7 +195,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <button id="bGo" class="go">Start</button>
     <button id="bEnd">Finish &amp; save</button>
   </div>
-  <button class="hint" id="hint" aria-live="polite"><span class="hk" id="hk">Hint</span><span id="ht"></span><span class="hn">Tap for another</span></button>
   <div class="foot">
     <button id="bOpen">Open file</button>
     <button id="bDemo">Demo ride</button>
@@ -238,7 +237,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Look</h3>
   <div class="grid one"><label for="sLook">Screen style<select id="sLook"><option value="B">Zone (default)</option><option value="A">Cards</option><option value="C">Instrument</option></select></label></div>
   <h3>Sound</h3>
-  <div class="grid one"><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
   <p class="small">Check power: ride the last 10 minutes of the warm-up at this power and the app logs your alpha 1 there, ride after ride. If it creeps up over the weeks you are fitter; a low one on a given day means under-recovered. Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
 </dialog>
 
@@ -264,6 +263,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 <dialog class="sheet" id="dAbout" aria-labelledby="dAboutH">
   <header><h2 id="dAboutH">About Drift Live</h2><button class="x" data-close aria-label="Close">✕</button></header>
+  <button class="hint" id="hint" aria-live="polite" style="margin-top:0"><span class="hk" id="hk">Tip</span><span id="ht"></span><span class="hn">Tap for another</span></button>
   <p>A live ride screen for steady rides paced by your own physiology: power from the Kickr, heart rate and beat-to-beat timing from the H10, and a lactate estimate from DFA alpha 1, all on one screen.</p>
   <h3>Getting connected</h3>
   <ul>
@@ -293,6 +293,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.30 preview</b> Tips moved here from the main screen. Voice fixed on Android (it only beeped): it now says Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test it in Settings → Sound.</li>
     <li><b>0.30 preview</b> Durability tile (first 30 min after the warm-up against the last 30), Check α1 (alpha 1 at your check power, ride after ride), a Morning check screen and a Ride summary with a verdict at Finish. New look: alpha 1 and your zone on top, the chart under it, and six tiles you can change (hold one). Calmer dark colours, nothing removed.</li>
     <li><b>0.24</b> The fuel reminder just says Fuel, no grams.</li>
     <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
@@ -401,16 +402,16 @@ function footSample(v, f) {   // one second on foot
 }
 // ---- drop-out alarm: beeps, voice and a flashing frame if the strap, trainer or GPS goes quiet mid-ride
 const watch = { h: { seen: 0, lost: 0, at: 0 }, p: { seen: 0, lost: 0, at: 0 } };
-function alarm(say, text) {
+function alarm(say0, text) {
   msg(text); const fr = $('light'); fr.classList.remove('lost'); void fr.offsetWidth; fr.classList.add('lost'); setTimeout(() => fr.classList.remove('lost'), 4200);
   if (+S.snd === 0) return; beep(330, 3); setTimeout(() => beep(330, 3), 1000);
-  if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(new SpeechSynthesisUtterance(say)), 2000); }
+  say(say0, 2000, true);
 }
 function watchdog(now) {
   if (demo || !timer) return;
-  const chk = (k, at, drop, lim, say, name, fix) => { const w = watch[k]; if (at) w.seen = 1; if (!w.seen) return; const lost = drop || now - at > lim;
-    if (lost && (!w.lost || now - w.at > 120000)) { w.lost = 1; w.at = now; logEv(name + ' lost'); alarm(say + ' lost.', name + ' lost: ' + fix); }
-    else if (!lost && w.lost) { w.lost = 0; logEv(name + ' back'); msg(name + ' back.'); if (+S.snd === 2 && window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(say + ' back.')); } };
+  const chk = (k, at, drop, lim, sayN, name, fix) => { const w = watch[k]; if (at) w.seen = 1; if (!w.seen) return; const lost = drop || now - at > lim;
+    if (lost && (!w.lost || now - w.at > 120000)) { w.lost = 1; w.at = now; logEv(name + ' lost'); alarm(sayN + ' lost.', name + ' lost: ' + fix); }
+    else if (!lost && w.lost) { w.lost = 0; logEv(name + ' back'); msg(name + ' back.'); say(sayN + ' back.'); } };
   chk('h', live.hrAt, live.hDrop, 6000, 'Heart rate', 'Heart rate', 'wet the strap and check it is snug. Reconnecting…');
   if (foot()) chk('p', gps.at, false, 15000, 'G P S', 'GPS', 'keep the app open on screen, out in the open.');
   else chk('p', live.pwAt, live.pDrop, 20000, 'Power', 'Power', 'check the Kickr is on. Reconnecting…');
@@ -691,16 +692,28 @@ function mult(a) {
   return Math.max(0.6, 1 - 0.4 * (a - AO()) / Math.max(0.05, 1 - AO()));
 }
 const zoneOf = a => a < AR() ? 'r' : a <= AO() ? 'y' : 'g';   // by alpha 1: green above 0.75, orange 0.75 to 0.70, red under 0.70
-const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green.', y: 'Orange. Near L T 1.', r: 'Red. Over L T 1. Ease off 10 watts.' };
+const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green. Steady.', y: 'Orange. Near L T 1. Hold steady.', r: 'Red. Over L T 1. Ease off 10 watts.' };
 let zone = null, pend = null, pendN = 0, actx = null;
-function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
+function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} voiceOn(); }
+// ---- voice (15 Dec 2026, he heard beeps but no words): Chrome on Android only lets a page talk after it has spoken once inside a tap,
+//      and cancel() right before speak() can swallow the words. So: one silent word on the first tap, an English voice picked
+//      explicitly, no cancel before each cue (a newer cue replaces one still waiting), and resume() in case Chrome paused the speech queue.
+let vPrimed = false, vVoice = null, vTimer = null;
+function pickVoice() { try { const V = speechSynthesis.getVoices(); vVoice = V.find(v => /^en[-_]US/i.test(v.lang) && v.localService) || V.find(v => /^en[-_]US/i.test(v.lang)) || V.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
+function voiceOn() { if (vPrimed || !window.speechSynthesis) return; try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); vPrimed = true; } catch (e) {} }
+function say(text, delay = 0, urgent = false) {
+  if (+S.snd !== 2 || !window.speechSynthesis) return;
+  clearTimeout(vTimer);
+  vTimer = setTimeout(() => { try { if (urgent) speechSynthesis.cancel(); speechSynthesis.resume(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (vVoice) u.voice = vVoice; u.rate = 1.05; u.volume = 1; speechSynthesis.speak(u); } catch (e) {} }, delay);
+}
+document.addEventListener('pointerdown', voiceOn, { once: true, capture: true });
 function beep(f, n) { if (!actx) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
 function cue(z) {
   if (+S.snd === 0 || S.zc === false) return;   // 0.22: the green/orange/red switch mutes only the colour cues
   beep(z === 'g' ? 880 : z === 'y' ? 660 : 440, z === 'g' ? 1 : z === 'y' ? 2 : 3);
-  if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z]); u.rate = 1.05; setTimeout(() => speechSynthesis.speak(u), z === 'g' ? 400 : z === 'y' ? 700 : 950); }
+  say(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z], z === 'g' ? 400 : z === 'y' ? 700 : 950);
 }
-function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Fuel.')   /* 0.24 (he asked): just 'Fuel', no grams */; setTimeout(() => speechSynthesis.speak(u), 1400); } }
+function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); say('Fuel.', 1400);   /* 0.24 (he asked): just 'Fuel', no grams */ }
 function cueCheck(a) {
   const z = zoneOf(a);
   const quiet = ride.t < S.warm * 60;   /* no cues in the warm-up: alpha 1 is unsettled there */
@@ -713,8 +726,9 @@ function cueCheck(a) {
 let sigBad = 0, sigWarned = false;
 function sigCheck(ar) {
   if (ar == null || ar <= 0.05) { sigBad = 0; if (ar != null && ar < 0.02) sigWarned = false; return; }
-  if (++sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Poor heart signal. Wet or move the strap.'); setTimeout(() => speechSynthesis.speak(u), 700); } }
+  if (++sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); say('Poor heart signal. Wet or move the strap.', 700, true); }
 }
+$('bVoice').onclick = () => { audioOn(); if (+S.snd !== 2) { msg('Cues are set to ' + (+S.snd ? 'beeps only' : 'off') + ': pick Beeps and voice.'); return; } beep(880, 1); say('Green. Steady. Fuel.', 300); };
 $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} audioOn(); if (S.snd) cue('g'); };
 
 // ---- controls
@@ -814,12 +828,12 @@ function buildFit(r) {
 // ---- panels and hints
 const HINTS = ["Wet the H10's two ribbed electrode patches before every ride. A dry strap is the most common cause of artifacts, especially in the first 10 minutes before you start to sweat.", "Wear the strap snug, just under the chest muscles, with the sensor in the middle. If it slides when you breathe out hard, tighten it: a moving strap drops beats.", "Rinse the strap in water after each ride and let it dry unclipped from the sensor. Dried sweat salt hurts contact and wears the strap out sooner.", "The H10 can talk to two Bluetooth devices at once: your watch and this phone. Run Rouvy without heart rate so neither slot is taken.", "DFA alpha 1 near 1.0 means easy, about 0.75 is close to the first lactate threshold (LT1), and about 0.5 is close to the second (LT2).", "Alpha 1 needs about 2 minutes of clean beats and lags behind changes in effort. Change power by 5 to 10 W and give it a few minutes before judging.", "Wrist heart rate can't time each beat precisely enough for alpha 1. It needs a chest strap like the H10.", "Artifacts push alpha 1 down, which makes an easy ride look harder than it is. That is why the lactate estimate switches off above 5% bad beats.", "Heart rate creeping up at the same power is cardiac drift, from heat, fluid loss and fatigue. Under 5% drift over a long ride is a sign of a strong aerobic base.", "Indoors there is no wind to cool you. A strong fan in front cuts sweat loss and heart-rate drift, so your numbers stay comparable ride to ride.", "A warmer room raises heart rate at the same power. Ride in a similar temperature when you want to compare days.", "Most riders can absorb about 60 g of carbs an hour. Mixes of glucose and fructose let trained guts take up to about 90 g.", "Small, frequent feeds every 10 to 20 minutes keep blood sugar steadier than a big gulp every hour.", "Weigh yourself before and after a ride: each kilogram lost is roughly a litre of sweat you didn't replace.", "Sweat holds roughly 0.5 to 1.5 g of sodium per litre. On long indoor rides, salt in the bottle helps you hold on to the fluid you drink.", "Load (TSS) of 100 equals one hour at FTP. Under about 150 in a day is usually gone by the next day; well above that can take two days or more.", "Normalised power weighs surges more heavily than steady riding, so a choppy ride costs more than its average power suggests.", "Every litre of oxygen you use releases about 5 kcal. At 3 L/min you burn roughly 900 kcal an hour.", "Fat needs more oxygen per calorie than carbohydrate. That is part of why your body turns more to carbs as the effort rises.", "Most of an endurance athlete's training sits below LT1. Easy riding builds mitochondria and capillaries without the cost of hard days.", "Waking heart rate a few beats above your normal is a sign you haven't fully recovered. A good morning to keep the ride easy.", "Higher cadence moves some of the work from your leg muscles to your heart and lungs. Heart rate may rise a little, but your legs save fuel.", "Breathing rate climbing at steady power is an early sign of fatigue, often before heart rate shows it.", "Heart rate and alpha 1 take 10 to 15 minutes to settle. That is why the warm-up isn't counted in drift or watts at LT1, and why no cues sound during it.", "Your muscles store about 400 to 500 g of glycogen and your liver about 100 g. Long rides without carbs run the liver down first.", "Losing even 1 to 2% of body weight in sweat raises heart rate a few beats at the same power.", "One short night can raise your heart rate and lower your power at LT1 the next day. Sleep is training too.", "If the Kickr doesn't show up when you tap Connect, another app may be holding its Bluetooth. Close that app and try again.", "Keep the phone plugged in on long rides: a bright screen plus Bluetooth for two hours uses a lot of battery.", "Caffeine can nudge heart rate up a little. Take the same dose before rides you want to compare.", "Do a spindown on the Kickr now and then after a 10-minute warm-up so your watts stay accurate."];
 let hi = Math.floor(Math.random() * HINTS.length);
-function showHint(step) { hi = (hi + step) % HINTS.length; $('ht').textContent = HINTS[hi]; $('hk').textContent = 'Hint ' + (hi + 1) + ' of ' + HINTS.length; }
+function showHint(step) { hi = (hi + step) % HINTS.length; $('ht').textContent = HINTS[hi]; $('hk').textContent = 'Tip ' + (hi + 1) + ' of ' + HINTS.length; }
 showHint(0); $('hint').onclick = () => showHint(1);
 $('bSet').onclick = () => $('dSet').showModal(); $('bAbout').onclick = () => $('dAbout').showModal();
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-$('bDemo').onclick = () => { stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: Sunday\'s ride replayed at 30× speed.'); start(); };
+$('bDemo').onclick = () => { stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: Sunday\'s ride replayed at 30× speed.'); start(); say('Demo ride.', 150); };
 // resume a ride that was running if the page reloaded mid-ride
 try { const o = JSON.parse(localStorage.getItem('driftLiveRide') || 'null'); if (o && !o.done && Date.now() - o.start < 4 * 3600e3 && o.t > 0) { if (o.segs && o.segs.length > (o.stops || []).length) o.stops = (o.stops || []).concat([o.savedAt || Date.now()]); ride = o; S.mode = o.mode || 'ride'; $('bGo').textContent = 'Resume'; render(); msg('Found an unfinished ride from ' + new Date(o.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. Tap Resume to carry on, or Demo/Start after Finish to begin fresh.'); } } catch (e) {}
 if (!BT) msg('Bluetooth is not available in this view. On the phone, open the page in Chrome itself to connect the Kickr and H10. The demo works anywhere.');

@@ -196,7 +196,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Sound</h3>
-  <div class="grid one"><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label></div>
   <p class="small">Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
 </dialog>
 
@@ -231,6 +231,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </dl>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.25</b> Voice fixed on Android (it could beep without talking). Cues now: Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test voice button in Settings.</li>
     <li><b>0.24</b> The fuel reminder just says Fuel, no grams.</li>
     <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
     <li><b>0.22</b> One-tap switch beside Ride/Hike (the three colour dots): turns the green, orange and red alerts on or off. Drop-out and fuel alerts still sound.</li>
@@ -277,7 +278,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.24', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.25', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -337,16 +338,16 @@ function footSample(v, f) {   // one second on foot
 }
 // ---- drop-out alarm: beeps, voice and a flashing frame if the strap, trainer or GPS goes quiet mid-ride
 const watch = { h: { seen: 0, lost: 0, at: 0 }, p: { seen: 0, lost: 0, at: 0 } };
-function alarm(say, text) {
+function alarm(say0, text) {
   msg(text); const fr = $('light'); fr.classList.remove('lost'); void fr.offsetWidth; fr.classList.add('lost'); setTimeout(() => fr.classList.remove('lost'), 4200);
   if (+S.snd === 0) return; beep(330, 3); setTimeout(() => beep(330, 3), 1000);
-  if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(new SpeechSynthesisUtterance(say)), 2000); }
+  say(say0, 2000, true);
 }
 function watchdog(now) {
   if (demo || !timer) return;
-  const chk = (k, at, drop, lim, say, name, fix) => { const w = watch[k]; if (at) w.seen = 1; if (!w.seen) return; const lost = drop || now - at > lim;
-    if (lost && (!w.lost || now - w.at > 120000)) { w.lost = 1; w.at = now; logEv(name + ' lost'); alarm(say + ' lost.', name + ' lost: ' + fix); }
-    else if (!lost && w.lost) { w.lost = 0; logEv(name + ' back'); msg(name + ' back.'); if (+S.snd === 2 && window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(say + ' back.')); } };
+  const chk = (k, at, drop, lim, sayN, name, fix) => { const w = watch[k]; if (at) w.seen = 1; if (!w.seen) return; const lost = drop || now - at > lim;
+    if (lost && (!w.lost || now - w.at > 120000)) { w.lost = 1; w.at = now; logEv(name + ' lost'); alarm(sayN + ' lost.', name + ' lost: ' + fix); }
+    else if (!lost && w.lost) { w.lost = 0; logEv(name + ' back'); msg(name + ' back.'); say(sayN + ' back.'); } };
   chk('h', live.hrAt, live.hDrop, 6000, 'Heart rate', 'Heart rate', 'wet the strap and check it is snug. Reconnecting…');
   if (foot()) chk('p', gps.at, false, 15000, 'G P S', 'GPS', 'keep the app open on screen, out in the open.');
   else chk('p', live.pwAt, live.pDrop, 20000, 'Power', 'Power', 'check the Kickr is on. Reconnecting…');
@@ -591,16 +592,28 @@ function mult(a) {
   return Math.max(0.6, 1 - 0.4 * (a - AO()) / Math.max(0.05, 1 - AO()));
 }
 const zoneOf = a => a < AR() ? 'r' : a <= AO() ? 'y' : 'g';   // by alpha 1: green above 0.75, orange 0.75 to 0.70, red under 0.70
-const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green.', y: 'Orange. Near L T 1.', r: 'Red. Over L T 1. Ease off 10 watts.' };
+const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green. Steady.', y: 'Orange. Near L T 1. Hold steady.', r: 'Red. Over L T 1. Ease off 10 watts.' };
 let zone = null, pend = null, pendN = 0, actx = null;
-function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} }
+function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} voiceOn(); }
+// ---- voice (15 Dec 2026, he heard beeps but no words): Chrome on Android only lets a page talk after it has spoken once inside a tap,
+//      and cancel() right before speak() can swallow the words. So: one silent word on the first tap, an English voice picked
+//      explicitly, no cancel before each cue (a newer cue replaces one still waiting), and resume() in case Chrome paused the speech queue.
+let vPrimed = false, vVoice = null, vTimer = null;
+function pickVoice() { try { const V = speechSynthesis.getVoices(); vVoice = V.find(v => /^en[-_]US/i.test(v.lang) && v.localService) || V.find(v => /^en[-_]US/i.test(v.lang)) || V.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
+function voiceOn() { if (vPrimed || !window.speechSynthesis) return; try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); vPrimed = true; } catch (e) {} }
+function say(text, delay = 0, urgent = false) {
+  if (+S.snd !== 2 || !window.speechSynthesis) return;
+  clearTimeout(vTimer);
+  vTimer = setTimeout(() => { try { if (urgent) speechSynthesis.cancel(); speechSynthesis.resume(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (vVoice) u.voice = vVoice; u.rate = 1.05; u.volume = 1; speechSynthesis.speak(u); } catch (e) {} }, delay);
+}
+document.addEventListener('pointerdown', voiceOn, { once: true, capture: true });
 function beep(f, n) { if (!actx) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
 function cue(z) {
   if (+S.snd === 0 || S.zc === false) return;   // 0.22: the green/orange/red switch mutes only the colour cues
   beep(z === 'g' ? 880 : z === 'y' ? 660 : 440, z === 'g' ? 1 : z === 'y' ? 2 : 3);
-  if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z]); u.rate = 1.05; setTimeout(() => speechSynthesis.speak(u), z === 'g' ? 400 : z === 'y' ? 700 : 950); }
+  say(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z], z === 'g' ? 400 : z === 'y' ? 700 : 950);
 }
-function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Fuel.')   /* 0.24 (he asked): just 'Fuel', no grams */; setTimeout(() => speechSynthesis.speak(u), 1400); } }
+function fuelCue() { if (+S.snd === 0) return; beep(990, 2); setTimeout(() => beep(990, 2), 700); say('Fuel.', 1400);   /* 0.24 (he asked): just 'Fuel', no grams */ }
 function cueCheck(a) {
   const z = zoneOf(a);
   const quiet = ride.t < S.warm * 60;   /* no cues in the warm-up: alpha 1 is unsettled there */
@@ -613,8 +626,9 @@ function cueCheck(a) {
 let sigBad = 0, sigWarned = false;
 function sigCheck(ar) {
   if (ar == null || ar <= 0.05) { sigBad = 0; if (ar != null && ar < 0.02) sigWarned = false; return; }
-  if (++sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); if (+S.snd === 2 && window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Poor heart signal. Wet or move the strap.'); setTimeout(() => speechSynthesis.speak(u), 700); } }
+  if (++sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); say('Poor heart signal. Wet or move the strap.', 700, true); }
 }
+$('bVoice').onclick = () => { audioOn(); if (+S.snd !== 2) { msg('Cues are set to ' + (+S.snd ? 'beeps only' : 'off') + ': pick Beeps and voice.'); return; } beep(880, 1); say('Green. Steady. Fuel.', 300); };
 $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} audioOn(); if (S.snd) cue('g'); };
 
 // ---- controls
@@ -719,7 +733,7 @@ showHint(0); $('hint').onclick = () => showHint(1);
 $('bSet').onclick = () => $('dSet').showModal(); $('bAbout').onclick = () => $('dAbout').showModal();
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-$('bDemo').onclick = () => { stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: Sunday\'s ride replayed at 30× speed.'); start(); };
+$('bDemo').onclick = () => { stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: Sunday\'s ride replayed at 30× speed.'); start(); say('Demo ride.', 150); };
 // resume a ride that was running if the page reloaded mid-ride
 try { const o = JSON.parse(localStorage.getItem('driftLiveRide') || 'null'); if (o && !o.done && Date.now() - o.start < 4 * 3600e3 && o.t > 0) { if (o.segs && o.segs.length > (o.stops || []).length) o.stops = (o.stops || []).concat([o.savedAt || Date.now()]); ride = o; S.mode = o.mode || 'ride'; $('bGo').textContent = 'Resume'; render(); msg('Found an unfinished ride from ' + new Date(o.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. Tap Resume to carry on, or Demo/Start after Finish to begin fresh.'); } } catch (e) {}
 if (!BT) msg('Bluetooth is not available in this view. On the phone, open the page in Chrome itself to connect the Kickr and H10. The demo works anywhere.');
