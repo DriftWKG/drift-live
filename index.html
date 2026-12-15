@@ -291,6 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.44</b> Push cues come at random every 7–13 min: mostly funny lines (robot voice); a plain cue (normal voice) at most once every 30 min. Demo 2 mixes in a plain cue every 5th line.</li>
     <li><b>0.43</b> Push cues: the plain ones are silent now (just the green banner); only the funny lines are spoken.</li>
     <li><b>0.42</b> Demo 2 (bottom buttons): plays all 70 push lines at random, with the alpha 1 card, what to do and the banner, in a robot voice. Push cues on a real ride use the robot voice too.</li>
     <li><b>0.41</b> New push lines: drill-instructor and movie lines, City Slicker, more swearing.</li>
@@ -353,9 +354,9 @@ fuelText();
 // ---- live state: one sample a second while running
 const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };   // latest readings; rr = [t ms, rr ms]
 let ride = null, timer = null, wake = null, demo = null;
-const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
+const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.43', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.44', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -757,7 +758,7 @@ function mult(a) {
 }
 const zoneOf = a => a < AR() ? 'r' : a <= AO() ? 'y' : 'g';   // by alpha 1: green above 0.75, orange 0.75 to 0.70, red under 0.70
 const ZN = { g: 'Green', y: 'Orange', r: 'Red' }, SAY = { g: 'Green. Steady.', y: 'Orange. Near L T 1. Hold steady.', r: 'Red. Over L T 1. Ease off 10 watts.' };
-let zone = null, pend = null, pendN = 0, actx = null, lt2 = false, l2n = 0, pushAt = -1e9;
+let zone = null, pend = null, pendN = 0, actx = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600;
 function audioOn() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} voiceOn(); }
 // ---- voice (15 Dec 2026, he heard beeps but no words): Chrome on Android only lets a page talk after it has spoken once inside a tap,
 //      and cancel() right before speak() can swallow the words. So: one silent word on the first tap, an English voice picked
@@ -790,12 +791,13 @@ function pushPick(k, n) { let b = pushBag[k]; if (!b || !b.length) { b = pushBag
 function pushCheck(a) {
   if (foot() || S.zc === false || ride.t < Math.max(20, S.warm) * 60 || a < 0.92) return;
   const H = ride.h.slice(-5).filter(v => v > 0), hn = H.length ? mean(H) : 0; if (!hn || hn >= CAP() - 5) return;
-  if (ride.t - pushAt < 600) return; pushAt = ride.t;
+  if (ride.t - pushAt < pushGap) return; pushAt = ride.t; pushGap = 420 + Math.round(Math.random() * 360);   /* 0.44: random 7–13 min between cues */
   const k = a < 0.95 ? 0 : Math.min(6, 1 + Math.floor((a - 0.95) / 0.05)), A = a.toFixed(2), w = PUSH_W[k];
-  const fun = Math.random() < 1 / 3, ser = ['Alpha ' + A + '. Room to push: add ' + w + ' watts.', 'Alpha ' + A + '. Still easy. Try ' + w + ' watts more.', 'Alpha ' + A + '. Plenty under L T 1. Push a little harder.'];
+  const fun = ride.t - serAt < 1800 || Math.random() < 0.75; if (!fun) serAt = ride.t;   /* 0.44: mostly funny; a plain cue at most once per 30 min */
+  const ser = ['Alpha ' + A + '. Room to push: add ' + w + ' watts.', 'Alpha ' + A + '. Still easy. Try ' + w + ' watts more.', 'Alpha ' + A + '. Plenty under L T 1. Push a little harder.'];
   const line = fun ? PUSH_FUN[k][pushPick('f' + k, 10)] : ser[pushPick('s' + k, 3)];
   banner('Push harder · alpha ' + A, 'g'); logEv('push ' + A + (fun ? ' fun' : ''));
-  if (+S.snd === 0 || !fun) return; beep(1100, 1); say(line, 500, false, true);   /* 0.43: serious cues are silent (banner only); only the funny lines are spoken */
+  if (+S.snd === 0) return; beep(1100, 1); say(line, 500, false, fun);   /* funny lines in the robot voice, plain ones in the normal voice */
 }
 // 0.42: Demo 2 plays the push lines one after another at random (every band), with the alpha 1 card and banner, in the robot voice
 let d2 = null;
@@ -803,11 +805,11 @@ function demo2Stop() { if (!d2) return; clearTimeout(d2.tm); d2 = null; $('bDemo
 function demo2Next() {
   if (!d2) return;
   if (!d2.bag.length) { for (let k = 0; k < 7; k++) for (let i = 0; i < 10; i++) d2.bag.push([k, i]); for (let i = d2.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d2.bag[i], d2.bag[j]] = [d2.bag[j], d2.bag[i]]; } }
-  const [k, i] = d2.bag.pop(), lo = k === 0 ? 0.92 : 0.95 + (k - 1) * 0.05, a = lo + Math.random() * (k === 6 ? 0.08 : k === 0 ? 0.03 : 0.05), A = a.toFixed(2), line = PUSH_FUN[k][i];
+  const ser = d2.n % 5 === 4, [k, i] = ser ? [Math.floor(Math.random() * 7), -1] : d2.bag.pop(), lo = k === 0 ? 0.92 : 0.95 + (k - 1) * 0.05, a = lo + Math.random() * (k === 6 ? 0.08 : k === 0 ? 0.03 : 0.05), A = a.toFixed(2), line = ser ? ['Alpha ' + A + '. Room to push: add ' + PUSH_W[k] + ' watts.', 'Alpha ' + A + '. Still easy. Try ' + PUSH_W[k] + ' watts more.', 'Alpha ' + A + '. Plenty under L T 1. Push a little harder.'][Math.floor(Math.random() * 3)] : PUSH_FUN[k][i];
   $('laT').className = 'tile la g'; $('light').className = 'frame g'; $('la').textContent = A; $('lad').textContent = '(' + estLac(a).toFixed(1) + ' mmol) under LT1 · push ' + PUSH_W[k] + ' W'; $('proj').textContent = '“' + line + '”';
-  banner('Push harder · alpha ' + A, 'g'); d2.n++; msg('Demo 2: line ' + d2.n + ' of 70 (band ' + ['0.92–0.95', '0.95–1.00', '1.00–1.05', '1.05–1.10', '1.10–1.15', '1.15–1.20', '1.20 and up'][k] + '). Tap Demo 2 again to stop.');
+  banner('Push harder · alpha ' + A, 'g'); d2.n++; msg('Demo 2: ' + (ser ? 'plain cue' : 'funny line') + ' ' + d2.n + ' (band ' + ['0.92–0.95', '0.95–1.00', '1.00–1.05', '1.05–1.10', '1.10–1.15', '1.15–1.20', '1.20 and up'][k] + '). Tap Demo 2 again to stop.');
   beep(1100, 1); let fired = false; const next = () => { if (fired || !d2) return; fired = true; d2.tm = setTimeout(demo2Next, 1800); };
-  say(line, 400, true, true, next); d2.tm = setTimeout(next, 12000);
+  say(line, 400, true, !ser, next); d2.tm = setTimeout(next, 12000);
 }
 $('bDemo2').onclick = () => { if (d2) { demo2Stop(); return; } if (timer && !demo) { msg('Finish or pause the ride first.'); return; } audioOn(); voiceOn(); if (demo) stop(); d2 = { bag: [], n: 0, tm: 0 }; $('bDemo2').textContent = 'Stop demo 2'; window.scrollTo(0, 0); demo2Next(); };
 function cue2(on) { banner(on ? 'Over LT2 · ease off now' : 'Back under LT2', on ? 'r2' : 'o'); if (+S.snd === 0) return;
