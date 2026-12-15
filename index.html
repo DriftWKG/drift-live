@@ -64,6 +64,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .chart{touch-action:pan-y;cursor:grab;height:clamp(180px,30vh,280px);background:var(--tile);border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .chart::-webkit-scrollbar{display:none}
 .chart svg{display:block}
+.key{position:absolute;right:8px;bottom:22px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--tile) 82%,transparent);padding:2px 6px;border-radius:8px}.key i{width:10px;height:3px;border-radius:2px;margin-left:5px}.key i:first-child{margin-left:0}
 .lt1lab{position:absolute;right:10px;font-size:11px;font-weight:600;pointer-events:none;background:var(--tile);padding:0 3px;border-radius:3px}
 .live{position:absolute;right:8px;top:8px;font:700 15px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--ok);color:#06210f;cursor:pointer}
 .clock.past{color:var(--mute)}
@@ -162,7 +163,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile sm"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
   </div>
-  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><button class="live" id="live" hidden>Live ▶</button></div>
+  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--la)"></i>Lactate</span><button class="live" id="live" hidden>Live ▶</button></div>
   <div class="rprow" id="rpRow" hidden><button id="bRp">▶ Play</button><button id="bSpd">10×</button></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="ctl">
@@ -261,6 +262,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.32</b> Small key on the chart: blue power, red heart rate, yellow lactate.</li>
     <li><b>0.31</b> No sound at all from the background trick: it is gone, so stay on the Drift Live screen while riding (if the phone ever pauses it, that time is still left out, not counted as zero). Replay from any point: tap the chart to pick a moment, then Play from there; during a replay a tap on the chart jumps there.</li>
     <li><b>0.30</b> Replay: an opened ride gets Play and a speed button (1, 2, 3, 4, 5, 10, 20, 30, 50×). Switching apps mid-ride: if the phone pauses the ride, that time is left out instead of counted as zero. Load line reads ~N h recovery. Chart heart rate runs from 120 to the cap, so it moves. Zone time counts every second. Durability removed. EF shows drift in colour, first half against second half. Signal shows clean beats (100% is perfect).</li>
     <li><b>0.29</b> Ride summary: LT1 is only estimated when the ride reached the LT1 line; an all-green ride now says LT1 is above the watts you rode instead of guessing (it said 277 W on a 200 W easy hour).</li>
@@ -313,7 +315,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.31', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Live 0.32', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -632,7 +634,7 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   g += `<polyline fill="none" stroke="var(--pw)" stroke-width="1.6" points="${pp}"/><polyline fill="none" stroke="var(--hr)" stroke-width="1.8" points="${hp}"/>`;
   if (pick != null && !follow) g += `<line x1="${X(pick)}" x2="${X(pick)}" y1="${top}" y2="${Hh - bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const sv = $('svg'); sv.setAttribute('width', FW); sv.setAttribute('height', Hh); sv.setAttribute('viewBox', `0 0 ${FW} ${Hh}`); sv.innerHTML = g;
-  $('lt1lab').style.top = (yl - 18) + 'px';
+  $('lt1lab').style.top = (yl - 18) + 'px'; $('keyP').textContent = foot0 ? 'Effort' : 'Power';
   if (follow) el.scrollLeft = r.tFull ? Math.max(0, X(t) + 8 - W) : el.scrollWidth;   /* a replay keeps its play-head at the right edge */
 }
 { // slide the chart with a finger or mouse ourselves, so it works even where the app around the page would take a sideways swipe
