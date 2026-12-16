@@ -59,7 +59,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .zd.g{background:#22c55e}.zd.y{background:#f97316}.zd.r{background:#ef4444}.zt .zy em{color:#f97316}.zt .zr em{color:#ef4444}.zt .rows em{font-size:clamp(20px,4.4vw,28px)}
 .fuel{font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}.fuel.now{color:#0b0d10;background:#facc15;padding:2px 8px;border-radius:8px}
 .rows .sig em{font-size:clamp(18px,4vw,24px);color:var(--mute)}
-.sgn{font-size:12.5px;color:var(--mute);text-align:right}
+.sgn{font-size:12.5px;color:var(--mute);text-align:right}.sigS{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.sigS em{font-style:normal}.sigS em.g{color:#22c55e}.sigS em.y{color:#facc15}.sigS em.r{color:#ef4444}#sgc:not(:empty)::before{content:" · ";color:var(--mute)}.tiles .rows .cadR em,.pw .cadR span{color:var(--ink)!important}.tiles .rows .cadR em small{font-size:.62em!important;color:var(--mute);font-weight:600;margin-left:6px;text-transform:none;letter-spacing:0}.rows .cadR i{color:var(--mute)}.rows .hrrR em{color:var(--hr)}
 .sig em.g{color:#22c55e}.sig em.y{color:#facc15}.sig em.r{color:#ef4444}
 .wrap{position:relative;margin-top:10px}
 .chart{touch-action:pan-y;cursor:grab;height:clamp(180px,30vh,280px);background:var(--tile);border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
@@ -110,7 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sheet{width:min(560px,100vw);max-width:100vw;max-height:88svh;margin:auto auto 0;padding:0 18px 22px;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px rgba(0,0,0,.5);overflow-y:auto}
 @media(min-width:700px){.sheet{margin:auto;border-radius:20px}}
 @media(min-width:900px) and (orientation:landscape){   /* 0.34: wide screens (Surface, laptop): all cards in two rows of six, so the chart fits under them */
-  .app{max-width:none}.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.tiles>.tile{order:9}.tiles>.pw{order:1}.tiles>.hr{order:2}.tiles>.hrrT{order:3}.tiles>.la{order:4}.tiles>.zt{order:5}.tiles>.efT{order:6}.tiles>.efT+.efT{order:8}.tiles>.enT{grid-column:span 3}.tiles .zt b{font-size:clamp(24px,4.3vh,50px);gap:4px}.tiles .rows .sig em{font-size:clamp(13px,2vh,20px)}.tiles .rows .sig i{font-size:12px}.tiles .rows i{font-size:12px}.efc i{font-size:10px}.efc em{font-size:13px}.efc{gap:4px}.efc>div{padding:4px 6px}.hrrT b{font-size:clamp(30px,5vh,52px)}.hrrT span{font-size:12.5px}.big{grid-row:auto}
+  .app{max-width:none}.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.tiles>.tile{order:9}.tiles>.pw{order:1}.tiles>.hr{order:2}.tiles>.hrrT{order:3}.tiles>.la{order:4}.tiles>.zt{order:5}.tiles>.efT{order:6}.tiles>.efT+.efT{order:8}.tiles>.enT{grid-column:span 3}.tiles>.cliT{grid-column:span 3}.tiles>.voT{grid-column:span 2}.tiles .zt b{font-size:clamp(24px,4.3vh,50px);gap:4px}.tiles .rows .sig em{font-size:clamp(13px,2vh,20px)}.tiles .rows .sig i{font-size:12px}.tiles .rows i{font-size:12px}.efc i{font-size:10px}.efc em{font-size:13px}.efc{gap:4px}.efc>div{padding:4px 6px}.hrrT b{font-size:clamp(30px,5vh,52px)}.hrrT span{font-size:12.5px}.big{grid-row:auto}
   .big b{font-size:clamp(52px,9.5vh,110px)}.la b{font-size:clamp(40px,7.5vh,80px)}.zt b{font-size:clamp(30px,5.5vh,60px)}.sm b{font-size:clamp(30px,5.5vh,60px)}.xs b{font-size:clamp(26px,4.5vh,48px)}
   .tile .efm b{font-size:clamp(32px,5.5vh,56px)}.efc em{font-size:14px}.efx{font-size:12.5px}.tile{padding:7px 11px 8px}
   .rows em{font-size:clamp(18px,3.2vh,30px)}.rows i{font-size:13px}.rows .sig em{font-size:clamp(15px,2.4vh,22px)}
@@ -162,7 +162,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles .rows div{line-height:1.12}.tiles .sgn{font-size:10px!important;line-height:1.1}.tiles #hrd{line-height:1.1}
 /* 0.51 (he asked): power and heart rate a touch bigger; VO2max est. and weight off the phone; one row = CLI (half width) | VO2 cost | cadence */
 .tiles .big b{font-size:43px!important}.tiles .rows em{font-size:17px!important}.tiles .rows i{font-size:12px!important}
-.tiles .nph{display:none!important}.tiles .cadT{order:1}
+.tiles .nph{display:none!important}.tiles .cadT{order:1}.tiles .voT{grid-column:span 2}
 .tiles .cliT{grid-column:span 2!important;display:block!important;position:relative}
 .tiles .cliT .efm{display:flex!important;gap:10px;align-items:baseline;margin:0}
 .tiles .cliT .efm>div{display:flex;align-items:baseline;gap:4px}
@@ -190,19 +190,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <span class="fuel" id="fuel"></span>
     <span class="clock" id="clock">0:00</span>
   </div>
-  <div class="lrow"><span class="load" id="load">Load 0 · recovery –</span></div>
+  <div class="lrow"><span class="load" id="load">Load 0 · recovery –</span><span class="sigS">Signal <em id="sg">–</em><em id="sgc"></em></span></div>
   <div class="tiles">
     <div class="tile pw big"><small id="pwL">Power · 3 sec</small><b id="p3">–</b>
       <div class="rows">
         <div class="avg"><i>Avg</i><em id="pa">–</em></div>
         <div><i id="l10">10 s</i><em id="p10">–</em></div>
         <div><i id="l30">30 s</i><em id="p30">–</em></div>
+        <div class="cadR" id="cadR"><i>Cadence</i><em><span id="cadN">–</span><small id="cadA"></small></em></div>
       </div>
     </div>
     <div class="tile hr big"><small>Heart rate</small><b id="hr">–</b><span id="hrd">&nbsp;</span>
-      <div class="rows"><div class="avg"><i>Avg</i><em id="ha">–</em></div><div class="sig"><i>Breathing</i><em id="brv">–</em></div><div class="sig"><i>Signal now</i><em id="sg">–</em></div><div class="sig"><i>Whole ride</i><em id="sgr">–</em></div><small class="sgn" id="sgn"></small></div>
+      <div class="rows"><div class="avg"><i>Avg</i><em id="ha">–</em></div><div class="hrrR"><i>Reserve</i><em id="hrr">–</em></div></div>
     </div>
-    <div class="tile hrrT"><small>HR reserve used</small><b id="hrr">–</b><span id="hrrd">max − rest</span></div>
+    <div hidden><span id="hrrd"></span><span id="brv"></span><span id="sgr"></span><span id="sgn"></span></div><!-- 0.57: HR reserve moved into the HR card; breathing off the screen (still saved); signal moved to the top line -->
     <div class="tile la" id="laT"><button type="button" class="qdot" id="qDot2" aria-label="Words: on, half or off"></button><button type="button" class="sndb" id="sndB" aria-label="Sound: on, half or off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><small>Alpha 1 · lactate est.</small><b id="la">–</b><span id="lad">needs 2 min of beats</span><span class="proj" id="proj"></span></div>
     <div class="tile zt"><small>Zone time</small><b><i class="zd g" aria-label="Green"></i><i class="mx" id="mg">0.8×</i><span id="zg">0:00</span></b>
       <div class="rows"><div class="zy"><i><i class="zd y" aria-label="Orange"></i><i class="mx" id="my">1.1×</i><strong class="ex" id="ey"></strong></i><em id="zy">0:00</em></div><div class="zr"><i><i class="zd r" aria-label="Red"></i><i class="mx" id="mr">1.5×</i><strong class="ex" id="er"></strong></i><em id="zr">0:00</em></div></div></div>
@@ -217,8 +218,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile efT enT pc"><small>Energy · fuel from lactate</small>
       <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span>carbs now</span></div></div>
       <div class="efc en"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div></div></div>
-    <div class="tile sm cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
-    <div class="tile sm"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
+    <div class="tile sm cadT" id="cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
+    <div class="tile sm voT"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm xs nph"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
@@ -324,6 +325,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.57</b> Tidier cards: cadence is now a small line in the power card (now and ride average); HR reserve sits in the heart rate card; breathing is off the screen (still saved in the file); signal is a small item at the top right: right now and how many beats were missed in the whole ride. The separate HR reserve and cadence cards are gone (cadence still shows Grade on a hike).</li>
     <li><b>0.56</b> Alpha 1 back to the 3-minute average (5 minutes reacted too late). Half sound still never repeats the same zone within 2 minutes.</li>
     <li><b>0.55</b> Smoother alpha 1: the big number, its lactate, the chart line and the zone cues now use a 5-minute rolling average (was 3), so they jump around much less; they react about a minute later. The LT2 alert still uses 3 minutes. On half sound the same zone is never spoken twice within 2 minutes.</li>
     <li><b>0.54</b> The speaker and the dot in the alpha 1 card now go on → half → off: half sound keeps orange, red, LT2, fuel and drop-outs, makes green a beep, push lines half as often and drops streak lines (the speaker shows one wave); half words show the words only in orange and red and skip green banners (half dot).</li>
@@ -401,7 +403,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.56', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.57', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -481,6 +483,7 @@ function applyMode() {
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   $('bPt').textContent = f ? 'Start GPS' : 'Connect Kickr'; $('dP').textContent = f ? 'GPS' : 'Power';
   $('pwL').textContent = f ? 'Pace /mi · 30 s' : 'Power · 3 sec'; $('l10').textContent = f ? 'Adjusted' : '10 s'; $('l30').textContent = f ? 'Distance' : '30 s';
+  $('cadT').style.display = f ? '' : 'none'; $('cadR').style.display = f ? 'none' : '';
   $('cadL').textContent = f ? 'Grade' : 'Cadence'; $('cadd').textContent = f ? 'climb 0 ft' : 'rpm';
   lockMode();
 }
@@ -691,7 +694,8 @@ function tiles(t) {
   } else { $('p3').textContent = Math.round(lastN(P, 3)); $('p10').textContent = Math.round(lastN(P, 10)); $('p30').textContent = Math.round(lastN(P, 30)); $('pa').textContent = Math.round(mean(P)); }
   const hr = r.h[t - 1]; $('hr').textContent = hr || '–'; $('ha').textContent = H.length ? Math.round(mean(H)) : '–';
   const d = hr - CAP(); $('hrd').textContent = !hr ? '' : d > 0 ? d + ' over ' + CAP() : d === 0 ? 'at ' + CAP() : -d + ' under ' + CAP();
-  if (!FT1) $('cad').textContent = r.c[t - 1] || '–';
+  if (!FT1) { $('cad').textContent = r.c[t - 1] || '–'; const C = r.c.slice(0, t).filter(v => v > 0); $('cadN').textContent = r.c[t - 1] || '–'; $('cadA').textContent = C.length ? 'avg ' + Math.round(mean(C)) : ''; }   /* 0.57: cadence in the power card, now and ride average (pedalling only) */
+  $('cadT').style.display = FT1 ? '' : 'none'; $('cadR').style.display = FT1 ? 'none' : '';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
   const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z;
   if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'near LT1' : 'under LT1'); }
@@ -701,12 +705,13 @@ function tiles(t) {
   { const BR = (r.br || []).filter(q => q[0] <= t), b = BR[BR.length - 1]; $('brv').textContent = b && t - b[0] < 40 ? Math.round(b[1]) + ' /min' : '–'; }
   const ARt = (r.art || []).filter(q => q[0] <= t), ar = ARt[ARt.length - 1], sg = $('sg');
   const sr = $('sgr'), tot = ARt.filter(q => q.length > 2).pop();
+  $('sgc').textContent = !demo && tot && tot[3] ? tot[2].toLocaleString() + ' missed' : ''; $('sgc').className = !demo && tot && tot[3] ? (tot[2] / tot[3] < 0.01 ? 'g' : tot[2] / tot[3] <= 0.05 ? 'y' : 'r') : '';   /* 0.57: whole ride = missed beats */
   if (demo || !tot || !tot[3]) { sr.textContent = demo ? 'demo' : '–'; sr.className = ''; $('sgn').textContent = ''; }
   else { const pc = tot[2] / tot[3] * 100; sr.textContent = tot[2] === 0 ? 'perfect 100%' : (100 - pc).toFixed(1) + '%'; $('sgn').textContent = tot[2].toLocaleString() + ' bad of ' + tot[3].toLocaleString() + ' beats'; sr.className = tot[2] === 0 ? 'g' : pc < 1 ? 'g' : pc <= 5 ? 'y' : 'r'; }
   if (demo) { sg.textContent = 'demo'; sg.className = ''; }
   else if (!ar || t - ar[0] > 15 || ar[1] == null) { sg.textContent = '–'; sg.className = ''; }
-  else if (ar[1] < 0) { sg.textContent = 'no beat data'; sg.className = 'r'; }
-  else { const pc = ar[1] * 100; sg.textContent = pc === 0 ? 'perfect 100%' : (pc < 1 ? 'good ' : pc <= 5 ? 'fair ' : 'poor ') + (100 - pc).toFixed(1) + '%'; sg.className = pc < 1 ? 'g' : pc <= 5 ? 'y' : 'r'; }
+  else if (ar[1] < 0) { sg.textContent = 'no beats'; sg.className = 'r'; }
+  else { const pc = ar[1] * 100; sg.textContent = (100 - pc).toFixed(pc === 0 ? 0 : 1) + '%'; sg.className = pc < 1 ? 'g' : pc <= 5 ? 'y' : 'r'; }
   { const { zc, zm } = zoneSecs(LS, t);   /* 0.30: counted second by second (was in 5 s steps) */
     const ms = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), NOM = { g: 0.8, y: 1.1, r: 1.5 };
     $('zg').textContent = ms(zc.g); $('zy').textContent = ms(zc.y); $('zr').textContent = ms(zc.r);
