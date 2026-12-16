@@ -216,7 +216,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="efc"><div><i id="c1L">First half</i><em id="c1">–</em></div><b>→</b><div><i id="c2L">Second half</i><em id="c2">–</em></div></div>
       <p id="cx" hidden></p></div>
     <div class="tile efT enT pc"><small>Energy · fuel from power</small>
-      <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span>carbs now</span></div></div>
+      <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span id="fNowL">carbs now</span></div></div>
       <div class="efc en"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div></div></div>
     <div class="tile sm cadT" id="cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm voT"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
@@ -311,7 +311,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <dt>Ride or Hike</dt><dd>Pick what you're doing before you start. On a hike the phone's GPS gives pace per mile, grade-adjusted pace (the flat pace that costs the same), distance, grade and climb. The hike has its own heart-rate limit and LT1 in Settings (the same as the bike to start). Effort comes from the Lab's own walking model and is turned into bike-equivalent watts, so load, EF, VO2 cost and the chart work just as on the bike. Pace @ LT1 is your grade-adjusted pace while green. Keep this screen on: Chrome pauses GPS when the screen goes off.</dd>
     <dt>Drop-out alarm</dt><dd>If the strap goes quiet for 6 seconds, or the Kickr for 20 seconds or the GPS for 15, the frame flashes, you hear low beeps and a voice says what was lost, so you can fix it before much data is missed. When it comes back you hear that too. Every drop-out is logged in the saved data.</dd>
     <dt>Coloured frame</dt><dd>The border around the screen is your DFA alpha 1 light, visible from the corner of your eye. Green: alpha 1 above 0.75, under LT1. Orange: 0.75 to 0.70, near LT1. Red: under 0.70, past LT1 (your LT1 is 0.70). Both points can be changed in Settings. After the warm-up a change that holds 15 seconds is announced: one high beep for green, two for orange, three low for red, then a voice.</dd>
-    \1Load starts as TSS from your power and FTP (an hour at FTP is 100), then each second is weighted by alpha 1: 0.6× at 1.0 and above, rising to 1.0× at 0.75, 1.0–1.25× in orange, a jump to 1.5× in red, and 0.5× more for every mmol of estimated lactate beyond that, up to 3×. \2 is the multiplier right now. The arrow points to the estimated time until fully recovered, 0.2 hours per load point: a rule of thumb for now, to be tuned against your waking heart rate. Without beat data the load uses intensity alone.</dd>
+    \1Load starts as TSS from your power and FTP (an hour at FTP is 100), then each second is weighted by alpha 1: 0.6× at 1.0 and above, rising to 1.0× at 0.75, 1.0–1.25× in orange, a jump to 1.5× in red, and 0.5× more for every mmol of estimated lactate beyond that, up to 3×. \2 is the multiplier right now. Without beat data the load uses intensity alone. Recovery (the hours after it) is worked out the way the Drift Lab does it, from heart rate, not alpha 1: heart-rate load (TRIMP, with your rest and max heart rate) × 0.12 hours, plus 3% for each point of CLI drift over 3% (up to +30%), and adjusted by this morning's check against your week (5% a beat). It counts this ride only; the Lab adds earlier days.</dd>
     <dt>Power</dt><dd>3-second power large; average for the ride, 10 and 30 seconds underneath.</dd>
     <dt>Heart rate</dt><dd>Beats against your limit, the ride average, and signal. Signal counts artifacts, beats the strap missed, doubled or mistimed: now (last minute) and for the whole ride, as the share of clean beats. 100% is perfect, over 99% good, 95 to 99% fair; under 95% switches the lactate estimate off and you hear a warning.</dd>
     <dt>Breathing</dt><dd>Breaths a minute, read from the tiny rise and fall of your heart rate with each breath (median of the last 90 seconds). Needs a clean signal; shows – until it has a minute of beats.</dd>
@@ -326,6 +326,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.60</b> Recovery hours now follow the Drift Lab: heart-rate load × 0.12 h, more if your CLI drift is over 3%, adjusted by this morning's check; alpha 1 no longer drives them (16 Dec: about 27 h instead of 50+). The Energy card shows carbs in g/h too.</li>
     <li><b>0.59</b> Carbs are worked out from your power against your FTP (set it in Settings), not from alpha 1: about 55% carbs at 70% of FTP, 65% at 80%, 75% at 90%, 85% at FTP. The lactate estimate can move that by at most 5 points, and only upward when your CLI drift is 5% or more. At 242 W with FTP 307 that is about 145 g/h (0.58 said about 180 on a low-alpha day).</li>
     <li><b>0.58</b> Phone: VO2 cost is half as wide, with a new Carbs card beside it: grams of carbs per hour you are burning now (from the last minute of power and your lactate) and grams used so far, to check your fuelling on long rides.</li>
     <li><b>0.57</b> Tidier cards: cadence is now a small line in the power card (now and ride average); HR reserve sits in the heart rate card; breathing is off the screen (still saved in the file); signal is a small item at the top right: right now and how many beats were missed in the whole ride. The separate HR reserve and cadence cards are gone (cadence still shows Grade on a hike).</li>
@@ -406,7 +407,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.59', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.60', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -668,6 +669,15 @@ const CHO_P = [[0.40, 0.35], [0.55, 0.45], [0.70, 0.55], [0.80, 0.65], [0.90, 0.
 const choP = f => { if (f <= CHO_P[0][0]) return CHO_P[0][1]; for (let i = 1; i < CHO_P.length; i++) if (f <= CHO_P[i][0]) { const [a, x] = CHO_P[i - 1], [b, y] = CHO_P[i]; return x + (f - a) / (b - a) * (y - x); } return CHO_P[CHO_P.length - 1][1]; };
 function cliDrift(r, t) { const w = Math.max(0, S.warm * 60); if (t < w + 600) return null; const mid = Math.floor((w + t) / 2), half = (a, b) => { let p = 0, h = 0, n = 0; for (let i = a; i < b; i++) if (r.h[i] > 0 && r.p[i] > 0) { p += r.p[i]; h += r.h[i]; n++; } return n && p ? h / p : null; };   /* CLI ∝ avg HR ÷ avg W (kg cancels in the drift) */
   const A = half(w, mid), B = half(mid, t); return A && B ? (B - A) / A * 100 : null; }
+// 0.60 (16 Dec, he asked): recovery the Lab's way, not from the alpha 1 load: heart-rate TRIMP (Banister: each second (HR − rest)/(max − rest) = x,
+//   x · 0.64 · e^(1.92x) / 60) × 0.12 h per point (daily4.py status_box), stretched for CLI drift (3% per point over 3%, up to +30%) and for this
+//   morning's check (5% per beat against the 7 mornings before, −10% to +30%, needs 4). This ride only: the Lab adds earlier days on top.
+function recovOf(r, t) { const rest = S.rest || 45, mx = S.hmax || 191; let tr = 0;
+  for (let i = 0; i < t; i++) { const h = r.h[i]; if (!(h > 0)) continue; const x = Math.max(0, (h - rest) / (mx - rest)); tr += x * 0.64 * Math.exp(1.92 * x) / 60; }
+  const dr = cliDrift(r, t), fd = 1 + Math.min(0.3, Math.max(0, ((dr == null ? 0 : dr) - 3) * 0.03));
+  let fm = 1; try { const day = new Date(r.start || Date.now()), ds = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0'), L = mornList().filter(x => x && x.hr > 0).sort((a, b) => a.d < b.d ? -1 : 1), now = L.find(x => x.d === ds), pre = L.filter(x => x.d < ds).slice(-7);
+    if (now && pre.length >= 4) fm = Math.max(0.9, Math.min(1.3, 1 + 0.05 * (now.hr - mean(pre.map(x => x.hr))))); } catch (e) {}
+  return Math.min(96, 0.12 * tr * fd * fm); }
 function fuelOf(r, t) { const LS = r.lac, dr = cliDrift(r, t), up = dr != null && dr >= 5 ? 0.05 : 0; let j = -1, kc = 0, ck = 0, cNow = 0.45, s30 = 0;
   for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; s30 += (r.p[i] || 0) - (i >= 30 ? (r.p[i - 30] || 0) : 0);
     const base = choP(s30 / Math.min(30, i + 1) / Math.max(100, S.ftp || 300)), cl = j < 0 ? base : choOf(estLac(LS[j][2] != null ? LS[j][2] : 1)), c = base + Math.max(-0.05, Math.min(up, cl - base)), k = (r.p[i] || 0) / 1000 / 4.184 / 0.23; kc += k; ck += k * c; cNow = c; }
@@ -771,9 +781,10 @@ function tiles(t) {
       const m = j < 0 || i - LS[j][0] > 30 ? 1 : mult(aOf(LS[j])); mNow = m;
       if (i >= 29) { const w = (run / 30) ** 4; s4 += w; sm += w * m; n++; if (m > 1) ex[zoneOf(aOf(LS[j]))] += w * (m - 1); } }
     const np = n ? (s4 / n) ** 0.25 : 0, IF = np / S.ftp, tss = t * np * IF / (S.ftp * 3600) * 100;
-    const M = lacOK && s4 ? sm / s4 : Math.max(1, (IF / 0.8) ** 2), load = tss * M, hrs = Math.min(96, load * 0.2);
+    const M = lacOK && s4 ? sm / s4 : Math.max(1, (IF / 0.8) ** 2), load = tss * M, hrs = recovOf(r, t);
     for (const z of 'yr') { const mn = s4 ? tss * ex[z] / s4 * 12 : 0; $('e' + z).textContent = mn >= 0.5 ? '+' + (mn >= 90 ? (mn / 60).toFixed(1) + ' h' : Math.round(mn) + ' min') : ''; }   /* 12 min per load point */
     $('load').innerHTML = 'Load ' + Math.round(load) + ' <em>' + mNow.toFixed(1) + '×</em> · ' + (t < 300 ? 'recovery –' : '~' + Math.round(hrs) + ' h recovery'); }
+  if (!foot()) { const F = fuelOf(r, t), P60 = r.p.slice(Math.max(0, t - 60), t), gh = mean(P60.length ? P60 : [0]) / 1000 / 4.184 / 0.23 * 3600 * F.now / 4; $('fNowL').textContent = t > 30 ? 'carbs now · ' + Math.round(gh) + ' g/h' : 'carbs now'; }   /* 0.60: g/h on the Energy card too (wide screens) */
   // VO2 cost: the Lab's formula (ACSM leg cycling, 7 + 10.8 x W/kg), on 30-s power
   if (P.length >= 10) { const v = FT1 ? vo2Foot(mean(r.sp.slice(Math.max(0, t - 30), t).map(x => x || 0)), mean(r.gr.slice(Math.max(0, t - 30), t)), md) : 7 + 10.8 * lastN(P, 30) / S.kg; $('vo').textContent = v.toFixed(1); $('vod').textContent = (v * S.kg / 1000).toFixed(2) + ' L/min'; }
   else { $('vo').textContent = '–'; $('vod').textContent = 'ml/kg/min'; }
