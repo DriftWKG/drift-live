@@ -215,7 +215,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="efm"><div><b id="cli">–</b><span>whole ride</span></div><div><b id="cdr" class="dr">–</b><span>drift</span></div></div>
       <div class="efc"><div><i id="c1L">First half</i><em id="c1">–</em></div><b>→</b><div><i id="c2L">Second half</i><em id="c2">–</em></div></div>
       <p id="cx" hidden></p></div>
-    <div class="tile efT enT pc"><small>Energy · fuel from lactate</small>
+    <div class="tile efT enT pc"><small>Energy · fuel from power</small>
       <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span>carbs now</span></div></div>
       <div class="efc en"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div></div></div>
     <div class="tile sm cadT" id="cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
@@ -326,6 +326,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.59</b> Carbs are worked out from your power against your FTP (set it in Settings), not from alpha 1: about 55% carbs at 70% of FTP, 65% at 80%, 75% at 90%, 85% at FTP. The lactate estimate can move that by at most 5 points, and only upward when your CLI drift is 5% or more. At 242 W with FTP 307 that is about 145 g/h (0.58 said about 180 on a low-alpha day).</li>
     <li><b>0.58</b> Phone: VO2 cost is half as wide, with a new Carbs card beside it: grams of carbs per hour you are burning now (from the last minute of power and your lactate) and grams used so far, to check your fuelling on long rides.</li>
     <li><b>0.57</b> Tidier cards: cadence is now a small line in the power card (now and ride average); HR reserve sits in the heart rate card; breathing is off the screen (still saved in the file); signal is a small item at the top right: right now and how many beats were missed in the whole ride. The separate HR reserve and cadence cards are gone (cadence still shows Grade on a hike).</li>
     <li><b>0.56</b> Alpha 1 back to the 3-minute average (5 minutes reacted too late). Half sound still never repeats the same zone within 2 minutes.</li>
@@ -405,7 +406,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.58', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.59', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -660,8 +661,16 @@ function viewT() { const el = $('chart'), W = el.clientWidth; return Math.max(1,
 // 0.35: energy and fuel second by second. kcal = watts ÷ 23% efficiency; the carb share follows the lactate estimate
 //   (1.2 mmol 45%, LT1 2.1 mmol 60%, 4 mmol 85%, at most 95%); carbs 4 kcal/g, fat 9 kcal/g
 const choOf = l => l <= 1.2 ? 0.45 : l <= S.lt1 ? 0.45 + (l - 1.2) / Math.max(0.1, S.lt1 - 1.2) * 0.15 : Math.min(0.95, 0.6 + (l - S.lt1) / Math.max(0.1, 4 - S.lt1) * 0.25);
-function fuelOf(r, t) { const LS = r.lac; let j = -1, kc = 0, ck = 0, cNow = 0.45;
-  for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; const c = choOf(j < 0 ? 1.2 : estLac(LS[j][2] != null ? LS[j][2] : 1)), k = (r.p[i] || 0) / 1000 / 4.184 / 0.23; kc += k; ck += k * c; cNow = c; }
+// 0.59 (16 Dec, he asked: alpha 1 ran low all ride and the card said ~180 g/h at 242 W): the carb share now comes from power against FTP
+//   (30-s mean: 40% FTP 35% carbs, 55% 45%, 70% 55%, 80% 65%, 90% 75%, 100% 85%, 110% and up 95%). The lactate estimate may move it at most
+//   5 points, and only down, unless the CLI drift (second half vs first, after warm-up) is 5% or more: then up to 5 points up too.
+const CHO_P = [[0.40, 0.35], [0.55, 0.45], [0.70, 0.55], [0.80, 0.65], [0.90, 0.75], [1.00, 0.85], [1.10, 0.95]];
+const choP = f => { if (f <= CHO_P[0][0]) return CHO_P[0][1]; for (let i = 1; i < CHO_P.length; i++) if (f <= CHO_P[i][0]) { const [a, x] = CHO_P[i - 1], [b, y] = CHO_P[i]; return x + (f - a) / (b - a) * (y - x); } return CHO_P[CHO_P.length - 1][1]; };
+function cliDrift(r, t) { const w = Math.max(0, S.warm * 60); if (t < w + 600) return null; const mid = Math.floor((w + t) / 2), half = (a, b) => { let p = 0, h = 0, n = 0; for (let i = a; i < b; i++) if (r.h[i] > 0 && r.p[i] > 0) { p += r.p[i]; h += r.h[i]; n++; } return n && p ? h / p : null; };   /* CLI ∝ avg HR ÷ avg W (kg cancels in the drift) */
+  const A = half(w, mid), B = half(mid, t); return A && B ? (B - A) / A * 100 : null; }
+function fuelOf(r, t) { const LS = r.lac, dr = cliDrift(r, t), up = dr != null && dr >= 5 ? 0.05 : 0; let j = -1, kc = 0, ck = 0, cNow = 0.45, s30 = 0;
+  for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; s30 += (r.p[i] || 0) - (i >= 30 ? (r.p[i - 30] || 0) : 0);
+    const base = choP(s30 / Math.min(30, i + 1) / Math.max(100, S.ftp || 300)), cl = j < 0 ? base : choOf(estLac(LS[j][2] != null ? LS[j][2] : 1)), c = base + Math.max(-0.05, Math.min(up, cl - base)), k = (r.p[i] || 0) / 1000 / 4.184 / 0.23; kc += k; ck += k * c; cNow = c; }
   return { kcal: kc, cf: kc ? ck / kc : 0.55, carbG: ck / 4, fatG: (kc - ck) / 9, now: cNow }; }
 // 0.38: a one-line projection under alpha 1 from its trend over the last 8 min while the watts are steady (fixed sentences, live numbers)
 function projText(r, t, LS) {
@@ -723,7 +732,7 @@ function tiles(t) {
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
   if (!r._vm || r._vm.t !== Math.floor(t / 15)) { r._vm = { t: Math.floor(t / 15), v: vo2Est(r, t) }; const v = r._vm.v; $('vmx').textContent = v.v ? v.v.toFixed(1) : '–'; $('vmxd').textContent = v.how; }
   if (!foot()) { const F = fuelOf(r, t); $('kcal').textContent = t > 0 ? Math.round(F.kcal) : '–'; $('fNow').textContent = t > 0 ? Math.round(F.now * 100) + '%' : '–';
-    { const P60 = r.p.slice(Math.max(0, t - 60), t), gh = t > 0 ? mean(P60.length ? P60 : [0]) / 1000 / 4.184 / 0.23 * 3600 * F.now / 4 : 0;   /* 0.58: carbs burning now (last minute of power x carb share from lactate) and used so far */
+    { const P60 = r.p.slice(Math.max(0, t - 60), t), gh = t > 0 ? mean(P60.length ? P60 : [0]) / 1000 / 4.184 / 0.23 * 3600 * F.now / 4 : 0;   /* 0.58: carbs burning now (last minute of power x carb share) and used so far; 0.59: the share follows power vs FTP */
       $('cbH').textContent = t > 30 ? Math.round(gh) : '–'; $('cbT').innerHTML = t > 0 ? 'g/h now<br>' + Math.round(F.carbG) + ' g used' : 'g/h now'; }
     $('fC').textContent = t > 0 ? Math.round(F.cf * 100) + '% · ' + Math.round(F.carbG) + ' g' : '–'; $('fF').textContent = t > 0 ? Math.round((1 - F.cf) * 100) + '% · ' + Math.round(F.fatG) + ' g' : '–'; }
   { const e0 = ef(t > w + 60 ? w : 0, t); $('cli').textContent = t > 60 && e0 > 0 ? (S.kg / e0).toFixed(1) : '–'; }   /* CLI = avg HR ÷ (avg W / kg) = kg ÷ EF, same stretch as EF */
