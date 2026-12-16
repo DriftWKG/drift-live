@@ -110,7 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sheet{width:min(560px,100vw);max-width:100vw;max-height:88svh;margin:auto auto 0;padding:0 18px 22px;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px rgba(0,0,0,.5);overflow-y:auto}
 @media(min-width:700px){.sheet{margin:auto;border-radius:20px}}
 @media(min-width:900px) and (orientation:landscape){   /* 0.34: wide screens (Surface, laptop): all cards in two rows of six, so the chart fits under them */
-  .app{max-width:none}.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.tiles>.tile{order:9}.tiles>.pw{order:1}.tiles>.hr{order:2}.tiles>.hrrT{order:3}.tiles>.la{order:4}.tiles>.zt{order:5}.tiles>.efT{order:6}.tiles>.efT+.efT{order:8}.tiles>.enT{grid-column:span 3}.tiles>.cliT{grid-column:span 3}.tiles>.voT{grid-column:span 2}.tiles .zt b{font-size:clamp(24px,4.3vh,50px);gap:4px}.tiles .rows .sig em{font-size:clamp(13px,2vh,20px)}.tiles .rows .sig i{font-size:12px}.tiles .rows i{font-size:12px}.efc i{font-size:10px}.efc em{font-size:13px}.efc{gap:4px}.efc>div{padding:4px 6px}.hrrT b{font-size:clamp(30px,5vh,52px)}.hrrT span{font-size:12.5px}.big{grid-row:auto}
+  .app{max-width:none}.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.tiles>.tile{order:9}.tiles>.pw{order:1}.tiles>.hr{order:2}.tiles>.hrrT{order:3}.tiles>.la{order:4}.tiles>.zt{order:5}.tiles>.efT{order:6}.tiles>.efT+.efT{order:8}.tiles>.enT{grid-column:span 3}.tiles>.cliT{grid-column:span 3}.tiles>.voT{grid-column:span 2}.tiles>.carbT{display:none}.tiles .zt b{font-size:clamp(24px,4.3vh,50px);gap:4px}.tiles .rows .sig em{font-size:clamp(13px,2vh,20px)}.tiles .rows .sig i{font-size:12px}.tiles .rows i{font-size:12px}.efc i{font-size:10px}.efc em{font-size:13px}.efc{gap:4px}.efc>div{padding:4px 6px}.hrrT b{font-size:clamp(30px,5vh,52px)}.hrrT span{font-size:12.5px}.big{grid-row:auto}
   .big b{font-size:clamp(52px,9.5vh,110px)}.la b{font-size:clamp(40px,7.5vh,80px)}.zt b{font-size:clamp(30px,5.5vh,60px)}.sm b{font-size:clamp(30px,5.5vh,60px)}.xs b{font-size:clamp(26px,4.5vh,48px)}
   .tile .efm b{font-size:clamp(32px,5.5vh,56px)}.efc em{font-size:14px}.efx{font-size:12.5px}.tile{padding:7px 11px 8px}
   .rows em{font-size:clamp(18px,3.2vh,30px)}.rows i{font-size:13px}.rows .sig em{font-size:clamp(15px,2.4vh,22px)}
@@ -162,7 +162,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles .rows div{line-height:1.12}.tiles .sgn{font-size:10px!important;line-height:1.1}.tiles #hrd{line-height:1.1}
 /* 0.51 (he asked): power and heart rate a touch bigger; VO2max est. and weight off the phone; one row = CLI (half width) | VO2 cost | cadence */
 .tiles .big b{font-size:43px!important}.tiles .rows em{font-size:17px!important}.tiles .rows i{font-size:12px!important}
-.tiles .nph{display:none!important}.tiles .cadT{order:1}.tiles .voT{grid-column:span 2}
+.tiles .nph{display:none!important}.tiles .cadT{order:1}.tiles .voT,.tiles .carbT{grid-column:span 1}.tiles .carbT b{color:var(--y)}.tiles .carbT span{white-space:normal!important;line-height:1.15}
 .tiles .cliT{grid-column:span 2!important;display:block!important;position:relative}
 .tiles .cliT .efm{display:flex!important;gap:10px;align-items:baseline;margin:0}
 .tiles .cliT .efm>div{display:flex;align-items:baseline;gap:4px}
@@ -220,6 +220,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="efc en"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div></div></div>
     <div class="tile sm cadT" id="cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm voT"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
+    <div class="tile sm carbT" id="carbT"><small>Carbs</small><b id="cbH">–</b><span id="cbT">g/h now</span></div>
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm xs nph"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
@@ -325,6 +326,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.58</b> Phone: VO2 cost is half as wide, with a new Carbs card beside it: grams of carbs per hour you are burning now (from the last minute of power and your lactate) and grams used so far, to check your fuelling on long rides.</li>
     <li><b>0.57</b> Tidier cards: cadence is now a small line in the power card (now and ride average); HR reserve sits in the heart rate card; breathing is off the screen (still saved in the file); signal is a small item at the top right: right now and how many beats were missed in the whole ride. The separate HR reserve and cadence cards are gone (cadence still shows Grade on a hike).</li>
     <li><b>0.56</b> Alpha 1 back to the 3-minute average (5 minutes reacted too late). Half sound still never repeats the same zone within 2 minutes.</li>
     <li><b>0.55</b> Smoother alpha 1: the big number, its lactate, the chart line and the zone cues now use a 5-minute rolling average (was 3), so they jump around much less; they react about a minute later. The LT2 alert still uses 3 minutes. On half sound the same zone is never spoken twice within 2 minutes.</li>
@@ -403,7 +405,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.57', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.58', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -695,7 +697,7 @@ function tiles(t) {
   const hr = r.h[t - 1]; $('hr').textContent = hr || '–'; $('ha').textContent = H.length ? Math.round(mean(H)) : '–';
   const d = hr - CAP(); $('hrd').textContent = !hr ? '' : d > 0 ? d + ' over ' + CAP() : d === 0 ? 'at ' + CAP() : -d + ' under ' + CAP();
   if (!FT1) { $('cad').textContent = r.c[t - 1] || '–'; const C = r.c.slice(0, t).filter(v => v > 0); $('cadN').textContent = r.c[t - 1] || '–'; $('cadA').textContent = C.length ? 'avg ' + Math.round(mean(C)) : ''; }   /* 0.57: cadence in the power card, now and ride average (pedalling only) */
-  $('cadT').style.display = FT1 ? '' : 'none'; $('cadR').style.display = FT1 ? 'none' : '';
+  $('cadT').style.display = FT1 ? '' : 'none'; $('carbT').style.display = foot() ? 'none' : ''; $('cadR').style.display = FT1 ? 'none' : '';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
   const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z;
   if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'near LT1' : 'under LT1'); }
@@ -721,6 +723,8 @@ function tiles(t) {
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
   if (!r._vm || r._vm.t !== Math.floor(t / 15)) { r._vm = { t: Math.floor(t / 15), v: vo2Est(r, t) }; const v = r._vm.v; $('vmx').textContent = v.v ? v.v.toFixed(1) : '–'; $('vmxd').textContent = v.how; }
   if (!foot()) { const F = fuelOf(r, t); $('kcal').textContent = t > 0 ? Math.round(F.kcal) : '–'; $('fNow').textContent = t > 0 ? Math.round(F.now * 100) + '%' : '–';
+    { const P60 = r.p.slice(Math.max(0, t - 60), t), gh = t > 0 ? mean(P60.length ? P60 : [0]) / 1000 / 4.184 / 0.23 * 3600 * F.now / 4 : 0;   /* 0.58: carbs burning now (last minute of power x carb share from lactate) and used so far */
+      $('cbH').textContent = t > 30 ? Math.round(gh) : '–'; $('cbT').innerHTML = t > 0 ? 'g/h now<br>' + Math.round(F.carbG) + ' g used' : 'g/h now'; }
     $('fC').textContent = t > 0 ? Math.round(F.cf * 100) + '% · ' + Math.round(F.carbG) + ' g' : '–'; $('fF').textContent = t > 0 ? Math.round((1 - F.cf) * 100) + '% · ' + Math.round(F.fatG) + ' g' : '–'; }
   { const e0 = ef(t > w + 60 ? w : 0, t); $('cli').textContent = t > 60 && e0 > 0 ? (S.kg / e0).toFixed(1) : '–'; }   /* CLI = avg HR ÷ (avg W / kg) = kg ÷ EF, same stretch as EF */
   { const day = new Date(r.start || Date.now()), ds = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0'),
