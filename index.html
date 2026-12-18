@@ -370,6 +370,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.68</b> Energy and carbs now use the Lab's energy: watts at 23.5% efficiency, with your resting burn taken off, so they count only what the riding costs (about 10% lower: 246 W reads about 128 g/h, was 143).</li>
     <li><b>0.67</b> First-time quick start: a new rider (nothing saved yet) gets Quick start, Settings or Cancel. Quick start asks age, weight, height and, if known, resting heart rate and FTP, and starts everything else at the usual values (LT1 2.0 mmol). Your own settings are untouched. Height is in Settings.</li>
     <li><b>0.66</b> The Demo ride shows the signal you really had on 18 Dec (top right: signal now, and beats missed so far), not just “demo”.</li>
     <li><b>0.65</b> Laptop and Surface: Power and Heart rate are twice as wide with every number bigger (readable from 5–6 ft); CLI is a small card. The chart shows CLI drift as a faint gray line (0% on the LT1 line, faint marks at 3% and 5%), on steady rides only: it stays off on interval days.</li>
@@ -458,7 +459,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.67', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.68', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -730,9 +731,12 @@ function recovOf(r, t) { const rest = S.rest || 45, mx = S.hmax || 191; let tr =
   let fm = 1; try { const day = new Date(r.start || Date.now()), ds = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0'), L = mornList().filter(x => x && x.hr > 0).sort((a, b) => a.d < b.d ? -1 : 1), now = L.find(x => x.d === ds), pre = L.filter(x => x.d < ds).slice(-7);
     if (now && pre.length >= 4) fm = Math.max(0.9, Math.min(1.3, 1 + 0.05 * (now.hr - mean(pre.map(x => x.hr))))); } catch (e) {}
   return Math.min(96, 0.12 * tr * fd * fm); }
+/* 0.68 (he asked): energy the Lab's way (engine.js energyOf): work in kJ ÷ (0.235 gross efficiency × 4.184), minus resting burn
+   (1 kcal per kg per hour), so carbs count only what the riding itself costs */
+const EFF = 0.235, netKcalS = w => Math.max(0, (w || 0) / 1000 / 4.184 / EFF - (S.kg || 73.5) / 3600), netKcalH = w => netKcalS(w) * 3600;
 function fuelOf(r, t) { const LS = r.lac, dr = cliDrift(r, t), up = dr != null && dr >= 5 ? 0.05 : 0; let j = -1, kc = 0, ck = 0, cNow = 0.45, s30 = 0;
   for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; s30 += (r.p[i] || 0) - (i >= 30 ? (r.p[i - 30] || 0) : 0);
-    const base = choP(s30 / Math.min(30, i + 1) / Math.max(100, S.ftp || 300)), cl = j < 0 ? base : choOf(estLac(LS[j][2] != null ? LS[j][2] : 1)), c = base + Math.max(-0.05, Math.min(up, cl - base)), k = (r.p[i] || 0) / 1000 / 4.184 / 0.23; kc += k; ck += k * c; cNow = c; }
+    const base = choP(s30 / Math.min(30, i + 1) / Math.max(100, S.ftp || 300)), cl = j < 0 ? base : choOf(estLac(LS[j][2] != null ? LS[j][2] : 1)), c = base + Math.max(-0.05, Math.min(up, cl - base)), k = netKcalS(r.p[i]); kc += k; ck += k * c; cNow = c; }
   return { kcal: kc, cf: kc ? ck / kc : 0.55, carbG: ck / 4, fatG: (kc - ck) / 9, now: cNow }; }
 // 0.38: a one-line projection under alpha 1 from its trend over the last 8 min while the watts are steady (fixed sentences, live numbers)
 function projText(r, t, LS) {
@@ -794,7 +798,7 @@ function tiles(t) {
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
   if (!r._vm || r._vm.t !== Math.floor(t / 15)) { r._vm = { t: Math.floor(t / 15), v: vo2Est(r, t) }; const v = r._vm.v; $('vmx').textContent = v.v ? v.v.toFixed(1) : '–'; $('vmxd').textContent = v.how; }
   if (!foot()) { const F = fuelOf(r, t); $('kcal').textContent = t > 0 ? Math.round(F.kcal) : '–'; $('fNow').textContent = t > 0 ? Math.round(F.now * 100) + '%' : '–';
-    { const P60 = r.p.slice(Math.max(0, t - 60), t), gh = t > 0 ? mean(P60.length ? P60 : [0]) / 1000 / 4.184 / 0.23 * 3600 * F.now / 4 : 0;   /* 0.58: carbs burning now (last minute of power x carb share) and used so far; 0.59: the share follows power vs FTP */
+    { const P60 = r.p.slice(Math.max(0, t - 60), t), gh = t > 0 ? netKcalH(mean(P60.length ? P60 : [0])) * F.now / 4 : 0;   /* 0.58: carbs burning now (last minute of power x carb share) and used so far; 0.59: the share follows power vs FTP */
       $('cbH').textContent = t > 30 ? Math.round(gh) : '–'; $('cbT').innerHTML = t > 0 ? 'g/h now<br>' + Math.round(F.carbG) + ' g used' : 'g/h now'; }
     $('fC').textContent = t > 0 ? Math.round(F.cf * 100) + '% · ' + Math.round(F.carbG) + ' g' : '–'; $('fF').textContent = t > 0 ? Math.round((1 - F.cf) * 100) + '% · ' + Math.round(F.fatG) + ' g' : '–'; }
   { const e0 = ef(t > w + 60 ? w : 0, t); $('cli').textContent = t > 60 && e0 > 0 ? (S.kg / e0).toFixed(1) : '–'; }   /* CLI = avg HR ÷ (avg W / kg) = kg ÷ EF, same stretch as EF */
@@ -836,7 +840,7 @@ function tiles(t) {
     const M = lacOK && s4 ? sm / s4 : Math.max(1, (IF / 0.8) ** 2), load = tss * M, hrs = recovOf(r, t);
     for (const z of 'yr') { const mn = s4 ? tss * ex[z] / s4 * 12 : 0; $('e' + z).textContent = mn >= 0.5 ? '+' + (mn >= 90 ? (mn / 60).toFixed(1) + ' h' : Math.round(mn) + ' min') : ''; }   /* 12 min per load point */
     $('load').innerHTML = 'Load ' + Math.round(load) + ' <em>' + mNow.toFixed(1) + '×</em> · ' + (t < 300 ? 'recovery –' : '~' + Math.round(hrs) + ' h recovery'); }
-  if (!foot()) { const F = fuelOf(r, t), P60 = r.p.slice(Math.max(0, t - 60), t), gh = mean(P60.length ? P60 : [0]) / 1000 / 4.184 / 0.23 * 3600 * F.now / 4; $('fNowL').textContent = t > 30 ? 'carbs now · ' + Math.round(gh) + ' g/h' : 'carbs now'; }   /* 0.60: g/h on the Energy card too (wide screens) */
+  if (!foot()) { const F = fuelOf(r, t), P60 = r.p.slice(Math.max(0, t - 60), t), gh = netKcalH(mean(P60.length ? P60 : [0])) * F.now / 4; $('fNowL').textContent = t > 30 ? 'carbs now · ' + Math.round(gh) + ' g/h' : 'carbs now'; }   /* 0.60: g/h on the Energy card too (wide screens) */
   // VO2 cost: the Lab's formula (ACSM leg cycling, 7 + 10.8 x W/kg), on 30-s power
   if (P.length >= 10) { const v = FT1 ? vo2Foot(mean(r.sp.slice(Math.max(0, t - 30), t).map(x => x || 0)), mean(r.gr.slice(Math.max(0, t - 30), t)), md) : 7 + 10.8 * lastN(P, 30) / S.kg; $('vo').textContent = v.toFixed(1); $('vod').textContent = (v * S.kg / 1000).toFixed(2) + ' L/min'; }
   else { $('vo').textContent = '–'; $('vod').textContent = 'ml/kg/min'; }
@@ -1328,8 +1332,8 @@ function estHtml(r, T) {
 // what the ride did for you and the recovery: plain rules of thumb from the ride's own numbers
 function gains(r, T, zc, pc, mm, drop, foot0) {
   const aer = zc.g + zc.y, P = (r.p || []).slice(0, T), kJ = P.reduce((s, v) => s + (v || 0), 0) / 1000;
-  const kcal = foot0 || kJ < 1 ? null : Math.round(kJ / 4.184 / 0.23);   // about 23% of the energy burned ends up as watts
-  const cf = fuelOf(r, T).cf || 0.55, carbG = kcal ? Math.round(kcal * cf / 4) : null, fatG = kcal ? Math.round(kcal * (1 - cf) / 9) : null;
+  const FO = foot0 || kJ < 1 ? null : fuelOf(r, T), kcal = FO ? Math.round(FO.kcal) : null;   // 0.68: the Lab's energy (23.5% efficiency, resting burn taken off)
+  const cf = (FO && FO.cf) || 0.55, carbG = kcal ? Math.round(kcal * cf / 4) : null, fatG = kcal ? Math.round(kcal * (1 - cf) / 9) : null;
   const L = [], li = (k, s) => L.push('<li><b>' + k + '</b> ' + s + '</li>');
   if (aer >= 2700) li('Aerobic base.', mm(aer) + ' under LT1 (green and orange). This is the time that builds mitochondria and capillaries in your legs, so the same watts cost you less over the coming weeks.');
   else if (aer >= 600) li('Base maintenance.', mm(aer) + ' under LT1. Keeps the base ticking over; the big gains come from 60 to 120 minutes there.');
