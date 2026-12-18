@@ -65,7 +65,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.35 Barlow,system-ui,sans-
 .chart{touch-action:pan-y;cursor:grab;height:clamp(180px,30vh,280px);background:var(--tile);border:1px solid var(--line);border-radius:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .chart::-webkit-scrollbar{display:none}
 .chart svg{display:block}
-.key{position:absolute;right:8px;bottom:22px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--tile) 82%,transparent);padding:2px 6px;border-radius:8px}.key i{width:10px;height:3px;border-radius:2px;margin-left:5px}.key i:first-child{margin-left:0}
+.key{position:absolute;right:8px;bottom:22px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--tile) 82%,transparent);padding:2px 6px;border-radius:8px}.key i{width:10px;height:3px;border-radius:2px;margin-left:5px}.key i:first-child{margin-left:0}.key .kd[hidden]{display:none}:root{--drl:#8b939c}
 .scl{position:absolute;left:8px;font-size:10px;font-weight:700;pointer-events:none;background:color-mix(in srgb,var(--tile) 82%,transparent);padding:1px 5px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}#sTop{top:4px}#sBot{bottom:22px}.scl em,.lt1lab em{font-style:normal}.scl em+em::before,.lt1lab em+em::before{content:" · ";color:var(--mute)}
 .lt1lab{position:absolute;right:10px;font-size:11px;font-weight:600;pointer-events:none;background:var(--tile);padding:0 3px;border-radius:3px}
 .live{position:absolute;right:8px;top:8px;font:700 15px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--ok);color:#06210f;cursor:pointer}
@@ -179,6 +179,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles .rows .sig i{font-size:11px!important}.tiles .rows .sig em{font-size:clamp(12px,1.8vh,18px)!important}
 .tiles .rows em{font-size:clamp(16px,2.9vh,26px)!important}
 }
+/* 0.65 (he asked: the laptop sits 5–6 ft away under the TV): Power and Heart rate take two columns each with every number bigger
+   (big number on the left, its rows on the right); CLI shrinks to one column, the size of the alpha 1 card */
+@media(min-width:900px) and (orientation:landscape){
+.tiles>.pw,.tiles>.hr{grid-column:span 2!important}.tiles>.cliT{grid-column:span 1!important}
+.tiles .pw,.tiles .hr{display:grid;grid-template-columns:auto auto;justify-content:space-between;grid-template-rows:auto auto 1fr;column-gap:clamp(12px,1.6vw,30px);align-content:start}
+.tiles .pw>small,.tiles .hr>small{grid-column:1/-1}
+.tiles .pw>b,.tiles .hr>b{grid-column:1;grid-row:2;font-size:clamp(60px,12vh,140px)!important;line-height:.98}
+.tiles .hr>#hrd{grid-column:1;grid-row:3;font-size:clamp(14px,2.3vh,24px);margin-top:2px}
+.tiles .pw .rows,.tiles .hr .rows{grid-column:2;grid-row:2/4;align-self:center;margin-top:0;gap:2px}
+.tiles .pw .rows i,.tiles .hr .rows i,.tiles .pw .rows .cadR i{font-size:clamp(13px,1.9vh,20px)!important}.tiles .pw .rows div,.tiles .hr .rows div{gap:10px}
+.tiles .pw .rows em,.tiles .hr .rows em{font-size:clamp(26px,5vh,56px)!important;line-height:1.05}
+.tiles .pw .rows:not(.cadW){grid-row:2}.tiles .pw .rows:not(.cadW),.tiles .hr .rows{justify-self:end;min-width:0}.tiles .pw .rows div,.tiles .hr .rows div{gap:clamp(10px,1.2vw,22px)}.tiles .pw .rows.cadW{grid-column:1/-1;grid-row:3;align-self:end;margin-top:4px}.tiles .pw .cadW .cadR{justify-content:flex-start;gap:12px}.tiles .pw .cadR em,.tiles .pw .cadR span{font-size:clamp(24px,4.4vh,48px)!important}.tiles .pw .cadR small{font-size:clamp(14px,2.3vh,24px)!important;margin-left:8px}
+.tiles .hr .rows em{font-size:clamp(28px,5.2vh,56px)!important}
+.tiles .cliT .efm{display:grid!important;grid-template-columns:1fr;gap:0}.tiles .cliT .efm>div{flex-wrap:wrap}
+.tiles .cliT .efm b{font-size:clamp(28px,5vh,52px)!important;line-height:1.05}.tiles .cliT .efm>div:first-child span{display:inline}
+.tiles .cliT .efc{display:grid!important;grid-template-columns:1fr;gap:2px;margin-top:4px!important}.tiles .cliT .efc>b{display:none}
+.tiles .cliT .efc>div{padding:2px 6px}.tiles .cliT .efc i{font-size:10px}.tiles .cliT .efc em{font-size:12.5px;white-space:nowrap}
+}
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
@@ -197,6 +215,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <div class="avg"><i>Avg</i><em id="pa">–</em></div>
         <div><i id="l10">10 s</i><em id="p10">–</em></div>
         <div><i id="l30">30 s</i><em id="p30">–</em></div>
+      </div>
+      <div class="rows cadW">
         <div class="cadR" id="cadR"><i>Cadence</i><em><span id="cadN">–</span><small id="cadA"></small></em></div>
       </div>
     </div>
@@ -224,7 +244,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm xs nph"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
-  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="scl" id="sTop"></span><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--la)"></i>Lactate</span><button class="live" id="live" hidden>Live ▶</button></div>
+  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="scl" id="sTop"></span><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--la)"></i>Lactate<i class="kd" id="keyDi" style="background:var(--drl)"></i><span class="kd" id="keyD">CLI drift</span></span><button class="live" id="live" hidden>Live ▶</button></div>
   <div class="rprow" id="rpRow" hidden><button id="bRp">▶ Play</button><button id="bSpd">10×</button></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="ctl">
@@ -328,6 +348,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.65</b> Laptop and Surface: Power and Heart rate are twice as wide with every number bigger (readable from 5–6 ft); CLI is a small card. The chart shows CLI drift as a faint gray line (0% on the LT1 line, faint marks at 3% and 5%), on steady rides only: it stays off on interval days.</li>
     <li><b>0.64</b> You can set the demo speeds: Demo speed (1–50×, starts at 30×) for the Demo ride, and the gap between Demo 2 lines (0.5, 2, 5, 10 or 20 s). Both buttons sit at the bottom and are remembered.</li>
     <li><b>0.63</b> The Demo ride is now your 18 Dec ride (246 W for 2 hours), so it shows all three colours with your new bands.</li>
     <li><b>0.62</b> Ride heart-rate limit is now 154 (was 152). Hikes keep 152.</li>
@@ -413,7 +434,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.64', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.65', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -815,6 +836,18 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   let pp = '', hp = '', run = 0; const cs = [0]; for (const v of r.p) cs.push(cs[cs.length - 1] + v);
   for (let s = 0; s < t; s += 5) { const a = Math.max(0, s - 29), p = (cs[s + 1] - cs[a]) / (s + 1 - a); pp += X(s).toFixed(1) + ',' + yP(p).toFixed(1) + ' '; if (r.h[s]) hp += X(s).toFixed(1) + ',' + yH(r.h[s]).toFixed(1) + ' '; }
   g += `<polyline fill="none" stroke="var(--pw)" stroke-width="1.6" points="${pp}"/><polyline fill="none" stroke="var(--hr)" stroke-width="1.8" points="${hp}"/>`;
+  /* 0.65 (he asked): CLI drift as a faint gray line, 0% on the LT1 line and 10% at the top, with faint marks at 3% and 5%; steady rides only
+     (power variability NP/avg after the warm-up up to 1.08: his steady rides read 1.00–1.02, interval days 1.12–1.18) */
+  let dOn = false; { const w = Math.max(0, S.warm * 60);
+    if (!foot0 && t >= w + 600) { let s4 = 0, sp = 0, n = 0; for (let s = w; s < t; s++) { const a = Math.max(0, s - 29), q = (cs[s + 1] - cs[a]) / (s + 1 - a); s4 += q ** 4; sp += r.p[s] || 0; n++; }
+      const vi = n && sp ? Math.pow(s4 / n, 0.25) / (sp / n) : 9;
+      if (vi <= 1.08) { dOn = true; const PH = [0], PP = [0]; for (let i = 0; i < t; i++) { const ok = r.h[i] > 0 && r.p[i] > 0; PH.push(PH[i] + (ok ? r.h[i] : 0)); PP.push(PP[i] + (ok ? r.p[i] : 0)); }
+        const dAt = m => { const mid = Math.floor((w + m) / 2), pa1 = PP[mid] - PP[w], pb = PP[m] - PP[mid]; if (!pa1 || !pb) return null; const A = (PH[mid] - PH[w]) / pa1, B = (PH[m] - PH[mid]) / pb; return (B - A) / A * 100; };
+        const yD = v => yl - cl(v, -3, 10) / 10 * (yl - top), x0 = X(w + 600);
+        for (const k of [3, 5]) g += `<line x1="${x0.toFixed(1)}" x2="${FW}" y1="${yD(k).toFixed(1)}" y2="${yD(k).toFixed(1)}" stroke="var(--drl)" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 5"/><text x="${(x0 + 3).toFixed(1)}" y="${(yD(k) - 3).toFixed(1)}" font-size="10" fill="var(--drl)" fill-opacity=".7">${k}%</text>`;
+        let dp = ''; for (let m = w + 600; m <= t; m += 30) { const v = dAt(m); if (v != null) dp += X(m).toFixed(1) + ',' + yD(v).toFixed(1) + ' '; }
+        if (dp) g += `<polyline fill="none" stroke="var(--drl)" stroke-opacity=".75" stroke-width="1.6" points="${dp}"/>`; } } }
+  $('keyD').hidden = $('keyDi').hidden = !dOn;
   if (pick != null && !follow) g += `<line x1="${X(pick)}" x2="${X(pick)}" y1="${top}" y2="${Hh - bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const sv = $('svg'); sv.setAttribute('width', FW); sv.setAttribute('height', Hh); sv.setAttribute('viewBox', `0 0 ${FW} ${Hh}`); sv.innerHTML = g;
   $('lt1lab').style.top = (yl - 18) + 'px';
