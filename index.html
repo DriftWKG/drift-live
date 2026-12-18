@@ -237,12 +237,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="foot">
     <button id="bOpen">Open file</button>
     <button id="bDemo">Demo ride</button>
+    <button id="bDSpd">Demo speed 30×</button>
     <input type="file" id="fOpen" accept=".fit,.json,application/octet-stream,application/json" hidden>
     <button id="bSet">Settings</button>
     <button id="bAbout">About</button>
     <button id="bMorn">Morning check</button>
     <button id="bSum">Ride summary</button>
     <button id="bDemo2">Demo 2: push lines</button>
+    <button id="bD2Gap">Demo 2: 2 s apart</button>
   </div>
 </div>
 
@@ -326,6 +328,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.64</b> You can set the demo speeds: Demo speed (1–50×, starts at 30×) for the Demo ride, and the gap between Demo 2 lines (0.5, 2, 5, 10 or 20 s). Both buttons sit at the bottom and are remembered.</li>
     <li><b>0.63</b> The Demo ride is now your 18 Dec ride (246 W for 2 hours), so it shows all three colours with your new bands.</li>
     <li><b>0.62</b> Ride heart-rate limit is now 154 (was 152). Hikes keep 152.</li>
     <li><b>0.61</b> Your LT1 line moves down, from your own rides (the Lab: on 18 Dec you held 246 W for 2 hours at alpha 1 0.52–0.69 with flat heart rate and no drift). Green 0.62 and up, orange 0.61–0.55 (near LT1), red 0.54 and under; lactate 2.1 now sits where red starts. The LT2 alarm stays under 0.50. Hikes keep 0.75/0.70. Change it in Settings any time; the 250 W lactate test will pin it down.</li>
@@ -410,7 +413,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.63', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.64', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -914,7 +917,7 @@ function demo2Next() {   /* 0.45: every line of the chosen voice (both voices if
   if (it.kind === 'f') { $('laT').className = 'tile la g'; $('light').className = 'frame g'; $('la').textContent = A; $('lad').textContent = '(' + estLac(a).toFixed(1) + ' mmol) under LT1 · push ' + PUSH_W[k] + ' W'; }
   $('proj').textContent = '“' + line + '”'; banner(ban, cls); d2.n++;
   msg('Demo 2 · ' + (it.P === 'c' ? 'coach' : it.P === 's' ? 'sergeant' : 'normal voice') + ' · ' + what + ' (' + d2.n + ', ' + d2.bag.length + ' left of ' + d2.tot + '). Tap Demo 2 again to stop.');
-  beep(1100, 1); let fired = false; const next = () => { if (fired || !d2) return; fired = true; d2.tm = setTimeout(demo2Next, 1800); };
+  beep(1100, 1); let fired = false; const next = () => { if (fired || !d2) return; fired = true; d2.tm = setTimeout(demo2Next, (S.d2Gap || 2) * 1000); };
   say(line, 400, true, ser ? false : vOf(it.P), next); d2.tm = setTimeout(next, 14000);
 }
 $('bDemo2').onclick = () => { if (d2) { demo2Stop(); return; } if (timer && !demo) { msg('Finish or pause the ride first.'); return; } audioOn(); voiceOn(); if (demo) stop(); d2 = { bag: [], n: 0, tm: 0, tot: 0 }; $('bDemo2').textContent = 'Stop demo 2'; window.scrollTo(0, 0); demo2Next(); };
@@ -963,6 +966,13 @@ $('bRp').onclick = () => {
   rp.iv = setInterval(() => { const n = performance.now(); rp.t += (n - rp.last) / 1000 * (S.rpSpd || 10); rp.last = n;
     if (rp.t >= rp.full.t) { rpEnd(); msg('Replay finished.'); return; } ride = rpCut(rp.full, Math.max(1, Math.floor(rp.t))); follow = true; pick = null; render(); }, 100);
   rpShow(); };
+/* 0.64 (he asked): the Demo ride speed (1–50×, 30× to start) and the gap between Demo 2 lines are buttons, kept in Settings storage; a speed change applies at once */
+const D2GAPS = [0.5, 2, 5, 10, 20], dSpd = () => S.dSpd || 30;
+function demoBtns() { $('bDSpd').textContent = 'Demo speed ' + dSpd() + '×'; $('bD2Gap').textContent = 'Demo 2: ' + (S.d2Gap || 2) + ' s apart'; }
+function keepS() { try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} }
+$('bDSpd').onclick = () => { const i = SPEEDS.indexOf(dSpd()); S.dSpd = SPEEDS[(i + 1) % SPEEDS.length]; keepS(); demoBtns(); if (demo && timer) { clearInterval(timer); timer = setInterval(tick, 1000 / dSpd()); } msg('Demo ride speed ' + dSpd() + '×.'); };
+$('bD2Gap').onclick = () => { const i = D2GAPS.indexOf(S.d2Gap || 2); S.d2Gap = D2GAPS[(i + 1) % D2GAPS.length]; keepS(); demoBtns(); msg('Demo 2: ' + S.d2Gap + ' s between lines' + (d2 ? ' (from the next line).' : '.')); };
+demoBtns();
 $('bSpd').onclick = () => { const i = SPEEDS.indexOf(S.rpSpd || 10); S.rpSpd = SPEEDS[(i + 1) % SPEEDS.length]; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} rpShow(); };
 document.body.classList.toggle('quiet', !!S.quiet);   /* 0.37: the dot in the CLI card hides or shows its words (the halves and the meaning line) */
 document.body.classList.toggle('mute', !!S.mute);
@@ -979,7 +989,7 @@ $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd')
 // ---- controls
 async function keepAwake() { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (timer && document.visibilityState === 'visible') keepAwake(); });
-function start() { audioOn(); rpEnd(); if (d2) demo2Stop(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / 30 : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
+function start() { audioOn(); rpEnd(); if (d2) demo2Stop(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / dSpd() : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
 function stop() { if (timer && !demo) { tick(); stopAt(); } clearInterval(timer); timer = null; $('bGo').textContent = ride && !ride.done ? 'Resume' : 'Start'; lockMode(); try { wake && wake.release(); } catch (e) {} save(); }
 function stopAt() { if (ride && !demo && timer) { ride.stops = (ride.stops || []).concat([Date.now()]); logEv('pause'); } }
 function save() { if (!ride || demo || ride.review) return; ride.savedAt = Date.now(); try { localStorage.setItem('driftLiveRide', JSON.stringify(ride)); } catch (e) { msg('Phone storage is full: tap Finish & save soon so nothing is lost.'); } }
@@ -1074,7 +1084,7 @@ function buildFit(r) {
 $('bSet').onclick = () => $('dSet').showModal(); $('bAbout').onclick = () => $('dAbout').showModal();
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-$('bDemo').onclick = () => { rpEnd(); stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: a typical ride near LT1 at 30× speed. It slows down while the voice talks.'); start(); say('Demo ride.', 150); };
+$('bDemo').onclick = () => { rpEnd(); stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: your 18 Dec ride at ' + dSpd() + '× speed (Demo speed button to change). It slows down while the voice talks.'); start(); say('Demo ride.', 150); };
 // resume a ride that was running if the page reloaded mid-ride
 try { const o = JSON.parse(localStorage.getItem('driftLiveRide') || 'null'); if (o && !o.done && Date.now() - o.start < 4 * 3600e3 && o.t > 0) { if (o.segs && o.segs.length > (o.stops || []).length) o.stops = (o.stops || []).concat([o.savedAt || Date.now()]); ride = o; S.mode = o.mode || 'ride'; $('bGo').textContent = 'Resume'; render(); msg('Found an unfinished ride from ' + new Date(o.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. Tap Resume to carry on, or Demo/Start after Finish to begin fresh.'); } } catch (e) {}
 if (!BT) msg('Bluetooth is not available in this view. On the phone, open the page in Chrome itself to connect the Kickr and H10. The demo works anywhere.');
