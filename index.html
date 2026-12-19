@@ -391,6 +391,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.71</b> The app checks for a newer version each time it opens and loads it by itself, so you no longer need a hard refresh. It never reloads during a ride.</li>
     <li><b>0.70</b> The lactate line on the chart is thinner and a little darker with a soft glow, so it stands out from the other lines. Tidier menu: one Demo ride button (tap it again to go faster, up to 100×); a red square next to it stops the demo; Demo 2 and Morning check are gone; Ride summary moved to a small Summary button on the chart. The connect buttons are now one Bluetooth button with Power, Heart rate and Environment inside. New: Environment (Govee H5075) shows room temperature and humidity at the top and keeps them with the ride; tap the reading for °C or °F. New: Save video (after you open a ride file): a silent 30, 60 or 90 second video of the whole ride with every card and the chart, ending on one screen with every stat (time, power, heart rate, load, recovery, this ride's LT1, LT2, VO2max and FatMax, fuel, drift and zones), to share.</li>
     <li><b>0.69</b> More from the Lab: the Energy card shows sodium (1,000 mg an hour) and fluid (0.8 L an hour) and how much you should have had by now (Settings → Fuel). Drift uses the Lab's colours: within ±0.3% grey, up to 2% green, to 2.5% orange, over that red; the chart's drift line now tops out at 5% with faint marks at 2% and 2.5%. Recovery counts your earlier rides the Lab's way: each ride's hours drain one an hour, and what is left is added (rides saved on this device from now on). The ride summary shows the Lab's latest VO2max, FTP, LT1 and FatMax next to the ride's own estimates. The chart has a breathing-rate line (teal, from the H10) with your LT1 target, 28 breaths a minute, on the LT1 line (Settings → Breathing at LT1).</li>
     <li><b>0.68</b> Energy and carbs now use the Lab's energy: watts at 23.5% efficiency, with your resting burn taken off, so they count only what the riding costs (about 10% lower: 246 W reads about 128 g/h, was 143).</li>
@@ -483,7 +484,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.70', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.71', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -1528,7 +1529,17 @@ $('bR').onclick = async () => { if (!navigator.bluetooth) { msg('This browser ha
 $('bBt').onclick = () => $('dBt').showModal();
 setInterval(() => { for (const k of ['P', 'H', 'R']) { const c = $('l' + k).className; if ($('l' + k + '2').className !== c) $('l' + k + '2').className = c; } }, 700);
 $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.language || '') : !!S.tF; S.tF = f ? 0 : 1; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} roomShow(); };
-window.__driftTest = { vidMake, roomParse, roomCmd, room,  durab: (t) => durab(ride, t), checkA: () => checkA(ride), mornLight, rmssd, showSum, onHr, onCps, onPos, buildFit, openFit, analyse, pushCheck, cue, streak, streakTick, nameShow, zone: z => { zone = z; }, ride: () => ride, setRide: r => { ride = r; } };   /* lets a test feed fake sensor packets */
+
+// ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
+// the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
+const BUILD = '20261219104208'; let updAt = 0;
+function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
+  fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
+    const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
+    const go = () => { if (timer || (ride && !ride.done && !ride.review && !demo)) return false; u.searchParams.set('b', m[1]); location.replace(u.href); return true; };
+    if (!go()) { msg('A newer version is ready. It loads when this ride is finished.'); const iv = setInterval(() => { if (go()) clearInterval(iv); }, 5000); } }).catch(() => {}); }
+setTimeout(updCheck, 1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) updCheck(); });
+window.__driftTest = { BUILD, vidMake, roomParse, roomCmd, room,  durab: (t) => durab(ride, t), checkA: () => checkA(ride), mornLight, rmssd, showSum, onHr, onCps, onPos, buildFit, openFit, analyse, pushCheck, cue, streak, streakTick, nameShow, zone: z => { zone = z; }, ride: () => ride, setRide: r => { ride = r; } };   /* lets a test feed fake sensor packets */
 const ro = new ResizeObserver(() => ride && render()); ro.observe($('chart'));
 }
 </script>
