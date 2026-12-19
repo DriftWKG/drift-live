@@ -335,11 +335,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 <dialog class="sheet" id="dBt" aria-labelledby="dBtH">
   <header><h2 id="dBtH">Bluetooth</h2><button class="x" data-close aria-label="Close">✕</button></header>
-  <h3 id="btPh">Power</h3><p class="small" id="btPs" style="margin-top:0">A smart trainer or power meter.</p>
+  <h3 id="btPh">Power</h3><p class="small" id="btPs" style="margin-top:0">A smart trainer or power meter. Cadence comes with it.</p>
   <div class="ctl" style="grid-template-columns:1fr;margin-top:0"><button id="bP" class="pair"><i class="led" id="lP"></i><span id="bPt">Connect power</span></button></div>
-  <h3>Heart rate</h3><p class="small" style="margin-top:0">A chest strap that sends every beat, such as the Polar H10.</p>
+  <h3>Heart rate</h3><p class="small" style="margin-top:0">A chest strap that sends every beat.</p>
   <div class="ctl" style="grid-template-columns:1fr;margin-top:0"><button id="bH" class="pair"><i class="led" id="lH"></i>Connect heart rate</button></div>
-  <h3>Environment</h3><p class="small" style="margin-top:0">Room temperature and humidity from a Govee H5075.</p>
+  <h3>Environment</h3><p class="small" style="margin-top:0">Room temperature and humidity.</p>
   <div class="ctl" style="grid-template-columns:1fr;margin-top:0"><button id="bR" class="pair"><i class="led" id="lR"></i><span id="bRt">Connect environment</span></button></div>
 </dialog>
 
@@ -561,7 +561,7 @@ function watchdog(now) {
 function applyMode() {
   const m = (ride && (!ride.done || ride.review) && ride.mode) || S.mode, f = m !== 'ride';
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
-  $('bPt').textContent = f ? 'Start GPS' : 'Connect power'; $('btPh').textContent = f ? 'GPS' : 'Power'; $('btPs').textContent = f ? 'Your position, from this device.' : 'A smart trainer or power meter.'; $('bBtT').textContent = f ? 'GPS & Bluetooth' : 'Bluetooth'; $('dP').textContent = f ? 'GPS' : 'Power';
+  $('bPt').textContent = f ? 'Start GPS' : 'Connect power'; $('btPh').textContent = f ? 'GPS' : 'Power'; $('btPs').textContent = f ? 'Your position, from this device.' : 'A smart trainer or power meter. Cadence comes with it.'; $('bBtT').textContent = f ? 'GPS & Bluetooth' : 'Bluetooth'; $('dP').textContent = f ? 'GPS' : 'Power';
   $('pwL').textContent = f ? 'Pace /mi · 30 s' : 'Power · 3 sec'; $('l10').textContent = f ? 'Adjusted' : '10 s'; $('l30').textContent = f ? 'Distance' : '30 s';
   $('cadT').style.display = f ? '' : 'none'; $('cadR').style.display = f ? 'none' : '';
   $('cadL').textContent = f ? 'Grade' : 'Cadence'; $('cadd').textContent = f ? 'climb 0 ft' : 'rpm';
