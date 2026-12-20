@@ -239,6 +239,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #fuT .fgrid i{font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap}#fuT .fgrid i u{text-decoration:none;font-size:10px;opacity:.8}#fuT .fgrid em,#fuT .fgrid strong{text-align:right}#fuT .fgrid i.h{text-align:right;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
 #fuT .fgrid em{font-style:normal;color:var(--ink);font-weight:600;font-size:clamp(13px,1.9vh,17px);white-space:nowrap}
 #fuT .fgrid strong{color:var(--ink);font-weight:800;font-size:clamp(15px,2.25vh,20px);white-space:nowrap}
+/* 0.74 (he asked): Recovery card at the end of the second row; 48 columns so eight cards fit */
+#rcT .rcTop{display:block}#rcT .rcTop b{display:block;font-size:clamp(22px,3.6vh,36px);line-height:1.05;color:var(--ink)}#rcT .rcTop span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;line-height:1.1}
+#rcT .rgrid{display:grid;column-gap:7px;row-gap:0;align-items:baseline;justify-content:start;margin-top:2px}#rcT .r3{grid-template-columns:auto auto auto}#rcT .r2{grid-template-columns:auto auto}
+#rcT .rgrid i{font-style:normal;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap}#rcT .rgrid em{font-style:normal;font-weight:700;color:var(--ink);font-size:clamp(11px,1.65vh,14px);white-space:nowrap}
+#rcT .rgrid em.g{color:var(--g)}#rcT .rgrid em.y{color:var(--y)}
+@media(min-width:900px) and (orientation:landscape){
+.tiles{grid-template-columns:repeat(48,minmax(0,1fr))!important}
+.tiles>.pw{grid-column:span 14!important}.tiles>.hr{grid-column:span 13!important}.tiles>.la,.tiles>.zt,.tiles>.cliT{grid-column:span 7!important}
+.tiles>.envT,.tiles>.fuT,.tiles>.nph,.tiles>.estT,.tiles>.rcT{grid-column:span 6!important}.tiles>.voT{grid-column:span 5!important}.tiles>.ltk:not([hidden]){grid-column:span 7!important}
+.tiles>.rcT{order:16!important;padding:4px 10px 5px!important;display:block!important}
+}
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
@@ -280,7 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile efT enT pc" hidden><small>Energy · fuel from power</small><!-- 0.72: replaced on screen by the Fuel card (he asked); still updated, kept -->
       <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span id="fNowL">carbs now</span></div></div>
       <div class="efc en x4"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div><div class="na"><i id="fNaL">Sodium</i><em id="fNa">–</em></div><div class="fl"><i id="fFlL">Fluid</i><em id="fFl">–</em></div></div></div>
-    <div class="tile fuT pc" id="fuT" role="button" tabindex="0" aria-label="Fuel: tap for the weigh-in"><small>Fuel · carbs and sweat</small>
+    <div class="tile fuT pc" id="fuT" role="button" tabindex="0" aria-label="Fuel: tap for the weigh-in"><small>Fuel</small>
       <div class="fgrid"><i></i><i class="h">per hour</i><i class="h">total</i><i>Carbs <u>g</u></i><em id="fuG">–</em><strong id="fuGt">–</strong><i>Fluid <u>L</u></i><em id="fuS">–</em><strong id="fuLt">–</strong><i>Sodium <u>mg</u></i><em id="fuR">–</em><strong id="fuL">–</strong></div></div><!-- 0.74 (he asked): rates per hour on the left, matching totals on the right, bold and a little bigger -->
     <div class="tile envT pc" id="envT"><small>Environment</small><b id="envV">–</b><span id="envD">Pair the sensor in Bluetooth</span>
       <div class="envC"><div class="envAx" id="envAx"></div><svg class="envL" id="envL" preserveAspectRatio="none" viewBox="0 0 100 42"></svg></div><div class="envT2" id="envT2" hidden><i>35 min</i><i>now</i></div></div>
@@ -289,6 +300,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile sm carbT" id="carbT"><small>Fuel</small><b id="cbH">–</b><span id="cbT">g/h now</span></div>
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm estT pc"><small>LT1 est.</small><b id="e1v">–</b><span id="e1d">this ride</span></div><div class="tile sm estT pc"><small>LT2 est.</small><b id="e2v">–</b><span id="e2d">this ride</span></div><!-- 0.73 (he asked): LT1 and LT2 from this ride, as in the Summary -->
+    <div class="tile rcT pc" id="rcT"><small>Recovery</small><div class="rcTop"><b id="rcH">–</b><span>to next training day</span></div>
+      <div class="rgrid r3"><i style="grid-column:1/-1">Refuel 1st h</i><em id="rcC">–</em><em id="rcF">–</em><em id="rcN">–</em></div><div class="rgrid r2"><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
     <div class="tile ltk" id="ltk" hidden></div><!-- 0.72 (he asked): what the white LT1 line means; 0.73: a card at the end of the second row on wide screens -->
     <div class="tile sm xs nph kgT"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
@@ -449,7 +462,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
-    <li><b>0.74</b> The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
+    <li><b>0.74</b> A Recovery card at the end of the second row: hours to your next training day, what to eat and drink in the first hour after, and efficient (green) against off-target (yellow and red) time. The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
     <li><b>0.73</b> The Fuel card's last line shows what you have lost so far: litres of sweat and milligrams of sodium. Tap the card for a weigh-in: weigh before and after a ride and put in roughly what you drank; the app learns your own sweat rate (sweat = weight lost + what you drank), averaged over your rides. The words in the alpha 1 card (lactate and what to do) are always white; the Environment card is smaller. The white LT1 line now sits at your LT1 power, 240 W (Settings: LT1 power), not at the ride's average, so the power line crossing it means over LT1 watts. Bigger power, heart rate and alpha 1 numbers. On wide screens every card in the second row is the same size as alpha 1, zone time and CLI, and the LT1 line card sits at the end of that row instead of above the chart. New LT1 est. and LT2 est. cards: your LT1 and LT2 watts from this ride (the same as the Summary), updated as you ride. The LT1 line card is now the same small size as the others. Second row order: Environment, Fuel, VO2 cost, VO2max, LT1 est., LT2 est., then the line values. The Environment lines show the last 35 minutes with a small dash every 5 minutes. The white LT1 line on the chart is thicker and bright white; the gold lactate line is as thin as the others, still glowing. On the phone the small Fuel card shows carbs per hour and sweat per hour.</li>
     <li><b>0.72</b> The alpha 1 card keeps orange for its middle colour (green, orange, red); the carbs number on the Fuel card is white; the Environment card draws temperature (blue) and humidity (teal) as lines, a point every 5 minutes, with the top and bottom of each scale written beside it. The gold lactate line is thinner: just a little thicker than the others, with a softer glow. On wide screens a small card above the chart says what the white LT1 line stands for, each value in its line's colour: power, heart rate, breathing, and alpha 1 / lactate (approx.) in the gold of the lactate line (the lactate number comes from alpha 1, so it is one reading). It follows your LT1 as it changes. Zones are now stoplights: green, yellow, red (yellow was orange), in the card, the dots, the voice ("Yellow. Near LT1. Hold steady.") and the Summary. The screen edge no longer turns green, yellow or red: only the alpha 1 card does, with a coloured border, a light tint of the same colour inside, and the number in that colour. New Fuel card: carbs burning per hour, then fluid (L/h) and sodium (mg/h) to replace, and sweat lost so far. Sodium is sweat × 950 mg per litre (an average sweater). Sweat catches up with your heat over about 8 minutes, so the first minutes read low, as they should. Sweat comes from a heat balance on your power, heart-rate drift, the room temperature and humidity, and your fans (Settings, Fuel: Fans on you, 4). New Environment card: temperature and humidity, with a bar every 5 minutes. The Weight card is gone from the wide screen (weight and W/kg stay in the Summary).</li>
     <li><b>0.71</b> The app checks for a newer version each time it opens and loads it by itself, so you no longer need a hard refresh. It never reloads during a ride.</li>
@@ -816,6 +829,18 @@ function cliDrift(r, t) { const w = Math.max(0, S.warm * 60); if (t < w + 600) r
 const RKEY = 'driftLiveRecov', recList = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]').filter(q => q && q.end > 0 && q.debt >= 0); } catch (e) { return []; } };
 function carryAt(ts) { let debt = 0, clock = null; for (const q of recList().filter(q => q.end < ts && ts - q.end < 7 * 864e5).sort((a, b) => a.end - b.end)) { if (clock != null) debt = Math.max(0, debt - (q.end - clock) / 36e5); debt += q.debt; clock = q.end; }
   return clock == null ? 0 : Math.max(0, debt - (ts - clock) / 36e5); }
+/* 0.74 (he asked): Recovery card. Hours = the same estimate as the top line (heart-rate load, drift, morning HR, carry-over).
+   Refuel for the first hour after: carbs = what the ride burned, kept within 0.8–1.2 g/kg (ISSN/ACSM: 1.0–1.2 g/kg/h when the next session is close);
+   fluid = 1.5 × the sweat not drunk back (Shirreffs 1996: drink 150 % of the loss); sodium = what the sweat took (950 mg/L).
+   Efficient = time under LT1 (green); off target = near or over LT1 (yellow + red): this card is for steady rides. */
+function recCard(r, t, hrs) { if (!$('rcT')) return; const kg = +S.kg || 73.5, sw = r._sw, zc = r._zc || { g: 0, y: 0, r: 0 };
+  const hm = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h' : m + ' min'; };
+  $('rcH').textContent = t < 300 ? '–' : '~' + Math.round(hrs) + ' h';
+  const c = r._carbG > 0 ? Math.round(Math.max(0.8 * kg, Math.min(1.2 * kg, r._carbG)) / 5) * 5 : 0;
+  const lost = sw ? Math.max(0, sw.L - (r.wd > 0 ? r.wd : 0)) : 0;
+  $('rcC').textContent = t > 300 && c ? c + ' g' : '–'; $('rcF').textContent = t > 300 && sw ? (1.5 * lost).toFixed(1) + ' L' : '–';
+  $('rcN').textContent = t > 300 && sw ? (Math.round(sw.L * SWEAT_NA / 50) * 50).toLocaleString('en-US') + ' mg' : '–';
+  $('rcE').textContent = t > 0 ? hm(zc.g) : '–'; $('rcO').textContent = t > 0 ? hm(zc.y + zc.r) : '–'; }
 function recKeep(r, t) { const L = recList().filter(q => Date.now() - q.end < 8 * 864e5); L.push({ end: Date.now(), debt: +recovOf(r, t, true).toFixed(2) }); try { localStorage.setItem(RKEY, JSON.stringify(L)); } catch (e) {} }
 /* 0.69 (he asked): drift colours the Lab's way (engine.js driftTone): within ±0.3% even (grey), up to 2% green (any gain is good), over 2% to 2.5% orange, over 2.5% red */
 function drTone(d) { return Math.abs(d) <= 0.3 ? '' : d <= 2 ? 'g' : d <= 2.5 ? 'y' : 'r'; }
@@ -926,7 +951,7 @@ function tiles(t) {
   { const { zc, zm } = zoneSecs(LS, t);   /* 0.30: counted second by second (was in 5 s steps) */
     const ms = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), NOM = { g: 0.8, y: 1.1, r: 1.5 };
     $('zg').textContent = ms(zc.g); $('zy').textContent = ms(zc.y); $('zr').textContent = ms(zc.r);
-    for (const z of 'gyr') $('m' + z).textContent = (zc[z] ? zm[z] / zc[z] : NOM[z]).toFixed(1) + '×'; }
+    for (const z of 'gyr') $('m' + z).textContent = (zc[z] ? zm[z] / zc[z] : NOM[z]).toFixed(1) + '×'; r._zc = zc; }
   if (+S.fuel > 0 && r.t > 0 && !r.review) { const iv = S.fuel * 60, left = iv - (t % iv), fe = $('fuel'), now = t % iv < 30 && t >= iv; fe.className = 'fuel' + (now ? ' now' : ''); fe.textContent = now ? 'Fuel now' + (false ? '' : '') : 'Fuel ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); } else $('fuel').textContent = '';
   const w = S.warm * 60, ef = (a, b) => { let p = 0, h = 0; for (let i = a; i < b; i++) if (r.h[i] > 0) { p += r.p[i]; h += r.h[i]; } return h ? p / h : 0; };
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
@@ -939,7 +964,7 @@ function tiles(t) {
         gh = t > 0 ? netKcalH(mean(P60.length ? P60 : [0])) * Math.min(1, F.now * heat) / 4 : 0;
       $('fuG').textContent = t > 30 ? Math.round(gh) : '–'; $('fuGt').textContent = t > 0 ? Math.round(F.carbG) : '–';
       $('fuS').textContent = t > 60 ? sw.now.toFixed(1) + (sw.known ? '' : '*') : '–'; $('fuLt').textContent = t > 60 ? sw.L.toFixed(1) : '–'; $('fuL').textContent = t > 60 ? (Math.round(sw.L * SWEAT_NA / 10) * 10).toLocaleString('en-US') : '–';
-      $('fuR').textContent = t > 60 ? (Math.round(sw.now * SWEAT_NA / 10) * 10).toLocaleString('en-US') : '–';
+      r._sw = sw; r._carbG = F.carbG; $('fuR').textContent = t > 60 ? (Math.round(sw.now * SWEAT_NA / 10) * 10).toLocaleString('en-US') : '–';
       $('fuT').title = sw.known ? 'Sweat from power, heart-rate drift, room temperature and humidity, and ' + (+S.fan || 0) + ' fans' : '* No room sensor: 21 °C and 50 % assumed'; }
     envDraw(r);
     if (!r._lt || r._lt.k !== Math.floor(t / 15)) { let L = null; try { L = lt1Est(r, t); } catch (e) {} r._lt = { k: Math.floor(t / 15), L };   /* 0.73: LT1 and LT2 from this ride (LT2 = LT1 ÷ the Lab's LT1 share of FTP), every 15 s */
@@ -986,7 +1011,8 @@ function tiles(t) {
     const np = n ? (s4 / n) ** 0.25 : 0, IF = np / S.ftp, tss = t * np * IF / (S.ftp * 3600) * 100;
     const M = lacOK && s4 ? sm / s4 : Math.max(1, (IF / 0.8) ** 2), load = tss * M, hrs = recovOf(r, t);
     for (const z of 'yr') { const mn = s4 ? tss * ex[z] / s4 * 12 : 0; $('e' + z).textContent = mn >= 0.5 ? '+' + (mn >= 90 ? (mn / 60).toFixed(1) + ' h' : Math.round(mn) + ' min') : ''; }   /* 12 min per load point */
-    $('load').innerHTML = 'Load ' + Math.round(load) + ' <em>' + mNow.toFixed(1) + '×</em> · ' + (t < 300 ? 'recovery –' : '~' + Math.round(hrs) + ' h recovery' + (r._carry >= 1 ? ' <em>(' + Math.round(r._carry) + ' h from before)</em>' : '')); }
+    $('load').innerHTML = 'Load ' + Math.round(load) + ' <em>' + mNow.toFixed(1) + '×</em> · ' + (t < 300 ? 'recovery –' : '~' + Math.round(hrs) + ' h recovery' + (r._carry >= 1 ? ' <em>(' + Math.round(r._carry) + ' h from before)</em>' : ''));
+    recCard(r, t, hrs); }
   if (!foot()) { const F = fuelOf(r, t), P60 = r.p.slice(Math.max(0, t - 60), t), gh = netKcalH(mean(P60.length ? P60 : [0])) * F.now / 4; $('fNowL').textContent = t > 30 ? 'carbs now · ' + Math.round(gh) + ' g/h' : 'carbs now'; }   /* 0.60: g/h on the Energy card too (wide screens) */
   // VO2 cost: the Lab's formula (ACSM leg cycling, 7 + 10.8 x W/kg), on 30-s power
   if (P.length >= 10) { const v = FT1 ? vo2Foot(mean(r.sp.slice(Math.max(0, t - 30), t).map(x => x || 0)), mean(r.gr.slice(Math.max(0, t - 30), t)), md) : 7 + 10.8 * lastN(P, 30) / S.kg; $('vo').textContent = v.toFixed(1); $('vod').textContent = (v * S.kg / 1000).toFixed(2) + ' L/min'; }
@@ -1649,7 +1675,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261220011606'; let updAt = 0;
+const BUILD = '20261220021456'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
