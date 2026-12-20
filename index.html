@@ -240,7 +240,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #fuT .fgrid em{font-style:normal;color:var(--ink);font-weight:600;font-size:clamp(13px,1.9vh,17px);white-space:nowrap}
 #fuT .fgrid strong{color:var(--ink);font-weight:800;font-size:clamp(15px,2.25vh,20px);white-space:nowrap}
 /* 0.74 (he asked): Recovery card at the end of the second row; 48 columns so eight cards fit */
-#rcT .rcTop{display:block}#rcT .rcTop b{display:block;font-size:clamp(22px,3.6vh,36px);line-height:1.05;color:var(--ink)}#rcT .rcTop span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;line-height:1.1}
+#rcT .rcTop{display:block}#rcT .rcTop b{display:block;font-size:clamp(22px,3.6vh,36px);line-height:1.05;color:var(--ink)}#rcT .rcTop span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;line-height:1.15}#rcT .rcTop span b{display:inline;font-size:inherit;color:var(--ink)}
 #rcT .rgrid{display:grid;column-gap:7px;row-gap:0;align-items:baseline;justify-content:start;margin-top:2px}#rcT .r3{grid-template-columns:auto auto auto}#rcT .r2{grid-template-columns:auto auto}
 #rcT .rgrid i{font-style:normal;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap}#rcT .rgrid em{font-style:normal;font-weight:700;color:var(--ink);font-size:clamp(11px,1.65vh,14px);white-space:nowrap}
 #rcT .rgrid em.g{color:var(--g)}#rcT .rgrid em.y{color:var(--y)}
@@ -268,7 +268,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* 0.74 (he asked): power halves at the bottom right of the power card (wide screens) */
 .pwH{display:none}
 @media(min-width:900px) and (orientation:landscape){
-.tiles>.pw{position:relative}.tiles>.pw .cadW{display:none!important}   /* 0.74 (he asked): cadence off for now (always about 100) */
+.tiles>.pw{position:relative}.tiles>.tile.pw>.rows.cadW[hidden]{display:grid!important}.tiles>.pw #cadR{display:none!important}   /* 0.74 (he asked): cadence off for now (always about 100); the row shows VI instead */
 
 .tiles>.pw .pwH{display:grid;grid-template-columns:auto;gap:3px;position:absolute;right:11px;bottom:9px}
 .tiles>.pw .pwH>div{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:1px 8px;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -296,7 +296,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
         <div><i id="l30">30 s</i><em id="p30">–</em></div>
       </div>
       <div class="rows cadW" hidden><!-- 0.74 (he asked): cadence off the power card for now (always ~100); still recorded -->
-        <div class="cadR" id="cadR"><i>Cadence</i><em><span id="cadN">–</span><small id="cadA"></small></em></div>
+        <div class="cadR" id="cadR"><i>Cadence</i><em><span id="cadN">–</span><small id="cadA"></small></em></div><div class="cadR viR"><i>VI</i><em><span id="viN">–</span></em></div><!-- 0.74 (he asked): variability index where cadence was -->
       </div>
       <div class="pwH"><div><i id="pw1L">First half</i><em id="pw1">–</em></div><div><i id="pw2L">Second half</i><em id="pw2">–</em></div></div><!-- 0.74 (he asked): average power, first half vs second half, the same halves as CLI -->
     </div>
@@ -327,7 +327,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile sm carbT" id="carbT"><small>Fuel</small><b id="cbH">–</b><span id="cbT">g/h now</span></div>
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm estT pc"><small>LT1 est.</small><b id="e1v">–</b><span id="e1d">this ride</span></div><div class="tile sm estT pc"><small>LT2 est.</small><b id="e2v">–</b><span id="e2d">this ride</span></div><!-- 0.73 (he asked): LT1 and LT2 from this ride, as in the Summary -->
-    <div class="tile rcT pc" id="rcT"><small>Recovery</small><div class="rcTop"><b id="rcH">–</b><span>to next training day</span></div>
+    <div class="tile rcT pc" id="rcT"><small>Recovery</small><div class="rcTop"><b id="rcH">–</b><span id="rcBy">to next training day</span></div>
       <div class="rgrid r3"><i style="grid-column:1/-1">Refuel, first hour</i><em id="rcC">–</em><em id="rcF">–</em><em id="rcN">–</em></div><div class="rgrid r2"><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
     <div class="tile ltk" id="ltk"></div><!-- 0.72 (he asked): what the white LT1 line means; 0.73: a card at the end of the second row on wide screens -->
     <div class="tile sm xs nph kgT"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
@@ -489,7 +489,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
-    <li><b>0.74</b> Cadence is off the power card for now (it is still saved in the ride file). The power card shows average power for the first and second half (the same halves as CLI). Long rides now help the LT1 estimate a little (alpha 1 gets 2.5 % credit per hour after the first, at most 5 %) instead of pulling it down. The LT1 line card shows before a ride too. Wide screens: the alpha 1 card now reads like CLI (alpha now, whole ride, drift, two halves) with no words; the colour says where you are. The alpha 1 card shows first half against second half (the same halves as CLI), and CLI now sits next to it, before zone time. A Recovery card at the end of the second row: hours to your next training day, what to eat and drink in the first hour after, and efficient (green) against off-target (yellow and red) time. The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
+    <li><b>0.74</b> The Recovery card says when you are ready: time, weekday and date. The power card shows VI (variability index: normalized power ÷ average power; 1.00 is perfectly steady) where cadence was. Cadence is off the power card for now (it is still saved in the ride file). The power card shows average power for the first and second half (the same halves as CLI). Long rides now help the LT1 estimate a little (alpha 1 gets 2.5 % credit per hour after the first, at most 5 %) instead of pulling it down. The LT1 line card shows before a ride too. Wide screens: the alpha 1 card now reads like CLI (alpha now, whole ride, drift, two halves) with no words; the colour says where you are. The alpha 1 card shows first half against second half (the same halves as CLI), and CLI now sits next to it, before zone time. A Recovery card at the end of the second row: hours to your next training day, what to eat and drink in the first hour after, and efficient (green) against off-target (yellow and red) time. The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
     <li><b>0.73</b> The Fuel card's last line shows what you have lost so far: litres of sweat and milligrams of sodium. Tap the card for a weigh-in: weigh before and after a ride and put in roughly what you drank; the app learns your own sweat rate (sweat = weight lost + what you drank), averaged over your rides. The words in the alpha 1 card (lactate and what to do) are always white; the Environment card is smaller. The white LT1 line now sits at your LT1 power, 240 W (Settings: LT1 power), not at the ride's average, so the power line crossing it means over LT1 watts. Bigger power, heart rate and alpha 1 numbers. On wide screens every card in the second row is the same size as alpha 1, zone time and CLI, and the LT1 line card sits at the end of that row instead of above the chart. New LT1 est. and LT2 est. cards: your LT1 and LT2 watts from this ride (the same as the Summary), updated as you ride. The LT1 line card is now the same small size as the others. Second row order: Environment, Fuel, VO2 cost, VO2max, LT1 est., LT2 est., then the line values. The Environment lines show the last 35 minutes with a small dash every 5 minutes. The white LT1 line on the chart is thicker and bright white; the gold lactate line is as thin as the others, still glowing. On the phone the small Fuel card shows carbs per hour and sweat per hour.</li>
     <li><b>0.72</b> The alpha 1 card keeps orange for its middle colour (green, orange, red); the carbs number on the Fuel card is white; the Environment card draws temperature (blue) and humidity (teal) as lines, a point every 5 minutes, with the top and bottom of each scale written beside it. The gold lactate line is thinner: just a little thicker than the others, with a softer glow. On wide screens a small card above the chart says what the white LT1 line stands for, each value in its line's colour: power, heart rate, breathing, and alpha 1 / lactate (approx.) in the gold of the lactate line (the lactate number comes from alpha 1, so it is one reading). It follows your LT1 as it changes. Zones are now stoplights: green, yellow, red (yellow was orange), in the card, the dots, the voice ("Yellow. Near LT1. Hold steady.") and the Summary. The screen edge no longer turns green, yellow or red: only the alpha 1 card does, with a coloured border, a light tint of the same colour inside, and the number in that colour. New Fuel card: carbs burning per hour, then fluid (L/h) and sodium (mg/h) to replace, and sweat lost so far. Sodium is sweat × 950 mg per litre (an average sweater). Sweat catches up with your heat over about 8 minutes, so the first minutes read low, as they should. Sweat comes from a heat balance on your power, heart-rate drift, the room temperature and humidity, and your fans (Settings, Fuel: Fans on you, 4). New Environment card: temperature and humidity, with a bar every 5 minutes. The Weight card is gone from the wide screen (weight and W/kg stay in the Summary).</li>
     <li><b>0.71</b> The app checks for a newer version each time it opens and loads it by itself, so you no longer need a hard refresh. It never reloads during a ride.</li>
@@ -863,6 +863,8 @@ function carryAt(ts) { let debt = 0, clock = null; for (const q of recList().fil
 function recCard(r, t, hrs) { if (!$('rcT')) return; const kg = +S.kg || 73.5, sw = r._sw, zc = r._zc || { g: 0, y: 0, r: 0 };
   const hm = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h' : m + ' min'; };
   $('rcH').textContent = t < 300 ? '–' : '~' + Math.round(hrs) + ' h';
+  { const at = new Date((r.start || (Date.now() - t * 1000)) + t * 1000 + Math.round(hrs) * 3600e3);   /* 0.74 (he asked): ready-by time, weekday and US date */
+    $('rcBy').innerHTML = t < 300 ? 'to next training day' : 'ready by <b>' + at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</b><br>' + at.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric', year: 'numeric' }); }
   const c = r._carbG > 0 ? Math.round(Math.max(0.8 * kg, Math.min(1.2 * kg, r._carbG)) / 5) * 5 : 0;
   const lost = sw ? Math.max(0, sw.L - (r.wd > 0 ? r.wd : 0)) : 0;
   $('rcC').textContent = t > 300 && c ? c + ' g' : '–'; $('rcF').textContent = t > 300 && sw ? (1.5 * lost).toFixed(1) + ' L' : '–';
@@ -957,6 +959,9 @@ function tiles(t) {
   } else { $('p3').textContent = Math.round(lastN(P, 3)); $('p10').textContent = Math.round(lastN(P, 10)); $('p30').textContent = Math.round(lastN(P, 30)); $('pa').textContent = Math.round(mean(P)); }
   const hr = r.h[t - 1]; $('hr').textContent = hr || '–'; $('ha').textContent = H.length ? Math.round(mean(H)) : '–';
   const d = hr - CAP(); $('hrd').textContent = !hr ? '' : d > 0 ? d + ' over ' + CAP() : d === 0 ? 'at ' + CAP() : -d + ' under ' + CAP();
+  if (!r._vi || r._vi.k !== Math.floor(t / 5)) { let s4 = 0, n = 0, run = 0, sp = 0; for (let i = 0; i < t; i++) { run += (r.p[i] || 0) - (i >= 30 ? (r.p[i - 30] || 0) : 0); sp += r.p[i] || 0; if (i >= 29) { s4 += (run / 30) ** 4; n++; } }   /* 0.74 (he asked): VI = normalized power ÷ average power, whole ride so far */
+    r._vi = { k: Math.floor(t / 5), v: n >= 30 && sp > 0 ? Math.pow(s4 / n, 0.25) / (sp / t) : null }; }
+  $('viN').textContent = !foot() && r._vi.v ? r._vi.v.toFixed(2) : '–';
   if (!FT1) { $('cad').textContent = r.c[t - 1] || '–'; const C = r.c.slice(0, t).filter(v => v > 0); $('cadN').textContent = r.c[t - 1] || '–'; $('cadA').textContent = C.length ? 'avg ' + Math.round(mean(C)) : ''; }   /* 0.57: cadence in the power card, now and ride average (pedalling only) */
   $('cadT').style.display = FT1 ? '' : 'none'; $('carbT').style.display = foot() ? 'none' : ''; $('cadR').style.display = FT1 ? 'none' : '';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
@@ -1715,7 +1720,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261220111106'; let updAt = 0;
+const BUILD = '20261220112438'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
