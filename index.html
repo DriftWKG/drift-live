@@ -250,22 +250,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles>.envT,.tiles>.fuT,.tiles>.nph,.tiles>.estT,.tiles>.rcT{grid-column:span 6!important}.tiles>.voT{grid-column:span 5!important}.tiles>.ltk:not([hidden]){grid-column:span 7!important}
 .tiles>.rcT{order:16!important;padding:4px 10px 5px!important;display:block!important}
 }
-/* 0.74 (he asked): alpha 1 halves at the bottom of the alpha card (wide screens), and CLI moves left of zone time */
-.laH{display:none}
+/* 0.74 (he asked): on wide screens the alpha 1 card looks like the CLI card: alpha now, whole-ride alpha, drift, then the two halves. No words: the colour says where you are. */
+.laM,.laH{display:none}
 @media(min-width:900px) and (orientation:landscape){
 .tiles>.cliT{order:5!important}.tiles>.zt{order:6!important}
-.tile.la .laH{display:grid;grid-template-columns:1fr;gap:2px;position:absolute;left:11px;right:11px;bottom:8px}
-.tile.la .laH>div{background:rgba(0,0,0,.28);border-radius:8px;padding:2px 6px;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
-.tile.la .laH i{display:inline;font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);opacity:.75}
-.tile.la .laH em{display:inline;font-style:normal;font-weight:700;font-size:12px;color:var(--ink);white-space:nowrap}
-.tile.la .laH u{text-decoration:none;margin-left:4px}.tile.la .laH u.g{color:#4ade80}.tile.la .laH u.y{color:#fde047}.tile.la .laH u.r{color:#f87171}
+.tiles>.la #lad,.tiles>.la .proj{display:none!important}
+.tiles>.la #la{font-size:clamp(28px,5vh,52px)!important;line-height:1.05}
+.tile.la .laM{display:grid;grid-template-columns:1fr;gap:0;margin-top:2px}
+.tile.la .laM>div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tile.la .laM b{font-size:clamp(20px,3.2vh,34px);line-height:1.1;color:var(--ink)}.tile.la .laM span{font-size:12px;color:var(--ink);opacity:.8}
+.tile.la .laM #laDr{font-size:clamp(28px,5vh,52px)}.tile.la .laM #laDr.g{color:#4ade80}.tile.la .laM #laDr.y{color:#fde047}.tile.la .laM #laDr.r{color:#f87171}
+.tile.la .laH{display:grid;grid-template-columns:1fr;gap:2px;margin-top:4px}
+.tile.la .laH>div{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:2px 6px;min-width:0}
+.tile.la .laH i{display:block;font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);opacity:.75}
+.tile.la .laH em{display:block;font-style:normal;font-weight:700;font-size:12.5px;color:var(--ink);white-space:nowrap}
 }
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
 <div class="app">
   <div class="bar">
-    <h1 id="appName">Drift Lab Live</h1>
+    <h1 id="appName">Drift Lab Live - War Room</h1>
     <span class="dot" id="dP">Power</span>
     <span class="dot" id="dH">HR</span>
     <span class="fuel" id="fuel"></span>
@@ -287,7 +292,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <div class="rows"><div class="avg"><i>Avg</i><em id="ha">–</em></div><div class="hrrR"><i>Reserve</i><em id="hrr">–</em></div></div>
     </div>
     <div hidden><span id="hrrd"></span><span id="brv"></span><span id="sgr"></span><span id="sgn"></span></div><!-- 0.57: HR reserve moved into the HR card; breathing off the screen (still saved); signal moved to the top line -->
-    <div class="tile la" id="laT"><button type="button" class="qdot" id="qDot2" aria-label="Words: on, half or off"></button><button type="button" class="sndb" id="sndB" aria-label="Sound: on, half or off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><small>Alpha 1 · lactate est.</small><b id="la">–</b><span id="lad">needs 2 min of beats</span><span class="proj" id="proj"></span><div class="laH"><div><i id="a1L">First half</i><em id="a1">–</em></div><div><i id="a2L">Second half</i><em id="a2">–</em></div></div></div><!-- 0.74 (he asked): alpha 1 first half vs second half, the same halves as CLI -->
+    <div class="tile la" id="laT"><button type="button" class="qdot" id="qDot2" aria-label="Words: on, half or off"></button><button type="button" class="sndb" id="sndB" aria-label="Sound: on, half or off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><small>Alpha 1 · lactate est.</small><b id="la">–</b><span id="lad">needs 2 min of beats</span><span class="proj" id="proj"></span><div class="laM"><div><b id="laAvg">–</b><span>whole ride</span></div><div><b id="laDr" class="dr">–</b><span>drift</span></div></div><div class="laH"><div><i id="a1L">First half</i><em id="a1">–</em></div><div><i id="a2L">Second half</i><em id="a2">–</em></div></div></div><!-- 0.74 (he asked): alpha 1 first half vs second half, the same halves as CLI -->
     <div class="tile zt"><small>Zone time</small><b><i class="zd g" aria-label="Green"></i><i class="mx" id="mg">0.8×</i><span id="zg">0:00</span></b>
       <div class="rows"><div class="zy"><i><i class="zd y" aria-label="Yellow"></i><i class="mx" id="my">1.1×</i><strong class="ex" id="ey"></strong></i><em id="zy">0:00</em></div><div class="zr"><i><i class="zd r" aria-label="Red"></i><i class="mx" id="mr">1.5×</i><strong class="ex" id="er"></strong></i><em id="zr">0:00</em></div></div></div>
     <div id="efHold" hidden><!-- 0.37: EF card removed at his word (CLI kept); its numbers still feed the CLI halves -->
@@ -311,7 +316,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm estT pc"><small>LT1 est.</small><b id="e1v">–</b><span id="e1d">this ride</span></div><div class="tile sm estT pc"><small>LT2 est.</small><b id="e2v">–</b><span id="e2d">this ride</span></div><!-- 0.73 (he asked): LT1 and LT2 from this ride, as in the Summary -->
     <div class="tile rcT pc" id="rcT"><small>Recovery</small><div class="rcTop"><b id="rcH">–</b><span>to next training day</span></div>
-      <div class="rgrid r3"><i style="grid-column:1/-1">Refuel 1st h</i><em id="rcC">–</em><em id="rcF">–</em><em id="rcN">–</em></div><div class="rgrid r2"><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
+      <div class="rgrid r3"><i style="grid-column:1/-1">Refuel, first hour</i><em id="rcC">–</em><em id="rcF">–</em><em id="rcN">–</em></div><div class="rgrid r2"><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
     <div class="tile ltk" id="ltk" hidden></div><!-- 0.72 (he asked): what the white LT1 line means; 0.73: a card at the end of the second row on wide screens -->
     <div class="tile sm xs nph kgT"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
@@ -472,7 +477,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
-    <li><b>0.74</b> The alpha 1 card shows first half against second half (the same halves as CLI), and CLI now sits next to it, before zone time. A Recovery card at the end of the second row: hours to your next training day, what to eat and drink in the first hour after, and efficient (green) against off-target (yellow and red) time. The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
+    <li><b>0.74</b> Wide screens: the alpha 1 card now reads like CLI (alpha now, whole ride, drift, two halves) with no words; the colour says where you are. The header reads Drift Lab Live - War Room. The alpha 1 card shows first half against second half (the same halves as CLI), and CLI now sits next to it, before zone time. A Recovery card at the end of the second row: hours to your next training day, what to eat and drink in the first hour after, and efficient (green) against off-target (yellow and red) time. The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
     <li><b>0.73</b> The Fuel card's last line shows what you have lost so far: litres of sweat and milligrams of sodium. Tap the card for a weigh-in: weigh before and after a ride and put in roughly what you drank; the app learns your own sweat rate (sweat = weight lost + what you drank), averaged over your rides. The words in the alpha 1 card (lactate and what to do) are always white; the Environment card is smaller. The white LT1 line now sits at your LT1 power, 240 W (Settings: LT1 power), not at the ride's average, so the power line crossing it means over LT1 watts. Bigger power, heart rate and alpha 1 numbers. On wide screens every card in the second row is the same size as alpha 1, zone time and CLI, and the LT1 line card sits at the end of that row instead of above the chart. New LT1 est. and LT2 est. cards: your LT1 and LT2 watts from this ride (the same as the Summary), updated as you ride. The LT1 line card is now the same small size as the others. Second row order: Environment, Fuel, VO2 cost, VO2max, LT1 est., LT2 est., then the line values. The Environment lines show the last 35 minutes with a small dash every 5 minutes. The white LT1 line on the chart is thicker and bright white; the gold lactate line is as thin as the others, still glowing. On the phone the small Fuel card shows carbs per hour and sweat per hour.</li>
     <li><b>0.72</b> The alpha 1 card keeps orange for its middle colour (green, orange, red); the carbs number on the Fuel card is white; the Environment card draws temperature (blue) and humidity (teal) as lines, a point every 5 minutes, with the top and bottom of each scale written beside it. The gold lactate line is thinner: just a little thicker than the others, with a softer glow. On wide screens a small card above the chart says what the white LT1 line stands for, each value in its line's colour: power, heart rate, breathing, and alpha 1 / lactate (approx.) in the gold of the lactate line (the lactate number comes from alpha 1, so it is one reading). It follows your LT1 as it changes. Zones are now stoplights: green, yellow, red (yellow was orange), in the card, the dots, the voice ("Yellow. Near LT1. Hold steady.") and the Summary. The screen edge no longer turns green, yellow or red: only the alpha 1 card does, with a coloured border, a light tint of the same colour inside, and the number in that colour. New Fuel card: carbs burning per hour, then fluid (L/h) and sodium (mg/h) to replace, and sweat lost so far. Sodium is sweat × 950 mg per litre (an average sweater). Sweat catches up with your heat over about 8 minutes, so the first minutes read low, as they should. Sweat comes from a heat balance on your power, heart-rate drift, the room temperature and humidity, and your fans (Settings, Fuel: Fans on you, 4). New Environment card: temperature and humidity, with a bar every 5 minutes. The Weight card is gone from the wide screen (weight and W/kg stay in the Summary).</li>
     <li><b>0.71</b> The app checks for a newer version each time it opens and loads it by itself, so you no longer need a hard refresh. It never reloads during a ride.</li>
@@ -948,6 +953,7 @@ function tiles(t) {
   else { $('la').textContent = '–'; $('lad').textContent = t < 130 ? 'needs 2 min of beats' : 'beats too noisy: wet the strap'; }
   if (!r._pj || r._pj.k !== Math.floor(t / 30)) r._pj = { k: Math.floor(t / 30), s: L && t - L[0] < 30 ? projText(r, t, LS) : '' };   /* updated every 30 s so it reads calmly */
   $('proj').textContent = r._pj.s;
+  { const V = AS.map(q => q[1]); $('laAvg').textContent = V.length >= 10 ? mean(V).toFixed(2) : '–'; }   /* 0.74: whole-ride alpha 1, like CLI's whole ride */
   { const BR = (r.br || []).filter(q => q[0] <= t), b = BR[BR.length - 1]; $('brv').textContent = b && t - b[0] < 40 ? Math.round(b[1]) + ' /min' : '–'; }
   const ARt = (r.art || []).filter(q => q[0] <= t), ar = ARt[ARt.length - 1], sg = $('sg');
   const sr = $('sgr'), tot = ARt.filter(q => q.length > 2).pop(), dm = demo && !(DEMO.art && DEMO.art.length);
@@ -1001,7 +1007,8 @@ function tiles(t) {
         { const am = (a, b) => { const V = (r.alpha || []).filter(q => q[0] >= a && q[0] < b).map(q => q[1]); return V.length >= 10 ? mean(V) : null; }, aA = am(w, mid), aB = am(mid, t);   /* 0.74: alpha 1 drift, the same halves as CLI; - = alpha fell (more strain) */
           $('a1L').textContent = $('h1L').textContent; $('a2L').textContent = $('h2L').textContent;
           $('a1').textContent = aA != null ? aA.toFixed(2) + ' at ' + Math.round(A.p) + unit : '–';
-          if (aA != null && aB != null) { const ad = (aB - aA) / aA * 100; $('a2').innerHTML = aB.toFixed(2) + ' at ' + Math.round(B.p) + unit + ' <u class="' + drTone(-ad) + '">' + (ad > 0 ? '+' : '−') + Math.abs(ad).toFixed(0) + '%</u>'; } else $('a2').textContent = '–'; }
+          $('a2').textContent = aB != null ? aB.toFixed(2) + ' at ' + Math.round(B.p) + unit : '–';
+          if (aA != null && aB != null) { const ad = (aB - aA) / aA * 100; $('laDr').textContent = (ad > 0 ? '+' : '−') + Math.abs(ad).toFixed(1) + '%'; $('laDr').className = 'dr ' + drTone(-ad); } else { $('laDr').textContent = '–'; $('laDr').className = 'dr'; } }
         $('c1').innerHTML = '<span class="cq">' + Math.round(A.h) + ' ÷ ' + (A.p / S.kg).toFixed(2) + ' = </span>' + cA.toFixed(1); $('c2').innerHTML = '<span class="cq">' + Math.round(B.h) + ' ÷ ' + (B.p / S.kg).toFixed(2) + ' = </span>' + cB.toFixed(1);
         $('cx').innerHTML = cd < -1 ? '<b>CLI went down.</b> Fewer beats for each W/kg as you settle in. Good.'
           : cc === 'g' ? '<b>Steady.</b> Your heart is not paying more for each W/kg. Under 3% is steady.'
@@ -1012,7 +1019,7 @@ function tiles(t) {
           : c === 'y' ? '<b>Creeping.</b> Heart rate is rising for the same watts (3–5%). Check heat, fluids and carbs.'
           : '<b>Big drift.</b> Heart rate is rising a lot for the same watts (over 5%). Ease off, cool down, drink and fuel.'; } }
     else { $('dr').textContent = '–'; $('dr').className = 'dr'; $('h1L').textContent = 'First half'; $('h2L').textContent = 'Second half'; $('h1').textContent = '–'; $('h2').textContent = '–';
-      $('cdr').textContent = '–'; $('cdr').className = 'dr'; $('c1L').textContent = 'First half'; $('c2L').textContent = 'Second half'; $('c1').textContent = '–'; $('c2').textContent = '–'; $('a1L').textContent = 'First half'; $('a2L').textContent = 'Second half'; $('a1').textContent = '–'; $('a2').textContent = '–';
+      $('cdr').textContent = '–'; $('cdr').className = 'dr'; $('c1L').textContent = 'First half'; $('c2L').textContent = 'Second half'; $('c1').textContent = '–'; $('c2').textContent = '–'; $('a1L').textContent = 'First half'; $('a2L').textContent = 'Second half'; $('a1').textContent = '–'; $('a2').textContent = '–'; $('laDr').textContent = '–'; $('laDr').className = 'dr';
       $('cx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min, the same halves as EF. If CLI rises, your heart is paying more beats for each W/kg. Under 3% is steady.';
       $('efx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min. It splits the ride after the warm-up into two halves and compares their EF. If EF falls, your heart is working harder for the same watts. Under 3% is steady.'; } }
   // load (TSS from normalised power and FTP) -> estimated recovery hours (rule of thumb: 0.2 h per point at IF 0.8, more when harder)
@@ -1128,7 +1135,7 @@ function banner(text, cls) { if (S.quietH && !S.quiet && cls === 'g') return; co
   clearTimeout(bnT); bnOn = true; h.textContent = text; h.className = 'al ' + cls; void h.offsetWidth;
   bnT = setTimeout(() => { bnOn = false; nameShow(); }, 2500); }
 function nameShow() { const h = $('appName'); h.textContent = APPNAME; h.className = ''; }
-const APPNAME = 'Drift Lab Live';
+const APPNAME = 'Drift Lab Live - War Room';   /* 0.74 (he asked): the header reads 'Drift Lab Live - War Room'; the app's name stays Drift Lab Live */
 // 0.48: installed app on a computer (own window): if it opens filling the screen, make the window a little smaller (90%) and centre it
 try { if (matchMedia('(display-mode: standalone)').matches && !/Android|iPhone|iPad/i.test(navigator.userAgent) && screen.availWidth >= 1000 && window.outerWidth >= screen.availWidth * 0.95) { const W = Math.round(screen.availWidth * 0.9), H = Math.round(screen.availHeight * 0.9); window.resizeTo(W, H); window.moveTo(Math.round((screen.availWidth - W) / 2) + (screen.availLeft || 0), Math.round((screen.availHeight - H) / 2) + (screen.availTop || 0)); } } catch (e) {}
 function cue(z) {
@@ -1689,7 +1696,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261220022045'; let updAt = 0;
+const BUILD = '20261220101943'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
