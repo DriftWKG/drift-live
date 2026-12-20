@@ -276,6 +276,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles>.pw .pwH em{display:inline;font-style:normal;font-weight:700;font-size:clamp(12px,1.7vh,16px);color:var(--pw);white-space:nowrap}
 }
 .tiles .pw .rows.cadW[hidden]{display:none!important}
+/* 0.77 (he asked): the map screen, to the right of the stats; swipe left (or tap Map) to open, swipe right on its top bar (or ‹) to go back */
+.mapTab{border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:10px;padding:5px 10px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.mapS{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.mapS.on{transform:none;visibility:visible;transition:transform .25s ease}
+.mapH{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:48px}.mapH b{font-size:17px}.mapH #mapInfo{color:var(--mute);font-size:13px;white-space:nowrap}
+#mapBack{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font:700 22px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.mapL{margin-left:auto;display:flex;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:2px}.mapL button{border:0;background:none;color:var(--mute);font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:8px;cursor:pointer}.mapL button.on{background:var(--ink);color:var(--bg)}
+.mapV{position:relative;flex:1;overflow:hidden;touch-action:none;background:#dfe3e6;cursor:grab}.mapS[data-l=dark] .mapV{background:#1b1d22}.mapS[data-l=sat] .mapV{background:#22262b}
+.mapT{position:absolute;inset:0}.mapT img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .2s}.mapT img.ok{opacity:1}
+.mapG{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mapE{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--ink);font-size:15px;line-height:1.4;background:var(--bg)}.mapE[hidden]{display:none}
+.mapK{position:absolute;left:10px;right:10px;top:10px;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:1px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none;max-width:760px}
+.mapK>div{background:rgba(14,16,21,.9);padding:6px 10px 5px}.mapK b{display:block;font-size:clamp(19px,3.1vh,28px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.mapK i{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.mapK .h b{color:var(--hr)}.mapK .p b{color:var(--pw)}.mapK .a.g b{color:#4ade80}.mapK .a.y b{color:#fb923c}.mapK .a.r b{color:#f87171}
+@media (max-width:560px){.mapK{grid-template-columns:repeat(3,1fr)}}
+.mapZ{position:absolute;right:10px;bottom:34px;z-index:2;display:flex;flex-direction:column;gap:8px}.mapZ button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(14,16,21,.9);color:var(--ink);font:600 22px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.35)}.mapZ button.on{background:var(--pw);color:#0b0d11}
+.mapC{position:absolute;left:6px;bottom:4px;z-index:2;font-size:10.5px;background:rgba(255,255,255,.82);color:#333;padding:1px 6px;border-radius:4px;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mapC a{color:#333}
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
@@ -286,6 +303,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <span class="dot" id="dH">HR</span>
     <span class="fuel" id="fuel"></span>
     <span class="clock" id="clock">0:00</span>
+    <button type="button" class="mapTab" id="bMap" aria-label="Map: swipe left or tap">Map ›</button><!-- 0.77 (he asked): a second screen with a live map, swipe left to reach it -->
   </div>
   <div class="lrow"><span class="load" id="load">Load 0 · recovery –</span><button class="roomS" id="room" hidden title="Room temperature and humidity. Tap for °C or °F."></button><span class="sigS">Signal <em id="sg">–</em><em id="sgc"></em></span></div>
   <div class="tiles">
@@ -354,6 +372,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
 </div>
 
+<div class="mapS" id="mapS" aria-hidden="true"><div class="mapH" id="mapH"><button type="button" id="mapBack" aria-label="Back to stats">‹</button><b>Map</b><span id="mapInfo"></span><span class="mapL" id="mapL"><button type="button" data-l="topo">Topo</button><button type="button" data-l="dark">Dark</button><button type="button" data-l="sat">Satellite</button></span></div>
+  <div class="mapV" id="mapV"><div class="mapT" id="mapT"></div><svg class="mapG" id="mapG"></svg><div class="mapK" id="mapK"></div><div class="mapE" id="mapE" hidden>No route yet. The map is for hikes, runs and outdoor rides: in Hike mode the phone's GPS draws your route here as you go. Opened files with GPS show their route too.</div>
+    <div class="mapZ"><button type="button" id="mapFol" aria-label="Follow me" title="Follow me"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" id="mapFit" aria-label="Whole route" title="Whole route"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" id="mapZp" aria-label="Zoom in">+</button><button type="button" id="mapZm" aria-label="Zoom out">−</button></div>
+    <small class="mapC" id="mapC"></small></div></div>
 <dialog class="sheet" id="dSet" aria-labelledby="dSetH">
   <header><h2 id="dSetH">Settings</h2><button class="x" data-close aria-label="Close">✕</button></header>
   <h3>You</h3>
@@ -445,7 +467,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <header><h2 id="dVidH">Save video</h2><button class="x" data-close aria-label="Close">✕</button></header>
   <p class="small" style="margin-top:0">A silent video of this ride, sped up to fit the length you pick, ending on the totals. Keep this screen open while it records: it takes as long as the video.</p>
   <div class="ctl" style="grid-template-columns:1fr 1fr 1fr"><button data-vs="30">30 s</button><button data-vs="60">60 s</button><button data-vs="90">90 s</button></div>
-  <canvas id="vidC" width="1280" height="720" style="width:100%;height:auto;border-radius:10px;margin-top:10px;background:var(--bg);display:block"></canvas>
+  <canvas id="vidC" width="1920" height="1080" style="width:100%;height:auto;border-radius:10px;margin-top:10px;background:var(--bg);display:block"></canvas>
   <p class="msg" id="vidP" role="status"></p>
 </dialog>
 
@@ -489,6 +511,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.77</b> A map screen to the right of the stats: swipe left (or tap Map) to see your route and where you are now, on OpenStreetMap, updated once a second, in Topo, Dark or Satellite, with your route coloured by alpha 1 zone. It is for hikes, runs and outdoor rides (GPS in Hike mode, or an opened file with GPS). Drag to look around, +/− to zoom, Follow keeps you centred, Whole route fits it all. Swipe right on its top bar (or ‹ Stats) to go back. Save video is now sharper: full HD (1920×1080) at a much higher quality, so the numbers stay crisp.</li>
     <li><b>0.76</b> The saved FIT file now also carries the ride log: when each sensor dropped and came back, pauses, phone gaps and GPS, each with its time. Other apps skip it; the Lab reads it. Starts with your next ride.</li>
     <li><b>0.75</b> The saved FIT file now carries the room: temperature in the standard temperature field (Garmin and others read it) and humidity and the exact temperature (one decimal) as extra fields, from the hygrometer reading kept every 30 s, and the hygrometer is listed as a device. Starts with your next ride.</li>
     <li><b>0.74</b> Average power is blue and average heart rate red, like the rest of their cards. The Recovery card says when you are ready: time, weekday and date. The power card shows VI (variability index: normalized power ÷ average power; 1.00 is perfectly steady) where cadence was. Cadence is off the power card for now (it is still saved in the ride file). The power card shows average power for the first and second half (the same halves as CLI). Long rides now help the LT1 estimate a little (alpha 1 gets 2.5 % credit per hour after the first, at most 5 %) instead of pulling it down. The LT1 line card shows before a ride too. Wide screens: the alpha 1 card now reads like CLI (alpha now, whole ride, drift, two halves) with no words; the colour says where you are. The alpha 1 card shows first half against second half (the same halves as CLI), and CLI now sits next to it, before zone time. A Recovery card at the end of the second row: hours to your next training day, what to eat and drink in the first hour after, and efficient (green) against off-target (yellow and red) time. The Fuel card shows carbs, fluid and sodium per hour on the left and the totals so far on the right. The breathing target on the chart is now 32 breaths a minute (was 28): try to stay under it. The numbers in the top-left corner of the chart are gone; the card at the end of the second row still shows the values.</li>
@@ -587,7 +610,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.76', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.77', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -831,7 +854,7 @@ const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const lastN = (a, n) => mean(a.slice(-n));
 let follow = true;   // true: the chart sits at the right edge and the tiles show live numbers
 let pick = null;   // a moment tapped on the chart (seconds), shown until the chart moves or Live is tapped
-function render() { draw(); tiles(follow ? ride.t : pick != null ? pick : viewT()); if (fitChart()) draw(); }
+function render() { draw(); tiles(follow ? ride.t : pick != null ? pick : viewT()); if (fitChart()) draw(); if (MAP.on) mapDraw(); }
 // 0.34: the chart fills what is left of the window, whatever the screen (phone, Surface, laptop); never under 180 px
 function fitChart() { const el = $('chart'), rp = $('rpRow').hidden ? 0 : $('rpRow').offsetHeight + 8, top = el.getBoundingClientRect().top + window.scrollY;
   const h = Math.round(Math.max(window.innerWidth >= 900 ? 200 : 250, window.innerHeight - top - rp - 12)); if (Math.abs(el.offsetHeight - h) > 2) { el.style.height = h + 'px'; return true; } return false; }
@@ -1157,6 +1180,70 @@ function banner(text, cls) { if (S.quietH && !S.quiet && cls === 'g') return; co
   bnT = setTimeout(() => { bnOn = false; nameShow(); }, 2500); }
 function nameShow() { const h = $('appName'); h.textContent = APPNAME; h.className = ''; }
 const APPNAME = 'Drift Lab Live';
+/* 0.77 (he asked): live map on a second screen, no library. Three free map styles (Topo: OpenTopoMap trails and contours; Dark: CARTO; Satellite: Esri),
+   the route coloured by alpha 1 zone (green under LT1, orange near, red over; blue where there is no alpha 1), start and you as dots.
+   Follow keeps you in the middle; drag to look around, +/− or the wheel to zoom, the corners button fits the whole route. Redrawn once a second. */
+const MAPL = {
+  topo: { max: 17, url: (z, x, y) => `https://${'abc'[(x + y) % 3]}.tile.opentopomap.org/${z}/${x}/${y}.png`, by: 'Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, SRTM · style © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)' },
+  dark: { max: 20, url: (z, x, y) => `https://${'abc'[(x + y) % 3]}.basemaps.cartocdn.com/dark_all/${z}/${x}/${y}${devicePixelRatio > 1 ? '@2x' : ''}.png`, by: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' },
+  sat: { max: 19, url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, by: 'Imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community' } };
+let mapL0 = 'topo'; try { const v = localStorage.getItem('driftLiveMapL'); if (MAPL[v]) mapL0 = v; } catch (e) {}
+const MAP = { on: false, l: mapL0, z: 15, cx: null, cy: null, fol: true, fitDone: false, key: '', at: 0 };
+const ZCOL = { g: '#16a34a', y: '#f97316', r: '#dc2626', '': '#3b82f6' };
+const mProj = (lat, lon, z) => { const n = 256 * 2 ** z, s = Math.sin(lat * Math.PI / 180); return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
+function mapPts() { const L = (ride && ride.ll) || [], P = []; for (let k = 0; k < L.length; k++) { const q = L[k]; if (q && (q[0] || q[1])) P.push([q[0], q[1], k]); } return P; }
+function mapFit(P) { const V = $('mapV'), W = V.clientWidth || 360, H = V.clientHeight || 600, top = ($('mapK').offsetHeight || 60) + 20; let la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+  for (const [la, lo] of P) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
+  let z = MAPL[MAP.l].max; for (; z > 3; z--) { const a = mProj(la1, lo0, z), b = mProj(la0, lo1, z); if (b[0] - a[0] < W - 80 && b[1] - a[1] < H - top - 50) break; }
+  MAP.z = z; const a = mProj(la1, lo0, z), b = mProj(la0, lo1, z); MAP.cx = (a[0] + b[0]) / 2; MAP.cy = (a[1] + b[1]) / 2 - top / 2 + 10; MAP.fitDone = true; }
+function mapStats() {   /* vital stats over the map, for hiking, running and riding: time, heart rate, alpha 1, then pace, distance and climb on foot or power on the bike */
+  const g = id => ($(id) && $(id).textContent) || '–', it = (v, l, c) => `<div${c ? ' class="' + c + '"' : ''}><b>${v}</b><i>${l}</i></div>`, z = ($('laT').className.match(/\b([gyr])\b/) || [])[1] || '';
+  let h = it(g('clock'), 'time') + it(g('hr'), 'heart rate', 'h') + it(g('la'), 'alpha 1', 'a ' + z);
+  h += foot() ? it(g('p3'), 'pace /mi') + it(g('p30').replace(' mi', ''), 'miles') + it((g('cadd').match(/\d+/) || ['–'])[0], 'ft climbed') : it(g('p3'), 'watts', 'p') + it(g('pa'), 'avg watts', 'p');
+  $('mapK').innerHTML = h; }
+function mapDraw(force) { if (!MAP.on) return; const now = Date.now(); if (!force && now - MAP.at < 950) return;   /* once a second (he asked) */ MAP.at = now; try { mapStats(); } catch (e) {}
+  const V = $('mapV'), W = V.clientWidth, H = V.clientHeight, P = mapPts(), Ly = MAPL[MAP.l]; $('mapE').hidden = P.length > 0; $('mapFol').classList.toggle('on', MAP.fol);
+  $('mapS').dataset.l = MAP.l; for (const b of $('mapL').children) b.classList.toggle('on', b.dataset.l === MAP.l); $('mapC').innerHTML = Ly.by;
+  if (!P.length) { $('mapT').innerHTML = ''; $('mapG').innerHTML = ''; $('mapInfo').textContent = ''; MAP.key = ''; return; }
+  if (!MAP.fitDone || MAP.cx == null) mapFit(P);
+  if (MAP.z > Ly.max) { const f = 2 ** (Ly.max - MAP.z); MAP.cx *= f; MAP.cy *= f; MAP.z = Ly.max; }
+  const last = P[P.length - 1]; if (MAP.fol) { [MAP.cx, MAP.cy] = mProj(last[0], last[1], MAP.z); MAP.cy -= (($('mapK').offsetHeight || 60) + 10) / 2; }
+  const ox = MAP.cx - W / 2, oy = MAP.cy - H / 2, N = 2 ** MAP.z, x0 = Math.floor(ox / 256), x1 = Math.floor((ox + W) / 256), y0 = Math.max(0, Math.floor(oy / 256)), y1 = Math.min(N - 1, Math.floor((oy + H) / 256));
+  const key = MAP.l + ':' + MAP.z + ':' + x0 + ':' + x1 + ':' + y0 + ':' + y1;
+  if (key !== MAP.key) { let h = ''; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { const tx = ((x % N) + N) % N; h += `<img alt="" draggable="false" data-x="${x}" data-y="${y}" src="${Ly.url(MAP.z, tx, y)}" onload="this.classList.add('ok')" onerror="this.style.display='none'">`; } $('mapT').innerHTML = h; MAP.key = key; }
+  for (const im of $('mapT').children) { im.style.left = (im.dataset.x * 256 - ox).toFixed(1) + 'px'; im.style.top = (im.dataset.y * 256 - oy).toFixed(1) + 'px'; }
+  /* the route in pieces by alpha 1 zone at each second */
+  const LS = (ride.lac || []), zAt = []; { let j = -1; for (const p of P) { while (j + 1 < LS.length && LS[j + 1][0] <= p[2] + 1) j++; zAt.push(j >= 0 && p[2] + 1 - LS[j][0] <= 30 && LS[j][2] != null ? zoneOf(LS[j][2]) : ''); } }
+  const step = Math.max(1, Math.floor(P.length / 4000)), XY = P.map(p => { const [x, y] = mProj(p[0], p[1], MAP.z); return [(x - ox).toFixed(1), (y - oy).toFixed(1)]; });
+  let under = '', segs = '', cur = null, pts = ''; for (let i = 0; i < P.length; i += step) { const xy = XY[i].join(','); under += xy + ' '; const zz = zAt[i];
+    if (zz !== cur) { if (cur != null) { segs += `<polyline points="${pts}${xy}" fill="none" stroke="${ZCOL[cur]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`; } cur = zz; pts = ''; } pts += xy + ' '; }
+  if (cur != null) segs += `<polyline points="${pts}" fill="none" stroke="${ZCOL[cur]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const L0 = XY[0], L1 = XY[XY.length - 1];
+  $('mapG').innerHTML = `<polyline points="${under}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>` + segs
+    + `<circle cx="${L0[0]}" cy="${L0[1]}" r="7" fill="#fff" stroke="#16a34a" stroke-width="4"/><circle cx="${L1[0]}" cy="${L1[1]}" r="16" fill="#3b82f6" fill-opacity=".22"/><circle cx="${L1[0]}" cy="${L1[1]}" r="8.5" fill="#3b82f6" stroke="#fff" stroke-width="3"/>`;
+  const mi = ride.d && ride.d.length ? ride.d[ride.d.length - 1] / 1609.344 : null; $('mapInfo').textContent = mi != null ? mi.toFixed(2) + ' mi' : ''; }
+function mapOpen(on) { MAP.on = on; $('mapS').classList.toggle('on', on); $('mapS').setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) { MAP.key = ''; MAP.fol = !(ride && (ride.done || ride.review)); MAP.fitDone = false; setTimeout(() => mapDraw(true), 30); } }
+$('bMap').onclick = () => mapOpen(true); $('mapBack').onclick = () => mapOpen(false);
+for (const b of $('mapL').children) b.onclick = () => { MAP.l = b.dataset.l; try { localStorage.setItem('driftLiveMapL', MAP.l); } catch (e) {} MAP.key = ''; mapDraw(true); };
+$('mapFol').onclick = () => { MAP.fol = !MAP.fol; mapDraw(true); };
+$('mapFit').onclick = () => { MAP.fol = false; const P = mapPts(); if (P.length) mapFit(P); mapDraw(true); };
+const mapZoom = (dz, px, py) => { const z = Math.max(3, Math.min(MAPL[MAP.l].max, MAP.z + dz)); if (z === MAP.z || MAP.cx == null) return; const V = $('mapV'), W = V.clientWidth, H = V.clientHeight, f = 2 ** (z - MAP.z), ax = px == null ? 0 : px - W / 2, ay = py == null ? 0 : py - H / 2;
+  MAP.cx = (MAP.cx + ax) * f - ax; MAP.cy = (MAP.cy + ay) * f - ay; MAP.z = z; mapDraw(true); };
+$('mapZp').onclick = () => mapZoom(1); $('mapZm').onclick = () => mapZoom(-1);
+$('mapV').addEventListener('wheel', e => { e.preventDefault(); const b = $('mapV').getBoundingClientRect(); mapZoom(e.deltaY < 0 ? 1 : -1, e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+{ let dr = null; const V = $('mapV');
+  V.addEventListener('pointerdown', e => { if (MAP.cx == null || e.target.closest('button')) return; dr = { x: e.clientX, y: e.clientY, cx: MAP.cx, cy: MAP.cy }; V.setPointerCapture(e.pointerId); });
+  V.addEventListener('pointermove', e => { if (!dr) return; if (Math.abs(e.clientX - dr.x) + Math.abs(e.clientY - dr.y) > 4) MAP.fol = false; MAP.cx = dr.cx - (e.clientX - dr.x); MAP.cy = dr.cy - (e.clientY - dr.y); mapDraw(true); });
+  V.addEventListener('pointerup', () => { dr = null; }); V.addEventListener('pointercancel', () => { dr = null; }); }
+/* swipe: left on the stats (not on the chart, which scrolls sideways) opens the map; right on the map's top bar goes back */
+{ let sw = null;
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; sw = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, el: e.target } : null; }, { passive: true });
+  document.addEventListener('touchend', e => { if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, el = sw.el; sw = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy) || document.querySelector('dialog[open]')) return;
+    if (dx < 0 && !MAP.on && !(el.closest && el.closest('#chart, .wrap, input, select, textarea'))) mapOpen(true);
+    else if (dx > 0 && MAP.on && el.closest && el.closest('#mapH')) mapOpen(false); }, { passive: true }); }
+window.addEventListener('resize', () => { if (MAP.on) { MAP.key = ''; mapDraw(true); } });
+window.__driftMap = { MAP, mapPts, mapDraw, mapOpen };
 /* 0.74 (he asked): the LT1 line card is filled before any ride is drawn, so the second row always has all eight cards */
 function ltkIdle() { const k = $('ltk'); if (!k || document.body.classList.contains('ltkOn')) return; const s = (c, v, n, cl) => `<span class="${cl || ''}" style="color:var(--${c})"><em>${v}</em><i>${n}</i></span>`;
   try { k.innerHTML = s('lal', AR().toFixed(2) + ' / ≈' + S.lt1.toFixed(1) + ' mmol', 'alpha 1 / lactate (approx.)', 'la') + s('hr', CAP() + ' bpm', 'heart rate') + s('pw', (+S.lt1W || 240) + ' W', 'power') + s('brl', (+S.brLt1 || 32) + '/min', 'breathing'); } catch (e) {} }
@@ -1648,7 +1735,7 @@ function vidFrame() { return new Promise((ok, no) => { const f = document.create
 function vidChart(D, Wn) { const sv = D.getElementById('svg'); if (!sv || !sv.childNodes.length) return Promise.resolve(null); const c = sv.cloneNode(true); c.querySelectorAll('text').forEach(e => e.remove()); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   const rs = Wn.getComputedStyle(D.documentElement), s = new XMLSerializer().serializeToString(c).replace(/var\((--[\w-]+)\)/g, (m, k) => rs.getPropertyValue(k).trim() || '#888');
   const u = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })), im = new Image(); im.src = u; return im.decode().then(() => im, () => null).finally(() => URL.revokeObjectURL(u)); }
-function vidPaint(ctx, D, Wn, img) { const W = 1280, H = 720, cs = e => Wn.getComputedStyle(e), rg = D.createRange(), none = c => !c || c === 'transparent' || /, 0\)$/.test(c);
+function vidPaint(ctx, D, Wn, img) { ctx.setTransform(1.5, 0, 0, 1.5, 0, 0); const W = 1280, H = 720, cs = e => Wn.getComputedStyle(e), rg = D.createRange(), none = c => !c || c === 'transparent' || /, 0\)$/.test(c);
   const rr = (r, rad) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(r.left, r.top, r.width, r.height, rad); else ctx.rect(r.left, r.top, r.width, r.height); };
   ctx.globalAlpha = 1; ctx.fillStyle = cs(D.body).backgroundColor; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   const text = (n, a) => { const s = n.nodeValue; if (!s.trim()) return; const p = n.parentElement, st = cs(p), svg = p instanceof Wn.SVGElement, up = st.textTransform === 'uppercase', re = /\S+/g; let m;
@@ -1663,7 +1750,7 @@ function vidPaint(ctx, D, Wn, img) { const W = 1280, H = 720, cs = e => Wn.getCo
       if (bw && st.borderTopStyle !== 'none' && !none(st.borderTopColor)) { rr({ left: r.left + bw / 2, top: r.top + bw / 2, width: r.width - bw, height: r.height - bw }, Math.max(0, rad - bw / 2)); ctx.lineWidth = bw; ctx.strokeStyle = st.borderTopColor; ctx.stroke(); } }
     const clip = st.overflowX !== 'visible' && r.width && r.height; if (clip) { ctx.save(); rr(r, 0); ctx.clip(); } for (const c of el.childNodes) walk(c, a); if (clip) ctx.restore(); };
   D.querySelectorAll('.bar,.lrow,.tiles,.wrap').forEach(e => walk(e, 1)); ctx.globalAlpha = 1; }
-function vidCard(ctx, D, Wn, full) { const W = 1280, H = 720, rs = Wn.getComputedStyle(D.documentElement), v = k => rs.getPropertyValue(k).trim(), fam = Wn.getComputedStyle(D.body).fontFamily, tx = id => ((D.getElementById(id) || {}).textContent || '').trim();
+function vidCard(ctx, D, Wn, full) { ctx.setTransform(1.5, 0, 0, 1.5, 0, 0); const W = 1280, H = 720, rs = Wn.getComputedStyle(D.documentElement), v = k => rs.getPropertyValue(k).trim(), fam = Wn.getComputedStyle(D.body).fontFamily, tx = id => ((D.getElementById(id) || {}).textContent || '').trim();
   /* he asked: every stat we have on the last screen (this ride's own estimates, not the Lab's), no long hold: the video just ends on it */
   ctx.globalAlpha = 1; ctx.fillStyle = v('--bg'); ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center'; try { ctx.letterSpacing = '0px'; } catch (e) {}
   const T = full.t, hv = full.h.filter(x => x > 0), cv = (full.c || []).filter(x => x > 0), ph = full.p.reduce((a, b) => a + (b || 0), 0) / Math.max(1, T), hs = Math.floor(T / 3600), dur = (hs ? hs + ':' + String(Math.floor(T % 3600 / 60)).padStart(2, '0') : Math.floor(T / 60)) + ':' + String(T % 60).padStart(2, '0');
@@ -1686,7 +1773,7 @@ async function vidMake(full, secs) { if (vid) return null; const cv = $('vidC'),
   vid = { stop: false }; const me = vid; let f = null, rec = null; document.querySelectorAll('[data-vs]').forEach(b => b.disabled = true);
   try { P('Getting ready…'); f = await vidFrame(); const Wn = f.contentWindow, D = f.contentDocument; try { await D.fonts.ready; } catch (e) {}
     const shot = async t => { Wn.__vid.show(full, t); const im = await vidChart(D, Wn); vidPaint(ctx, D, Wn, im); }; await shot(1);
-    const parts = []; rec = new MediaRecorder(cv.captureStream(30), { mimeType: mime, videoBitsPerSecond: 900000 }); rec.ondataavailable = e => e.data.size && parts.push(e.data); const done = new Promise(r => rec.onstop = r); rec.start(1000);
+    const parts = []; rec = new MediaRecorder(cv.captureStream(30), { mimeType: mime, videoBitsPerSecond: 12000000 }   /* 0.77 (he said it looked grainy): was 0.9 Mbit/s at 1280×720, now 12 Mbit/s at 1920×1080 (the 1280×720 layout drawn at 1.5×); he chose quality over a smaller file */); rec.ondataavailable = e => e.data.size && parts.push(e.data); const done = new Promise(r => rec.onstop = r); rec.start(1000);
     const t0 = performance.now(); for (;;) { const el = (performance.now() - t0) / 1000; if (el >= secs || me.stop) break; await shot(Math.max(1, Math.min(full.t, Math.round(full.t * el / secs)))); P('Recording ' + Math.round(el) + ' of ' + secs + ' s…'); await wait(8); }
     if (!me.stop) { await shot(full.t); await wait(700); for (let i = 0; i < 20 && !me.stop; i++) { vidCard(ctx, D, Wn, full); await wait(100); } }
     rec.stop(); await done; if (me.stop) { P('Stopped.'); return null; }
@@ -1694,7 +1781,7 @@ async function vidMake(full, secs) { if (vid) return null; const cv = $('vidC'),
     const file = new File(parts, nm, { type: mime.split(';')[0] }); download(file); P('Saved ' + nm + ' (' + (file.size / 1048576).toFixed(1) + ' MB)' + (ext === 'webm' ? '. This browser saved WebM, not MP4.' : '.')); return file;
   } catch (e) { P('Video failed: ' + (e && e.message || e)); try { rec && rec.state !== 'inactive' && rec.stop(); } catch (x) {} return null; }
   finally { if (f) f.remove(); vid = null; document.querySelectorAll('[data-vs]').forEach(b => b.disabled = false); } }
-$('bVid').onclick = () => { if (rp) rpEnd(); if (!ride || !ride.t) { msg('Open a ride file first.'); return; } $('vidP').textContent = 'Pick a length.'; const c = $('vidC').getContext('2d'); c.clearRect(0, 0, 1280, 720); $('dVid').showModal(); };
+$('bVid').onclick = () => { if (rp) rpEnd(); if (!ride || !ride.t) { msg('Open a ride file first.'); return; } $('vidP').textContent = 'Pick a length.'; const c = $('vidC').getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1920, 1080); $('dVid').showModal(); };
 document.querySelectorAll('[data-vs]').forEach(b => b.onclick = () => { if (ride) vidMake(ride, +b.dataset.vs); });
 $('dVid').addEventListener('close', () => { if (vid) vid.stop = true; });
 $('fuT').onclick = () => { $('wB').value = ride && ride.wb || ''; $('wA').value = ride && ride.wa || ''; $('wD').value = ride && ride.wd != null ? ride.wd : ''; $('wSay').textContent = ''; $('dFuel').showModal(); };
@@ -1726,7 +1813,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261220175505'; let updAt = 0;
+const BUILD = '20261220193158'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
