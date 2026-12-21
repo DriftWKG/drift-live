@@ -112,13 +112,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tile.xs{padding-top:6px;padding-bottom:7px}
 .enT[hidden]{display:none!important}.fuT>b{color:var(--ink)}.fuT .rows em{color:var(--ink);font-size:clamp(16px,2.6vh,24px)}.fuT .rows i{font-size:12.5px}.fuT .rows{margin-top:2px}
 .fuT{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,300px);column-gap:24px;align-content:start}.fuT>small{grid-column:1/-1}.fuT>b{grid-column:1;font-size:clamp(34px,6vh,64px)!important;line-height:1}.fuT>span{grid-column:1;font-size:12px;white-space:normal!important;line-height:1.2;max-width:9em}.fuT>.rows{grid-column:2;grid-row:2/4;align-self:start}
-.envT>b{font-size:clamp(22px,3.8vh,40px)!important;line-height:1.05}.envT>span{font-size:12px}.envB{display:grid;gap:3px;margin-top:4px}.envT>b span{font:inherit!important;color:inherit;margin:0;display:inline}.envC{display:flex;gap:6px;align-items:stretch}.envC:has(.envL:empty){display:none}.envAx{position:relative;width:50px;flex:none;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}.envAx b{position:absolute;right:0;font-size:10px!important}
+.envT>b{font-size:clamp(22px,3.8vh,40px)!important;line-height:1.05}.envT>span{font-size:12px}.envB{display:grid;gap:3px;margin-top:4px}.envT>b span{font:inherit!important;color:inherit;margin:0;display:inline}.envC{display:flex;gap:6px;align-items:stretch}.upN{color:var(--mute);font-size:13px;margin:0 0 6px}.log.up{list-style:none;padding-left:0}.envT{position:relative}.envT>b br{display:block}.envO{line-height:1.2}.envR{display:block;margin-top:auto}.envCol{min-width:0}.envO{position:absolute;top:8px;right:10px;display:grid;gap:1px;text-align:right;font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap}.envO:empty{display:none}.envO small{font-size:9.5px!important;letter-spacing:.04em;color:var(--mute);margin:0!important}.envO b{font-size:14px!important;font-variant-numeric:tabular-nums}.envO em{font-style:normal;font-size:11px}.envO.none{color:var(--mute);font-weight:500;white-space:normal;max-width:90px;font-size:11px}.envC:has(.envL:empty){display:none}.envAx{position:relative;width:50px;flex:none;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}.envAx b{position:absolute;right:0;font-size:10px!important}
 .envL{display:block;flex:1;min-width:0;height:clamp(28px,5vh,50px);margin-top:4px;overflow:visible}.envL:empty{display:none}.envT2{display:flex;justify-content:space-between;font-size:9.5px;color:var(--mute);margin:1px 0 0 50px;line-height:1}.envT2 i{font-style:normal}.envT2[hidden]{display:none}.eb{display:flex;align-items:flex-end;gap:5px;height:clamp(14px,2.4vh,26px)}.eb i{font-style:normal;font-size:11px;color:var(--mute);width:10px}
 .eb p{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%;margin:0;overflow:hidden}.eb p u{flex:1;max-width:14px;min-width:3px;border-radius:2px 2px 0 0;background:#fb923c}.eb.h p u{background:#38bdf8}.eb p u.n{opacity:.55}.tile.xs b{font-size:clamp(26px,6vw,40px)}
 .efx{margin:7px 0 0;font-size:13px;line-height:1.3;color:var(--mute)}.efx b{font-size:inherit;color:var(--ink)}
 .rprow{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:8px;margin-top:8px}.rprow[hidden]{display:none}.rprow button{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif}
 .du b.g{color:var(--g)}.du b.y{color:var(--y)}.du b.r{color:var(--r)}.du{grid-column:span 2}.du span em{font-style:normal;color:var(--ink)}
-.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dgrp{grid-column:1/-1;display:flex;gap:8px}.dgrp #bDemo{flex:1}#bDStop{flex:0 0 52px;padding:0;display:grid;place-items:center;border-color:var(--r)}#bDStop[hidden]{display:none}#bDStop i{width:16px;height:16px;border-radius:3px;background:var(--r)}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dgrp{grid-column:1/-1;display:flex;gap:0}.dgrp>button{border-radius:0!important;margin:0;white-space:nowrap}.dgrp>.dg1{flex:1;border-radius:12px 0 0 12px!important}.dgrp>.dg2{flex:0 0 86px;border-left:0;font-variant-numeric:tabular-nums}.dgrp>.dg3{flex:0 0 64px;border-left:0;border-radius:0 12px 12px 0!important;font-size:18px;filter:grayscale(1) opacity(.55);transition:filter .2s,background .2s}
+.dgrp>.dg3[aria-pressed="true"]{filter:none;background:rgba(249,115,22,.16);border-color:rgba(249,115,22,.55)}.dgrp>.dg1.on{color:var(--r);border-color:rgba(239,68,68,.55)}.dgrp>.dg1.on::before{content:'';display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--r);margin-right:8px;vertical-align:-1px}#bDStop{display:none!important}
 .sumB{position:absolute;right:8px;top:8px;font:600 13px Barlow,system-ui,sans-serif;min-height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--mute);cursor:pointer}.live{right:104px}
 .foot button{min-height:44px;background:transparent;color:var(--mute);font-weight:600}
 .sheet{width:min(560px,100vw);max-width:100vw;max-height:88svh;margin:auto auto 0;padding:0 18px 22px;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 40px rgba(0,0,0,.5);overflow-y:auto}
@@ -186,6 +187,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tiles .cliT .efc{display:flex!important;gap:5px;align-items:baseline;margin:1px 0 0!important}
 .tiles .cliT .efc>div{padding:0!important;background:none!important;border:0!important}
 .tiles .cliT .efc i,.tiles .cliT .cq{display:none}.tiles .cliT .efc em{font-size:12px!important}.tiles .cliT .efc>b{font-size:11px}
+/* 0.80 (he asked): LT2 est. on the phone too: CLI goes to one column so CLI | VO2 cost | Fuel | LT2 share a row */
+.foot>button{white-space:nowrap;padding-left:4px;padding-right:4px}.dgrp>.dg2{flex-basis:70px}.dgrp>.dg3{flex-basis:56px}
+.tiles .cliT{grid-column:span 1!important}.tiles .cliT .efm{flex-direction:column!important;gap:0!important;align-items:flex-start!important}.tiles .cliT .efc{display:none!important}.tiles .lt2T{grid-column:span 1}.tiles .lt2T span{white-space:normal!important;line-height:1.15}
 }
 @media(min-width:900px) and (orientation:landscape){
 .tiles{gap:6px!important}.tiles .tile{padding:5px 10px 6px!important}
@@ -281,7 +285,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .mapTab{border:1px solid var(--line);background:var(--tile);color:var(--ink);border-radius:10px;padding:5px 10px;font:600 13px system-ui,sans-serif;cursor:pointer}
 .mapS{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
 .mapS.on{transform:none;visibility:visible;transition:transform .25s ease}
-.mapH{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:48px}.mapH b{font-size:17px}.mapH #mapInfo{color:var(--mute);font-size:13px;white-space:nowrap}
+.mapH{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);min-height:48px}.mapH b{font-size:17px}.mapH{flex-wrap:wrap;row-gap:6px}.mapR{display:flex;align-items:center;gap:14px;white-space:nowrap}.mapR .devS{display:flex;margin-left:0}.mapR .sigS{margin-left:0}.mapClk{font-size:20px!important;font-variant-numeric:tabular-nums}.mapNet{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink)}.mapNet svg{display:block}.mapNet.bad{color:var(--r)}.mapR .devS{gap:14px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}.mapR .devS span{display:inline-flex;align-items:center;gap:5px}.mapR .devS i{width:7px;height:7px;border-radius:50%;background:#4b5160}.mapR .devS .on i{background:var(--g);box-shadow:0 0 5px var(--g)}.mapR .devS .off i{background:var(--y)}.mapR .devS u{text-decoration:none;color:var(--mute);margin-left:4px}@media(max-width:899px){.mapR{order:9;flex-basis:100%;gap:10px;overflow:hidden}.mapR .sigS{display:none}.mapR .devS{gap:10px;font-size:11.5px;min-width:0;overflow:hidden}.mapR .mapNet{margin-left:auto}.mapClk{font-size:18px!important}}.mapH #mapInfo{color:var(--mute);font-size:13px;white-space:nowrap}
 #mapBack{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font:700 22px/1 system-ui,sans-serif;cursor:pointer;padding:0}
 .mapL{margin-left:auto;display:flex;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:2px}.mapL button{border:0;background:none;color:var(--mute);font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:8px;cursor:pointer}.mapL button.on{background:var(--ink);color:var(--bg)}
 .mapV{position:relative;flex:1;overflow:hidden;touch-action:none;background:#dfe3e6;cursor:grab}.mapS[data-l=dark] .mapV{background:#1b1d22}.mapS[data-l=sat] .mapV{background:#22262b}
@@ -311,7 +315,8 @@ body.lvOn .tiles>.rcT{display:none!important}body.lvOn .tiles>.devT{order:17!imp
 .vwT{grid-column:1/-1;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:4px 10px 6px!important}.vwT[hidden]{display:none!important}
 .vwTop{display:flex;align-items:baseline;gap:8px}.vwTop small{flex:none}.vwTop b{font-size:clamp(18px,2.8vh,26px)!important;line-height:1;color:var(--ink)}.vwG{flex:1;height:18px;min-width:30px;align-self:center}
 .vwS{display:block;font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vwS em{font-style:normal;color:var(--ink);font-weight:600}
-.chL{flex:1 1 0;min-height:44px;overflow-y:auto;margin:3px 0;font-size:11.5px;line-height:1.25;scrollbar-width:thin}.chL p{margin:0 0 2px;color:var(--ink);overflow-wrap:anywhere}.tile .chL b,.chL b{display:inline;font-size:inherit!important;line-height:inherit;color:var(--pw);font-weight:700;margin-right:3px}.chL .me b{color:var(--g)}.chL .none{color:var(--mute)}
+.chL{flex:1 1 0;min-height:44px;overflow-y:auto;margin:3px 0;font-size:11.5px;line-height:1.25;scrollbar-width:thin}
+.chL{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px);mask-image:linear-gradient(to bottom,transparent 0,#000 16px)}   /* 0.80: older messages fade out at the top instead of being cut through */.chL p{margin:0 0 2px;color:var(--ink);overflow-wrap:anywhere}.tile .chL b,.chL b{display:inline;font-size:inherit!important;line-height:inherit;color:var(--pw);font-weight:700;margin-right:3px}.chL .me b{color:var(--g)}.chL .none{color:var(--mute)}
 .chF{display:flex;gap:4px}.chF input{flex:1;min-width:0;font:inherit;font-size:12px;padding:3px 7px;border-radius:8px;border:1px solid var(--line,#3a3f4a);background:var(--bg);color:var(--ink)}.chF #chN{flex:0 0 36%}.chF button{flex:none;padding:2px 9px;border-radius:8px;font-size:12px}
 .foot{grid-template-columns:repeat(4,1fr)}#bLive.lv{border-color:var(--r);color:var(--ink)}#bLive i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--r);margin-right:6px;vertical-align:1px;animation:lvp 1.6s infinite}
 @keyframes lvp{50%{opacity:.35}}
@@ -345,6 +350,9 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
 .tile.la.burn .laF:not(:empty){display:block;margin:auto 0 clamp(10px,2.2vh,26px);font-weight:900;font-size:clamp(15px,2.4vh,24px);line-height:1.1;letter-spacing:.03em;color:#ffe2b8;text-align:center;text-shadow:0 2px 4px #000,0 0 12px rgba(0,0,0,.9),0 0 22px rgba(255,90,0,.55);opacity:0}.tile.la.burn .laF.pop{animation:laP 6.5s ease forwards}
 .laF.h1{color:#ffd08a!important;text-transform:uppercase}.laF.h2{color:#fff!important;text-transform:uppercase;letter-spacing:.06em}
 @keyframes laP{0%{opacity:0;transform:scale(.85)}6%{opacity:1;transform:scale(1.06)}10%{transform:scale(1)}76%{opacity:1}100%{opacity:0}}
+[data-ex]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}[data-ex].hold{transition:transform .5s ease,box-shadow .5s ease;transform:scale(.985);box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.exB p{margin:0 0 10px;line-height:1.5}.exB h4{margin:14px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#9aa3b2)}.exB .exF{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:rgba(255,255,255,.05);padding:8px 10px;border-radius:8px}.exS{margin:0;padding-left:18px;font-size:13px;line-height:1.45}.exS li{margin-bottom:4px}.exS a{color:#93c5fd}
+.eta{font-style:normal;font-size:10px!important;opacity:.7;font-weight:500;letter-spacing:.01em}
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
@@ -389,14 +397,14 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
       <div class="efm"><div><b id="kcal">–</b><span>active kcal</span></div><div><b id="fNow" class="fnow">–</b><span id="fNowL">carbs now</span></div></div>
       <div class="efc en x4"><div><i>Carbs</i><em id="fC">–</em></div><div><i>Fat</i><em id="fF">–</em></div><div class="na"><i id="fNaL">Sodium</i><em id="fNa">–</em></div><div class="fl"><i id="fFlL">Fluid</i><em id="fFl">–</em></div></div></div>
     <div class="tile fuT pc" id="fuT" role="button" tabindex="0" aria-label="Fuel: tap for the weigh-in"><small>Fuel</small>
-      <div class="fgrid"><i></i><i class="h">per hour</i><i class="h">total</i><i>Carbs <u>g</u></i><em id="fuG">–</em><strong id="fuGt">–</strong><i>Fluid <u>L</u></i><em id="fuS">–</em><strong id="fuLt">–</strong><i>Sodium <u>mg</u></i><em id="fuR">–</em><strong id="fuL">–</strong></div></div><!-- 0.74 (he asked): rates per hour on the left, matching totals on the right, bold and a little bigger -->
-    <div class="tile envT pc" id="envT"><small>Environment</small><b id="envV">–</b><span id="envD">Pair the sensor in Bluetooth</span>
-      <div class="envC"><div class="envAx" id="envAx"></div><svg class="envL" id="envL" preserveAspectRatio="none" viewBox="0 0 100 42"></svg></div><div class="envT2" id="envT2" hidden><i>35 min</i><i>now</i></div></div>
+      <div class="fgrid"><i></i><i class="h">per hour</i><i class="h">total</i><i>Carbs burned <u>g</u></i><em id="fuG">–</em><strong id="fuGt">–</strong><i>Sweat <u>L</u></i><em id="fuS">–</em><strong id="fuLt">–</strong><i>Sodium lost <u>mg</u></i><em id="fuR">–</em><strong id="fuL">–</strong></div></div><!-- 0.74 (he asked): rates per hour on the left, matching totals on the right, bold and a little bigger -->
+    <div class="tile envT pc" id="envT"><small>Room</small><b id="envV">–</b><span id="envD">Pair the sensor in Bluetooth</span>
+      <div class="envR"><div class="envCol"><div class="envC"><div class="envAx" id="envAx"></div><svg class="envL" id="envL" preserveAspectRatio="none" viewBox="0 0 100 42"></svg></div><div class="envT2" id="envT2" hidden><i>35 min</i><i>now</i></div></div><div class="envO" id="envO" title="Outside, from Open-Meteo for your ZIP code (Settings)"></div></div></div>
     <div class="tile sm cadT" id="cadT"><small id="cadL">Cadence</small><b id="cad">–</b><span id="cadd">rpm</span></div>
     <div class="tile sm voT"><small>VO2 cost</small><b id="vo">–</b><span id="vod">ml/kg/min</span></div>
-    <div class="tile sm carbT" id="carbT"><small>Fuel</small><b id="cbH">–</b><span id="cbT">g/h now</span></div>
+    <div class="tile sm carbT" id="carbT"><small>Fuel</small><b id="cbH">–</b><span id="cbT">g/h burned</span></div>
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
-    <div class="tile sm estT pc"><small>LT1 est.</small><b id="e1v">–</b><span id="e1d">this ride</span></div><div class="tile sm estT pc"><small>LT2 est.</small><b id="e2v">–</b><span id="e2d">this ride</span></div><!-- 0.73 (he asked): LT1 and LT2 from this ride, as in the Summary -->
+    <div class="tile sm estT pc"><small>LT1 est.</small><b id="e1v">–</b><span id="e1d">this ride</span></div><div class="tile sm estT lt2T"><small>LT2 est.</small><b id="e2v">–</b><span id="e2d">this ride</span></div><!-- 0.73 (he asked): LT1 and LT2 from this ride, as in the Summary -->
     <div class="tile rcT pc" id="rcT"><small>Recovery</small><div class="rcTop"><b id="rcH">–</b><span id="rcBy">to next training day</span></div>
       <div class="rgrid r3" hidden><em id="rcC"></em><em id="rcF"></em><em id="rcN"></em></div><div class="rgrid r2" hidden><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
     <div class="tile devT pc" id="devT"><small>Devices</small><div class="devL" id="devL"></div></div><!-- 0.78 (he asked): every connected device by exact model -->
@@ -418,15 +426,14 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <button id="bSet">Settings</button>
     <button id="bAbout">About</button>
     <button id="bLive">Live</button>
-    <span class="dgrp"><button id="bDemo">Demo ride</button><button id="bDStop" aria-label="Stop the demo" title="Stop the demo" hidden><i></i></button></span><button id="bDFire" title="A demo ride that sets the alpha 1 card on fire">Fire demo</button>
-    <button id="bDSpd" style="display:none">Demo speed 30×</button>
+    <span class="dgrp" role="group" aria-label="Demo ride"><!-- 0.80 (he asked): one demo control, no menus: start/stop | speed | fire --><button id="bDemo" class="dg1">Demo ride</button><button id="bDSpd" class="dg2" title="Demo speed: tap for the next speed">30×</button><button id="bDFire" class="dg3" aria-pressed="false" title="Fire: the demo's alpha 1 drops under 0.54 so the card catches fire">🔥</button><button id="bDStop" hidden></button></span>
     <button id="bMorn" style="display:none">Morning check</button>
     <button id="bDemo2" style="display:none">Demo 2: push lines</button>
     <button id="bD2Gap" style="display:none">Demo 2: 2 s apart</button>
   </div>
 </div>
 
-<div class="mapS" id="mapS" aria-hidden="true"><div class="mapH" id="mapH"><button type="button" id="mapBack" aria-label="Back to stats">‹</button><b>Map</b><span id="mapInfo"></span><span class="mapL" id="mapL"><button type="button" data-l="topo">Topo</button><button type="button" data-l="dark">Dark</button><button type="button" data-l="sat">Satellite</button></span></div>
+<div class="mapS" id="mapS" aria-hidden="true"><div class="mapH" id="mapH"><button type="button" id="mapBack" aria-label="Back to stats">‹</button><b>Map</b><span id="mapInfo"></span><span class="mapL" id="mapL"><button type="button" data-l="topo">Topo</button><button type="button" data-l="dark">Dark</button><button type="button" data-l="sat">Satellite</button></span><span class="mapR" id="mapR"><span class="devS" id="mapDev"></span><span class="sigS" id="mapSig"></span><span class="mapNet" id="mapNet"></span><b class="mapClk" id="mapClk"></b></span></div>
   <div class="mapV" id="mapV"><div class="mapT" id="mapT"></div><svg class="mapG" id="mapG"></svg><div class="mapK" id="mapK"></div><div class="mapE" id="mapE" hidden>No route yet. The map is for hikes, runs and outdoor rides: in Hike mode the phone's GPS draws your route here as you go. Opened files with GPS show their route too.</div>
     <div class="mapZ"><button type="button" id="mapFol" aria-label="Follow me" title="Follow me"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button type="button" id="mapFit" aria-label="Whole route" title="Whole route"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" id="mapZp" aria-label="Zoom in">+</button><button type="button" id="mapZm" aria-label="Zoom out">−</button></div>
     <small class="mapC" id="mapC"></small></div></div>
@@ -466,7 +473,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Sound</h3>
-  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sFire">Alpha 1 fire<select id="sFire"><option value="1">On</option><option value="0">Off</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sPv">Push voice<select id="sPv"><option value="s">Drill sergeant</option><option value="c">Aerobics coach</option><option value="mix">Random each ride</option></select></label></div>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sZip">ZIP code, for outside weather and air<span><input id="sZip" inputmode="numeric" maxlength="5" placeholder="5 digits" autocomplete="postal-code"></span></label><label for="sFire">Alpha 1 fire<select id="sFire"><option value="1">On</option><option value="0">Off</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sPv">Push voice<select id="sPv"><option value="s">Drill sergeant</option><option value="c">Aerobics coach</option><option value="mix">Random each ride</option></select></label></div>
   <p class="small">Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
 </dialog>
 
@@ -576,21 +583,35 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <dt>Ride or Hike</dt><dd>Pick what you're doing before you start. On a hike the phone's GPS gives pace per mile, grade-adjusted pace (the flat pace that costs the same), distance, grade and climb. The hike has its own heart-rate limit and LT1 in Settings (the same as the bike to start). Effort comes from the Lab's own walking model and is turned into bike-equivalent watts, so load, EF, VO2 cost and the chart work just as on the bike. Pace @ LT1 is your grade-adjusted pace while green. Keep this screen on: Chrome pauses GPS when the screen goes off.</dd>
     <dt>Drop-out alarm</dt><dd>If the strap goes quiet for 6 seconds, or the Kickr for 20 seconds or the GPS for 15, the frame flashes, you hear low beeps and a voice says what was lost, so you can fix it before much data is missed. When it comes back you hear that too. Every drop-out is logged in the saved data.</dd>
     <dt>Alpha 1 colour</dt><dd>The alpha 1 card is your DFA alpha 1 light, like a stoplight: border, tint and number in the zone colour. Green: alpha 1 0.62 and up, under LT1. Yellow: 0.61 to 0.55, near LT1. Red: 0.54 and under, past LT1 (your own line, from your rides; the textbook one is 0.70–0.75). The LT2 alarm stays under 0.50. Both points can be changed in Settings. After the warm-up a change that holds 15 seconds is announced: one high beep for green, two for yellow, three low for red, then a voice.</dd>
-    \1Load starts as TSS from your power and FTP (an hour at FTP is 100), then each second is weighted by alpha 1: 0.6× at 1.0 and above, rising to 1.0× at 0.75, 1.0–1.25× in yellow, a jump to 1.5× in red, and 0.5× more for every mmol of estimated lactate beyond that, up to 3×. \2 is the multiplier right now. Without beat data the load uses intensity alone. Recovery (the hours after it) is worked out the way the Drift Lab does it, from heart rate, not alpha 1: heart-rate load (TRIMP, with your rest and max heart rate) × 0.12 hours, plus 3% for each point of CLI drift over 3% (up to +30%), and adjusted by this morning's check against your week (5% a beat). It counts this ride only; the Lab adds earlier days.</dd>
+    <dt>Load</dt><dd>Load starts as TSS from your power and FTP (an hour at FTP is 100), then each second is weighted by alpha 1: 0.6× at 1.0 and above, rising to 1.0× at 0.75, 1.0–1.25× in yellow, a jump to 1.5× in red, and 0.5× more for every mmol of estimated lactate beyond that, up to 3×. The × after the load at the top is the average weight over the last 5 minutes. Without beat data the load uses intensity alone. Recovery (the hours after it) starts from heart-rate load (TRIMP, with your rest and max heart rate), each second weighted by its alpha 1 weight (the same as Load), × 0.12 hours, plus 3% for each point of CLI drift over 1.5% (up to +30%), and adjusted by this morning's check against your week (5% a beat). It counts this ride only; the Lab adds earlier days.</dd>
     <dt>Power</dt><dd>3-second power large; average for the ride, 10 and 30 seconds underneath.</dd>
     <dt>Heart rate</dt><dd>Beats against your limit, the ride average, and signal. Signal counts artifacts, beats the strap missed, doubled or mistimed: now (last minute) and for the whole ride, as the share of clean beats. 100% is perfect, over 99% good, 95 to 99% fair; under 95% switches the lactate estimate off and you hear a warning.</dd>
     <dt>Breathing</dt><dd>Breaths a minute, read from the tiny rise and fall of your heart rate with each breath (median of the last 90 seconds). Needs a clean signal; shows – until it has a minute of beats.</dd>
-    <dt>Alpha 1 · lactate</dt><dd>DFA alpha 1 from the last 2 minutes of beats, averaged over 3 minutes: the big number. Near 1.0 or above is easy; it falls as you work harder. The estimated lactate in brackets follows from it: 1.25 and up = 0.7 mmol, 1.0 = 1.2, your LT1 line (red from 0.54) = 2.1, 0.5 = 4.0. Good to about ±1 mmol.</dd>
-    \1orange and red\2orange and red is the extra recovery that time has cost you, compared with riding the same watts at the top of green (1.0×).</dd>
+    <dt>Alpha 1 · lactate</dt><dd>DFA alpha 1 from the last 2 minutes of beats, averaged over 3 minutes: the big number. Near 1.0 or above is easy; it falls as you work harder. From an hour after the warm-up, the zones and lactate add 0.04 to alpha 1 per hour (at most 0.08), because alpha 1 drifts down on long steady rides. The estimated lactate in brackets follows from it: 1.25 and up = 0.7 mmol, 1.0 = 1.2, your LT1 line (red from 0.54) = 2.1, 0.40 = 4.0; over 4 shows "> 4", and it changes at most 1.2 mmol a minute. Good to about ±1 mmol, less in red.</dd>
+    <dt>Zone time</dt><dd>Minutes in green, orange and red. The × by each colour is that time's average load weight.<!-- 0.80: + figures removed --></dd>
     <dt>Watts @ LT1</dt><dd>Average power after the warm-up while alpha 1 stayed out of red (under LT1: green or yellow). If it climbs ride to ride, you are getting fitter.</dd>
     <dt>EF</dt><dd>Watts per heartbeat. Drift compares the two halves after the warm-up, from 10 minutes in.</dd>
     <dt>VO2 cost</dt><dd>Oxygen your 30-second power costs, from watts and weight: the same formula the Lab uses.</dd>
     <dt>Chart</dt><dd>Power, heart rate and alpha 1 share one line: your average power, your heart-rate limit and LT1 (alpha 1 0.545, where red starts). Alpha 1 is drawn upside down, so harder is higher and the shading shows time past LT1. Slide it to look back: the numbers show the moment at the right edge, and the clock turns grey. Tap anywhere on the chart to see that exact moment (a dotted line marks it). Tap Live to return.</dd>
     <dt>Fuel</dt><dd>The countdown by the clock beeps and says "Fuel" every 10 minutes (change it in Settings).</dd>
   </dl>
+  <h3>Upcoming / to do</h3>
+  <p class="upN">Everything not finished yet, so nothing gets forgotten.</p>
+  <ul class="log up">
+    <li><b>Waiting for you</b> The research report (21 Dec), items 1 to 19, each yes or no: extra sleep tonight from a ride (Recovery card); plasma volume during the ride (Fuel card) and tomorrow (Recovery card); LT2 alarm moved further from red; a 5-minute step test with lactate strips to pin LT1 and LT2; its own colours for alpha 1 drift; weigh-in maths (food, urine, breathing loss); one load model on the top line; recovery hours checked against your mornings; one efficiency number for energy and VO2; small label fixes; confirm max heart rate 191 and your weight; morning heart rate and sleep in recovery.</li>
+    <li><b>Waiting for you</b> Morning heart rate and sleep in recovery: five questions to answer (use the Morning check or the Lab's number; type hours slept; learn your normal or set it; what a low reading does; a salty-dinner tick).</li>
+    <li><b>Waiting for you</b> Watch live and chat need your Firebase project (its web key and database address). Then: build them in, and test viewers, the viewer count, chat, privacy and replay with a real second phone (so far tested only against a stand-in; the demo shows how the chat card looks).</li>
+    <li><b>Chat</b> Chat shown over the saved video or stream (shelved idea).</li>
+    <li><b>Next</b> Check the phone version opens with no errors on the phone itself after each update.</li>
+    <li><b>Later</b> A spot for resting heart rate.</li>
+    <li><b>Later</b> Remove the unused "Fans on you" setting (ask first).</li>
+    <li><b>Later</b> A mini map and route stats.</li>
+    <li><b>Later</b> Test the Android app wrapper; it's also the only way to show real 4G/5G and signal strength on the map.</li>
+    <li><b>Ideas, not decided</b> O2 pulse, breathing thresholds, FatMax, heart-rate recovery after efforts, W′ balance, heart-rate kinetics, an alpha 1 vs watts plot, a zone table.</li>
+  </ul>
   <h3>Change log</h3>
   <ol class="log" reversed>
-    <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.80</b> The map's top line shows the same devices, Bluetooth signal and clock as the main screen, plus the phone's connection: Cell or Wi-Fi with bars for how good it is (a web page can't tell 4G from 5G or read the signal in dBm, so the bars are the measured speed and delay). The Environment card is now called Room, and shows the outside temperature, humidity and air quality (US AQI, coloured green to purple) to the right of the room's, for the ZIP code you put in Settings (free weather and air data from Open-Meteo, every 15 minutes). The change log's 0.26 entry is back in order, and an Upcoming / to do list sits above the change log. A saved .fit file now keeps everything for playback and videos: room temperature and humidity, outside temperature, humidity and AQI, the ride log, the voice going into red, live chat and viewer counts, device names and batteries, and your settings. An opened ride plays back with the settings it was ridden with, without changing your settings for the next ride. Hold any card (tap and hold on the phone, click and hold on the PC) for what it means: a short summary, how it is worked out, why that way, and sources. A demo ride shows the Viewers and chat card with made-up viewers and messages, so you can see how it looks (nothing is sent). LT2 est. is on the phone too. Formula change: alpha 1 falls slowly over a long steady ride even when heart rate stays flat, so the zones, lactate estimate, red time, LT2 alarm, fire and LT1 estimate now add 0.04 to alpha 1 for each hour after the warm-up (at most 0.08); the big alpha 1 number still shows the raw value. This replaces the old LT1 tiredness credit (2.5% an hour after the first hour). Formula change: the lactate estimate is calmer in red: 4.0 mmol now sits at alpha 1 0.40 (was 0.50), anything over 4 shows "> 4" (it used to climb to 6.0), and it moves at most 0.1 mmol per 5-second update (1.2 mmol a minute). Hold the alpha 1 card for the formulas. Formula change: VO2max est. is one blended number (the Lab model and the heart-rate way averaged) instead of jumping from one to the other when LT1 is found; the Lab model now uses heart rate at FTP 169 (was 163, from your rides) and your max and resting heart rate from Settings. LT1, LT2 and VO2max est. say in small print how long until they have a value (LT1 and LT2: warm-up + 20 min; VO2max: warm-up + 6 min of steady riding). Zone time no longer shows the +min / +h figures by orange and red (they used a different scale from the Recovery hours). Formula change: Recovery now follows alpha 1: each second's heart-rate load is weighted by the same alpha 1 weight as Load (0.6× very easy up to 1.0× at the top of green, 1.0–1.25× orange, 1.5× and up in red, at most 3×), so easy green riding costs less recovery and red costs more. Fire: on the chart only the parts of the lines above the LT1 bar burn, as thinner separate flames instead of one block, and when a ride finishes the fire burns down by itself. Fuel card relabelled so it reads as what you burn and lose, not a plan: Carbs burned, Sweat, Sodium lost (hold the card for the formulas); the phone's small Fuel card now uses the same warm-room adjustment as the big one. Formula change: CLI drift uses one scale everywhere: green up to 1.5%, orange to 2.5%, red over 2.5%; recovery adds time from 1.5% and carbs react over 2.5%; the chart marks 1.5% and 2.5%. Fixes: Zone time stops counting while alpha 1 has no clean signal (it used to keep adding the last colour), and the AQI colour matches the rounded number shown. One demo control instead of several buttons: the left part starts and stops the demo ride, the middle sets the speed (tap for the next), and the flame turns the fire on or off, even while it runs. The line under alpha 1 on the phone uses your last 30 seconds of watts and the same alpha 1 as the card, so it no longer says "at 250 W" while you ride 225. On the phone, Open file no longer wraps onto two lines. The × after Load at the top is now the average weight over the last 5 minutes, so it no longer jumps second to second. Opening a saved FIT file now keeps the pauses as pauses (before, a pause came back as minutes of zeros, so ride time and averages were off), and every heartbeat comes back at its own time, so alpha 1 matches the ride. LT1 and LT2 show 10 minutes after the warm-up (was 20) and then refresh every 10 minutes, always from all the riding since the warm-up; the warm-up itself is never used. A break (pause) restarts the LT1, LT2 and VO2max measurement: nothing is counted across it, and counting starts again 2 minutes after you ride on, once heart rate and alpha 1 settle. Chart: the power scale now has room for the ride's hard parts (the white line is still LT1, and anything still above the top gets a small tick at the top edge), missing power, heart rate, alpha 1 and breathing show as gaps instead of lines along the bottom, and breathing ignores readings with no clear rhythm and sudden jumps of more than 5 a minute that heart rate and power don't back up (unless they last 2 minutes). Recovery also reads your morning HRV: a lower RMSSD than your last 7 mornings adds time, a higher one takes a little off.</li>
     <li><b>0.79</b> On wide screens the LT1 line's numbers (power, heart rate, lactate, breathing) now sit just above their own entries in the chart's legend, instead of a separate row that repeated the colours. The Recovery card no longer shows Refuel, first hour. Devices moved from their card to the top line, next to Signal: each one's model, a green dot when connected, and battery; the other cards in the second row got the room. On wide screens the power card's bottom line shows the ride's average cadence on the left and VI to its right. The Recovery card is just the hours and when you're ready (Efficient and Off target are gone), and the room sensor shows no battery. The CLI card's halves show just the CLI number, without the heart rate ÷ W/kg sum. No more messages in place of the app name at the top left (like Fuel · eat and drink, or Over LT1): it always says Drift Lab Live. New: the alpha 1 card catches fire. After 5 minutes in a row under 0.54 it lights small and keeps growing; after it has burned 2 minutes it starts to spread to whatever touches it (the cards around it, the device names, the chart), slowly at first, then faster, each step away burning a little less. The end of the chart's lactate line burns too when it sits above the LT1 bar, and the other lines catch from it. Orange lets it die down, green puts it out. While it burns, a saying pops up every 90 seconds and fades after about 5. Turn it on or off with the tiny flame at the bottom right of the card, or in Settings. The fire shows in saved videos. A new Fire demo button plays a ride that sets the card on fire.</li>
     <li><b>0.78</b> Watch live: tap Live, then Go live, and send the link. Anyone with it watches your ride as it happens in any browser, sees how many are watching, and can chat with you; when you finish, the link replays the ride. You choose what viewers see (heart rate, alpha 1, power, location) and can stop it or make a new link any time. While you are live, a Viewers card with the chat takes the Recovery card's place. A Devices card shows each connected sensor by its exact model, with battery. The LT1 line numbers moved from their card onto the chart, just above the legend. Sweat (Fuel card): now 750 mL to 1.3 L an hour by intensity, from your power against LT1 and your alpha 1, nudged a little by the room and heart-rate drift. Fans no longer lower it. A weigh-in still tunes it to you. On wide screens the alpha 1 card shows the estimated lactate (mmol) next to alpha 1, and its title is just Alpha 1 so it fits.</li>
     <li><b>0.77</b> A map screen to the right of the stats: swipe left (or tap Map) to see your route and where you are now, on OpenStreetMap, updated once a second, in Topo, Dark or Satellite, with your route coloured by alpha 1 zone. It is for hikes, runs and outdoor rides (GPS in Hike mode, or an opened file with GPS). Drag to look around, +/− to zoom, Follow keeps you centred, Whole route fits it all. Swipe right on its top bar (or ‹ Stats) to go back. Save video is now sharper: full HD (1920×1080) at a much higher quality, so the numbers stay crisp.</li>
@@ -644,6 +665,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <li><b>0.29</b> Ride summary: LT1 is only estimated when the ride reached the LT1 line; an all-green ride now says LT1 is above the watts you rode instead of guessing (it said 277 W on a 200 W easy hour).</li>
     <li><b>0.28</b> Alpha 1 check tile removed (it only measured part of the warm-up); Durability gets the full row. The ride summary adds the Lab's estimates from the ride: LT1, LT2 (FTP), VO2max and FatMax.</li>
     <li><b>0.27</b> Everything from the redesign preview, in this look: a Durability tile (alpha 1, heart rate and watts, first 30 min after the warm-up against the last 30) and an Alpha 1 check tile (alpha 1 at your check power, ride after ride; set it in Settings). Ride summary at Finish with a verdict, what the ride did for you, energy, recovery and a Save summary button; the demo opens it at the end. Morning check (rMSSD, resting heart rate, alpha 1, breathing) from the footer.</li>
+    <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
     <li><b>0.25</b> Voice fixed on Android (it could beep without talking). Cues now: Green, steady / Orange, hold steady / Red, ease off 10 watts / Fuel. Test voice button in Settings.</li>
     <li><b>0.24</b> The fuel reminder just says Fuel, no grams.</li>
     <li><b>0.23</b> LT1 line moved to alpha 1 0.70 (where red starts), from your own rides: 0.70 = 2.1 mmol. Orange now reads near LT1. Watts @ LT1 counts green and orange.</li>
@@ -672,6 +694,10 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
   </ol>
   <p class="small">Drift WKG Lab · 14 Dec 2026</p>
 </dialog>
+<dialog class="sheet" id="dEx" aria-labelledby="dExH"><!-- 0.80 (he asked): hold any card (tap and hold on the phone, click and hold on the PC) for what it means and where the numbers come from -->
+  <header><h2 id="dExH">About this card</h2><button class="x" data-close aria-label="Close">✕</button></header>
+  <div id="exBody" class="exB"></div>
+</dialog>
 
 <script>
 {
@@ -692,7 +718,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.79', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.80', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -792,7 +818,7 @@ function artCount() {   // running tally over the whole ride: each recorded beat
 // breathing from the beat-to-beat rhythm (the heart speeds up as you breathe in): beats cleaned as for alpha 1, resampled at 4 Hz,
 // detrended, Hann-windowed; the strongest rhythm between 20 and 45 breaths a minute wins. Checked against the Forerunner on 6, 9 and
 // 13 Dec: ride averages within 0.4 a minute, single minutes typically within 2.
-function breathRate(rr) {
+function breathRate(rr, qc) {
   if (rr.length < 60) return null;
   const k = []; for (let i = 0; i < rr.length; i++) { const w = rr.slice(Math.max(0, i - 5), i + 6).sort((a, b) => a - b), m = med(w); if (Math.abs(rr[i] - m) <= 0.2 * m && rr[i] > 250 && rr[i] < 2200) k.push(i); }
   if (k.length < 0.9 * rr.length) return null;
@@ -801,9 +827,24 @@ function breathRate(rr) {
   let j = 0; const y = g.map(x => { while (j < tt.length - 2 && tt[j + 1] < x) j++; const f = (x - tt[j]) / (tt[j + 1] - tt[j]); return vv[j] + f * (vv[j + 1] - vv[j]); });
   const N = y.length, gm = g.reduce((a, b) => a + b, 0) / N, ym = y.reduce((a, b) => a + b, 0) / N; let sxy = 0, sxx = 0; for (let i = 0; i < N; i++) { sxy += (g[i] - gm) * (y[i] - ym); sxx += (g[i] - gm) ** 2; }
   const sl = sxy / sxx; for (let i = 0; i < N; i++) y[i] = (y[i] - ym - sl * (g[i] - gm)) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)));
-  let best = 0, bf = 0; for (let f = 1 / 3; f < 0.75; f += 0.005) { let re = 0, im = 0; for (let i = 0; i < N; i++) { const a = 2 * Math.PI * f * g[i]; re += y[i] * Math.cos(a); im -= y[i] * Math.sin(a); } const P = re * re + im * im; if (P > best) { best = P; bf = f; } }
+  let best = 0, bf = 0; const PS = []; for (let f = 1 / 3; f < 0.75; f += 0.005) { let re = 0, im = 0; for (let i = 0; i < N; i++) { const a = 2 * Math.PI * f * g[i]; re += y[i] * Math.cos(a); im -= y[i] * Math.sin(a); } const P = re * re + im * im; PS.push(P); if (P > best) { best = P; bf = f; } }
+  if (qc && best < 3 * med(PS)) return null;   /* 0.80: no clear peak (under 3x the band's median power): a sigh, a harmonic or noise, so no reading */
   return bf * 60;
 }
+/* 0.80: a breathing reading more than 5 a minute off the median of the last 3 min is held back unless heart rate (4 bpm) or power (8%) moved
+   the same way, or it keeps coming for 2 min. On the 18 Dec ride this took the 38-44/min jumps at a steady 246 W out (median unchanged, 32.6 -> 32.3). */
+function brKeep(r, t, b) {
+  const A = (r.brRaw || []).filter(q => q[0] > t - 180).map(q => q[1]); if (A.length < 3) { r.brPend = null; return true; }
+  const d = b - med(A); if (Math.abs(d) <= 5) { r.brPend = null; return true; }
+  const avg = (a, s, e) => { let n = 0, x = 0; for (let i = Math.max(0, s); i < Math.min(a.length, e); i++) if (a[i] > 0) { x += a[i]; n++; } return n ? x / n : null; };
+  const h1 = avg(r.h || [], t - 30, t), h0 = avg(r.h || [], t - 180, t - 60), p1 = avg(r.p || [], t - 30, t), p0 = avg(r.p || [], t - 180, t - 60);
+  const up = (h1 != null && h0 != null && h1 - h0 >= 4) || (p1 != null && p0 != null && p1 - p0 >= 0.08 * p0), dn = (h1 != null && h0 != null && h0 - h1 >= 4) || (p1 != null && p0 != null && p0 - p1 >= 0.08 * p0);
+  if (d > 0 ? up : dn) { r.brPend = null; return true; }
+  const P = r.brPend; if (!P || P.s !== Math.sign(d)) { r.brPend = { s: Math.sign(d), t0: t }; return false; }
+  return t - P.t0 >= 120;
+}
+function brAdd(r, t, b) { r.brRaw = r.brRaw || []; r.br = r.br || []; if (b != null && brKeep(r, t, b)) r.brRaw.push([t, +b.toFixed(1)]);
+  const w = r.brRaw.filter(q => q[0] > t - 90).map(q => q[1]).sort((x, y) => x - y); if (b != null && w.length) r.br.push([t, +med(w).toFixed(1)]); }
 function alpha1(rr) {
   if (rr.length < 60) return null;
   const k = [], n = rr.length;
@@ -842,7 +883,10 @@ const CK_KEY = 'driftLiveChecks';
 function checkList() { try { return JSON.parse(localStorage.getItem(CK_KEY) || '[]'); } catch (e) { return []; } }
 function keepCheck(r) { const c = checkA(r); if (!c || !c.ok || c.a == null || !r.start) return; const L = checkList().filter(x => x.start !== r.start); L.push({ start: r.start, a: +c.a.toFixed(3), p: Math.round(c.p), h: c.h ? Math.round(c.h) : null, mode: r.mode || 'ride' }); L.sort((x, y) => x.start - y.start); try { localStorage.setItem(CK_KEY, JSON.stringify(L.slice(-120))); } catch (e) {} }
 const AWIN = 180;   // rolling mean for the big alpha 1 number, its lactate, the chart line and the cues: 3 min (0.55 tried 5 min; 0.56 back to 3, he asked)
-const estLac = a => { const L = S.lt1, R = AR(); return a >= 1 ? Math.max(0.7, 1.2 - (a - 1) * 2) : a >= R ? 1.2 + (1 - a) / (1 - R) * (L - 1.2) : Math.min(6, L + (R - a) / Math.max(0.05, R - 0.5) * (4 - L)); };   // 0.23 (14 Dec 2026, he asked): LT1 is where red starts, alpha 1 0.70 = 2.1 mmol; 1.0 = 1.2, 0.5 = 4.0; 0.53 (15 Dec): above 1.0 it keeps falling to 0.7 mmol at 1.25, he asked (0.6 first, then 0.7)
+const estLac = a => { const L = S.lt1, R = AR(); return a >= 1 ? Math.max(0.7, 1.2 - (a - 1) * 2) : a >= R ? 1.2 + (1 - a) / (1 - R) * (L - 1.2) : Math.min(5, L + (R - a) / Math.max(0.05, R - 0.40) * (4 - L)); };
+/* 0.80 (he asked, 21 Dec, from the number audit): the red part of the scale is calmer: 4.0 mmol at alpha 1 0.40 (was 0.50), over 4 shows "> 4" (was up to 6.0),
+   and the estimate moves at most 0.1 mmol per 5-s update (1.2 mmol a minute), so it no longer swings 1.8 ↔ 5.2 in a few minutes at the same watts */
+const lacTxt = v => v > 4 ? '> 4' : v.toFixed(1), LAC_STEP = 0.1, lacStep = (A, t, v) => { const q = A.length ? A[A.length - 1] : null; return q && t - q[0] <= 10 ? +(q[1] + Math.max(-LAC_STEP, Math.min(LAC_STEP, v - q[1]))).toFixed(2) : v; };   // 0.23 (14 Dec 2026, he asked): LT1 is where red starts, alpha 1 0.70 = 2.1 mmol; 1.0 = 1.2, 0.5 = 4.0; 0.53 (15 Dec): above 1.0 it keeps falling to 0.7 mmol at 1.25, he asked (0.6 first, then 0.7)
 
 // ---- Bluetooth
 const BT = navigator.bluetooth;
@@ -918,18 +962,18 @@ function tick() {
   while (ride.t < target) { if (onFoot) footSample(gOk ? gps.spd : null, gOk ? gps.fix : null); else { ride.p.push(Math.round(pAvg)); ride.c.push(fresh(live.pwAt, live.cad)); } ride.h.push(fresh(live.hrAt, live.hr)); ride.t++; if (ride.t % 5 === 0) fives = true; if (+S.fuel > 0 && ride.t % (S.fuel * 60) === 0) fuelCue(); }
   if (fives && ride.t % 10 === 0) {   // breathing every 10 s: 60 s of beats, then the median of the last 90 s of estimates
     let b = null;
-    if (demo) { const m = ride.t / 60; let q0 = null; for (const q of DEMO.br || []) if (!q0 || Math.abs(q[0] - m) < Math.abs(q0[0] - m)) q0 = q; b = q0 && Math.abs(q0[0] - m) < 1 ? q0[1] : null; }
-    else b = breathRate(live.rr.filter(q => q[0] >= now - 60000).map(q => q[1]));
-    ride.brRaw = ride.brRaw || []; ride.br = ride.br || [];
-    if (b != null) { ride.brRaw.push([ride.t, +b.toFixed(1)]); const w = ride.brRaw.filter(q => q[0] > ride.t - 90).map(q => q[1]).sort((x, y) => x - y); ride.br.push([ride.t, +med(w).toFixed(1)]); }
+    if (demo) { const m = ride.t / 60; let q0 = null; for (const q of DEMO.br || []) if (!q0 || Math.abs(q[0] - m) < Math.abs(q0[0] - m)) q0 = q; b = q0 && Math.abs(q0[0] - m) < 1 && m >= DEMO.br[0][0] - 0.05 ? q0[1] : null; }   /* 0.80: nothing before the recording's first reading */
+    else b = breathRate(live.rr.filter(q => q[0] >= now - 60000).map(q => q[1]), true);
+    brAdd(ride, ride.t, b);
   }
   if (fives) {
+    if (demo) demoChat();
     let a = null;
-    if (demo) { const m = ride.t / 60; let b = null; for (const q of DEMO.alpha) if (!b || Math.abs(q[0] - m) < Math.abs(b[0] - m)) b = q; a = b && Math.abs(b[0] - m) < 1.5 ? b[1] : null;
-      if (demo.fire) a = (m < 3 ? 0.85 : m < 36 ? 0.46 : m < 41 ? 0.58 : 0.82) + (Math.random() - 0.5) * 0.04;   /* the fire demo (he asked): 33 min under 0.54, then orange, then green */
+    if (demo) { const m = ride.t / 60; let b = null; for (const q of DEMO.alpha) if (!b || Math.abs(q[0] - m) < Math.abs(b[0] - m)) b = q; a = b && Math.abs(b[0] - m) < 1.5 && m >= DEMO.alpha[0][0] - 0.05 ? b[1] : null;
+      if (demo.fire) { const mf = m - (demo.f0 || 0); a = (mf < 3 ? 0.85 : mf < 36 ? 0.46 : mf < 41 ? 0.58 : 0.82) + (Math.random() - 0.5) * 0.04; }   /* the fire demo (he asked): 33 min under 0.54, then orange, then green */
       /* 0.66 (he asked): the demo shows the ride's real signal, recorded every 10 s */ if (DEMO.art) { let q0 = null; for (const q of DEMO.art) if (!q0 || Math.abs(q[0] - m) < Math.abs(q0[0] - m)) q0 = q; if (q0 && Math.abs(q0[0] - m) < 0.25) ride.art.push([ride.t, q0[1], q0[2], q0[3]]); } }
     else { const cut = now - 120000; const w = live.rr.filter(q => q[0] >= cut).map(q => q[1]); a = alpha1(w); const ar = live.hr && now - live.hrAt < 4000 ? artRate(live.rr.filter(q => q[0] >= now - 60000).map(q => q[1])) : null; artCount(); ride.art.push([ride.t, ar == null ? (live.hr && now - live.hrAt < 4000 ? -1 : null) : +ar.toFixed(4), ride.artBad, ride.artI]); sigCheck(ar); }
-    if (a != null) { ride.alpha.push([ride.t, +a.toFixed(3)]); const mOf = w => { const V = ride.alpha.filter(q => q[0] > ride.t - w).map(q => q[1]); return V.reduce((x, y) => x + y, 0) / V.length; }, am = mOf(AWIN);   /* alpha 1, 3-minute rolling mean (AWIN); lactate follows from it */ ride.lac.push([ride.t, estLac(am), +am.toFixed(3)]); cueCheck(am, mOf(180)); }
+    if (a != null) { ride.alpha.push([ride.t, +a.toFixed(3)]); const mOf = w => { const V = ride.alpha.filter(q => q[0] > ride.t - w).map(q => q[1]); return V.reduce((x, y) => x + y, 0) / V.length; }, am = mOf(AWIN), ad = aTime(ride.t);   /* alpha 1, 3-minute rolling mean (AWIN); lactate follows from it (with the time allowance) */ ride.lac.push([ride.t, lacStep(ride.lac, ride.t, estLac(am + ad)), +(am + ad).toFixed(3), +am.toFixed(3)]); cueCheck(am + ad, mOf(180) + ad); }
   }
   watchdog(now); render();
   if (now - (ride.savedAt || 0) > 10000) save();
@@ -972,7 +1016,7 @@ function carryAt(ts) { let debt = 0, clock = null; for (const q of recList().fil
 function recCard(r, t, hrs) { if (!$('rcT')) return; const kg = +S.kg || 73.5, sw = r._sw, zc = r._zc || { g: 0, y: 0, r: 0 };
   const hm = s => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h' : m + ' min'; };
   $('rcH').textContent = t < 300 ? '–' : '~' + Math.round(hrs) + ' h';
-  { const at = new Date((r.start || (Date.now() - t * 1000)) + t * 1000 + Math.round(hrs) * 3600e3);   /* 0.74 (he asked): ready-by time, weekday and US date */
+  { const sg = (r.segs || []).filter(q => q[1] <= t).pop(), endC = sg ? sg[0] + (t - sg[1]) * 1000 : (r.start || (Date.now() - t * 1000)) + t * 1000, at = new Date(endC + Math.round(hrs) * 3600e3);   /* 0.80: the clock time the ride reached t, pauses included */   /* 0.74 (he asked): ready-by time, weekday and US date */
     $('rcBy').innerHTML = t < 300 ? 'to next training day' : 'ready by <b>' + at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</b><br>' + at.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric', year: 'numeric' }); }
   const c = r._carbG > 0 ? Math.round(Math.max(0.8 * kg, Math.min(1.2 * kg, r._carbG)) / 5) * 5 : 0;
   const lost = sw ? Math.max(0, sw.L - (r.wd > 0 ? r.wd : 0)) : 0;
@@ -981,19 +1025,26 @@ function recCard(r, t, hrs) { if (!$('rcT')) return; const kg = +S.kg || 73.5, s
   $('rcE').textContent = t > 0 ? hm(zc.g) : '–'; $('rcO').textContent = t > 0 ? hm(zc.y + zc.r) : '–'; }
 function recKeep(r, t) { const L = recList().filter(q => Date.now() - q.end < 8 * 864e5); L.push({ end: Date.now(), debt: +recovOf(r, t, true).toFixed(2) }); try { localStorage.setItem(RKEY, JSON.stringify(L)); } catch (e) {} }
 /* 0.69 (he asked): drift colours the Lab's way (engine.js driftTone): within ±0.3% even (grey), up to 2% green (any gain is good), over 2% to 2.5% orange, over 2.5% red */
-function drTone(d) { return Math.abs(d) <= 0.3 ? '' : d <= 2 ? 'g' : d <= 2.5 ? 'y' : 'r'; }
-function recovOf(r, t, own) { const rest = S.rest || 45, mx = S.hmax || 191; let tr = 0;
-  for (let i = 0; i < t; i++) { const h = r.h[i]; if (!(h > 0)) continue; const x = Math.max(0, (h - rest) / (mx - rest)); tr += x * 0.64 * Math.exp(1.92 * x) / 60; }
-  const dr = cliDrift(r, t), fd = 1 + Math.min(0.3, Math.max(0, ((dr == null ? 0 : dr) - 3) * 0.03));
+function drTone(d) { return Math.abs(d) <= 0.3 ? '' : d <= 1.5 ? 'g' : d <= 2.5 ? 'y' : 'r'; }   /* 0.80 (he asked): one drift scale everywhere, stricter than Friel's 5%: green to 1.5%, orange to 2.5%, red over; recovery adds time from 1.5%, carbs react over 2.5% */
+/* 0.80 (he asked, 21 Dec): recovery follows alpha 1: each second's heart-rate load (TRIMP) is weighted by the same alpha 1 weight as Load
+   (0.6× very easy, 1.0× at the top of green, 1.0–1.25× orange, 1.5× and up in red, at most 3×; time allowance included). Seconds without a fresh alpha 1 count 1.0×. */
+function recovOf(r, t, own) { const rest = S.rest || 45, mx = S.hmax || 191, LS = r.lac || []; let tr = 0, j = -1;
+  for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; const h = r.h[i]; if (!(h > 0)) continue; const x = Math.max(0, (h - rest) / (mx - rest)), q = j >= 0 && i - LS[j][0] <= 30 ? LS[j] : null;
+    tr += x * 0.64 * Math.exp(1.92 * x) / 60 * (q && q[2] != null ? mult(q[2]) : 1); }
+  const dr = cliDrift(r, t), fd = 1 + Math.min(0.3, Math.max(0, ((dr == null ? 0 : dr) - 1.5) * 0.03));
   let fm = 1; try { const day = new Date(r.start || Date.now()), ds = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0'), L = mornList().filter(x => x && x.hr > 0).sort((a, b) => a.d < b.d ? -1 : 1), now = L.find(x => x.d === ds), pre = L.filter(x => x.d < ds).slice(-7);
-    if (now && pre.length >= 4) fm = Math.max(0.9, Math.min(1.3, 1 + 0.05 * (now.hr - mean(pre.map(x => x.hr))))); } catch (e) {}
+    if (now && pre.length >= 4) { let fh = 1 + 0.05 * (now.hr - mean(pre.map(x => x.hr))), fv = 1;
+      /* 0.80 (he asked): morning HRV too. ln(RMSSD) against the last 7 mornings (Plews): inside ±0.5 SD is normal; each SD lower adds 8 %, each SD higher takes 8 % off */
+      const P = pre.filter(x => x.rm > 0).map(x => Math.log(x.rm)); if (now.rm > 0 && P.length >= 4) { const m = mean(P), sd = Math.max(0.05, Math.sqrt(mean(P.map(v => (v - m) ** 2)))), z = (Math.log(now.rm) - m) / sd;
+        if (Math.abs(z) > 0.5) fv = 1 - 0.08 * (z - Math.sign(z) * 0.5); }
+      fm = Math.max(0.85, Math.min(1.4, Math.max(0.9, Math.min(1.3, fh)) * Math.max(0.9, Math.min(1.25, fv)))); } } catch (e) {}
   if (own) return 0.12 * tr * fd;
   const carry = demo || r.review ? 0 : carryAt(r.start || Date.now()); r._carry = carry;
   return Math.min(96, (0.12 * tr * fd + carry) * fm); }
 /* 0.68 (he asked): energy the Lab's way (engine.js energyOf): work in kJ ÷ (0.235 gross efficiency × 4.184), minus resting burn
    (1 kcal per kg per hour), so carbs count only what the riding itself costs */
 const EFF = 0.235, netKcalS = w => Math.max(0, (w || 0) / 1000 / 4.184 / EFF - (S.kg || 73.5) / 3600), netKcalH = w => netKcalS(w) * 3600;
-function fuelOf(r, t) { const LS = r.lac, dr = cliDrift(r, t), up = dr != null && dr >= 5 ? 0.05 : 0; let j = -1, kc = 0, ck = 0, cNow = 0.45, s30 = 0;
+function fuelOf(r, t) { const LS = r.lac, dr = cliDrift(r, t), up = dr != null && dr > 2.5 ? 0.05 : 0; let j = -1, kc = 0, ck = 0, cNow = 0.45, s30 = 0;
   for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; s30 += (r.p[i] || 0) - (i >= 30 ? (r.p[i - 30] || 0) : 0);
     const base = choP(s30 / Math.min(30, i + 1) / Math.max(100, S.ftp || 300)), cl = j < 0 ? base : choOf(estLac(LS[j][2] != null ? LS[j][2] : 1)), c = base + Math.max(-0.05, Math.min(up, cl - base)), k = netKcalS(r.p[i]); kc += k; ck += k * c; cNow = c; }
   return { kcal: kc, cf: kc ? ck / kc : 0.55, carbG: ck / 4, fatG: (kc - ck) / 9, now: cNow }; }
@@ -1030,9 +1081,29 @@ function weighIn() { const r = ride, b = parseFloat($('wB').value), a = parseFlo
   save(); try { render(); } catch (e) {} }
 function envBars(r) { const R = (r && r.room) || [], B = []; for (const q of R) { const k = Math.floor(q[0] / 300); (B[k] = B[k] || [0, 0, 0]); B[k][0] += q[1]; B[k][1] += q[2]; B[k][2]++; }
   const out = B.map(x => x ? [x[0] / x[2], x[1] / x[2]] : null).filter(Boolean); if (!out.length && room.t != null && Date.now() - room.at < 60000) out.push([room.t, room.h]); return out; }
+/* 0.80 (he asked): outside temperature, humidity and air quality next to the room's, from Open-Meteo (free, no key, no sign-up).
+   The ZIP code is turned into a place once (Open-Meteo's place search), then the weather and the US AQI (a model estimate, updated hourly) are fetched every 15 min. */
+const OUT = { at: 0, busy: false, t: null, h: null, aqi: null, err: '' };
+async function outGet(force) { if (VID || OUT.busy || !S.zip || (!force && Date.now() - OUT.at < 15 * 60000)) return; OUT.busy = true;
+  try { if (!S.zipLL || S.zipLL.z !== S.zip) { const g = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&countryCode=US&name=' + S.zip)).json(), q = g.results && g.results[0];
+      if (!q) throw new Error('no place for that ZIP'); S.zipLL = { z: S.zip, lat: +q.latitude.toFixed(3), lon: +q.longitude.toFixed(3), n: q.name + (q.admin1 ? ', ' + q.admin1 : '') }; keepS(); }
+    const L = 'latitude=' + S.zipLL.lat + '&longitude=' + S.zipLL.lon;
+    const [w, a] = await Promise.all([fetch('https://api.open-meteo.com/v1/forecast?' + L + '&current=temperature_2m,relative_humidity_2m').then(x => x.json()), fetch('https://air-quality-api.open-meteo.com/v1/air-quality?' + L + '&current=us_aqi').then(x => x.json()).catch(() => null)]);
+    if (!w.current || w.current.temperature_2m == null) throw new Error(w.reason || 'no weather');
+    Object.assign(OUT, { t: w.current ? w.current.temperature_2m : null, h: w.current ? w.current.relative_humidity_2m : null, aqi: a && a.current ? a.current.us_aqi : null, at: Date.now(), err: '' });
+    if (ride && timer && !demo && !ride.done) (ride.out = ride.out || []).push([ride.t, OUT.t, OUT.h, OUT.aqi]);   /* kept with the ride, and in the FIT */
+  } catch (e) { OUT.err = String(e.message || e); OUT.at = Date.now() - 12 * 60000; }   /* try again in about 3 min */
+  OUT.busy = false; try { envDraw(ride); } catch (e) {} }
+const aqiCol = v => (v = Math.round(v)) <= 50 ? 'var(--g)' : v <= 100 ? '#facc15' : v <= 150 ? '#f97316' : v <= 200 ? '#ef4444' : v <= 300 ? '#a855f7' : '#9f1239';
+function outDraw(tf, f) { const e = $('envO'); if (!e) return; const RO = ride && (ride.done || ride.review || rp) && ride.out && ride.out.length ? ride.out[ride.out.length - 1] : null;
+  if (RO) { e.className = 'envO'; e.innerHTML = '<small>OUTSIDE</small><b><span style="color:#60a5fa">' + Math.round(tf(RO[1])) + '°</span>' + (RO[2] != null ? ' <span style="color:#2dd4bf">' + Math.round(RO[2]) + '%</span>' : '') + '</b>' + (RO[3] != null ? '<em>AQI <b style="color:' + aqiCol(RO[3]) + '">' + Math.round(RO[3]) + '</b></em>' : ''); return; } if (!S.zip) { e.className = 'envO none'; e.textContent = 'Outside: add your ZIP in Settings'; return; }
+  if (OUT.t == null) { e.className = 'envO none'; e.textContent = OUT.err ? 'Outside: no data' : 'Outside…'; return; }
+  e.className = 'envO'; e.innerHTML = '<small>OUTSIDE</small><b><span style="color:#60a5fa">' + Math.round(tf(OUT.t)) + '°</span> <span style="color:#2dd4bf">' + Math.round(OUT.h) + '%</span></b>' + (OUT.aqi != null ? '<em>AQI <b style="color:' + aqiCol(OUT.aqi) + '">' + Math.round(OUT.aqi) + '</b></em>' : ''); }
+setInterval(() => outGet(), 60000); setTimeout(() => { try { envDraw(ride); } catch (e) {} outGet(); }, 1500);
 function envDraw(r) { const f = S.tF == null ? /^en-US/i.test(navigator.language || '') : !!S.tF, tf = c => f ? c * 9 / 5 + 32 : c, live = room.t != null && Date.now() - room.at < 60000,
     R = r && r.room && r.room.length ? r.room[r.room.length - 1] : null, cur = live ? [room.t, room.h] : R ? [R[1], R[2]] : null;
-  $('envV').innerHTML = cur ? '<span style="color:#60a5fa!important">' + tf(cur[0]).toFixed(1) + (f ? ' °F' : ' °C') + '</span> · <span style="color:#2dd4bf!important">' + Math.round(cur[1]) + '%</span>' : '–';
+  outDraw(tf, f);
+  $('envV').innerHTML = cur ? '<span style="color:#60a5fa!important">' + tf(cur[0]).toFixed(1) + (f ? ' °F' : ' °C') + '</span>' + (S.zip ? '<br>' : ' · ') + '<span style="color:#2dd4bf!important">' + Math.round(cur[1]) + '%</span>' : '–';
   const B = envBars(r).slice(-8), NS = 8; $('envD').textContent = cur ? '' : room.dev ? 'Waiting for the sensor…' : 'Pair the sensor in Bluetooth'; $('envD').hidden = !!cur;   /* 0.73 (he asked): the last 35 min, a dash every 5 min, no words */
   /* 0.72 (he asked): a line chart, one point every 5 min; temperature blue, humidity teal, each on its own scale (±1 °C, ±5 %): temperature in the top half, humidity under it */
   const ax = []; const ln = (k, pad, col, y0) => { const V = B.map(x => x[k]), mn = Math.min(...V) - pad, mx = Math.max(...V) + pad, u = v => k ? Math.round(v) + '%' : Math.round(tf(v)) + '°';
@@ -1049,7 +1120,7 @@ function projText(r, t, LS) {
   const pm = mean(P); if (B.length < 8 || pm < 50 || (Math.max(...B) - Math.min(...B)) / pm > 0.15) return 'Watts changing: hold steady for a few minutes.';
   const Q = LS.filter(q => q[0] > t - 480 && q[2] != null); if (Q.length < 20) return 'Not enough clean beats yet.';
   const mx = mean(Q.map(q => q[0] / 60)), my = mean(Q.map(q => q[2])); let sxy = 0, sxx = 0; for (const q of Q) { sxy += (q[0] / 60 - mx) * (q[2] - my); sxx += (q[0] / 60 - mx) ** 2; }
-  const m = sxx ? sxy / sxx : 0, a = mean(Q.slice(-6).map(q => q[2])), R = AR(), O = AO(), W = Math.round(pm / 10) * 10 + ' W', mins = n => n > 10 ? Math.round(n / 5) * 5 : Math.max(1, Math.round(n));
+  const m = sxx ? sxy / sxx : 0, a = Q[Q.length - 1][2], R = AR(), O = AO(), W = Math.round(mean(r.p.slice(Math.max(0, t - 30), t)) / 5) * 5 + ' W',   /* 0.80: 30-s watts and the same alpha 1 as the card (was 5-min watts and a 30-s average, so it could disagree with the card) */ mins = n => n > 10 ? Math.round(n / 5) * 5 : Math.max(1, Math.round(n));
   if (a < R) return m > 0.004 ? 'Recovering: back under LT1 in about ' + mins((R - a) / m) + ' min.' : 'Over LT1 at ' + W + ': ease off about 15 W.';
   if (a < O) return m > 0.004 ? 'Near LT1 but coming back: hold ' + W + '.' : 'Near LT1 at ' + W + ': ease off about 10 W to stay under.';
   if (Q.some(q => q[2] < O)) return 'Back in green at ' + W + ': hold it steady.';   /* just came back: the 8-min trend still holds the dip */
@@ -1057,7 +1128,7 @@ function projText(r, t, LS) {
   return 'Holding ' + W + ': steady in green.';
 }
 function zoneSecs(LS, t) { const zc = { g: 0, y: 0, r: 0 }, zm = { g: 0, y: 0, r: 0 }, aOf = q => q[2] != null ? q[2] : 1; let j = -1;
-  for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; if (j < 0) continue; const a = aOf(LS[j]), z = zoneOf(a); zc[z]++; zm[z] += mult(a); }
+  for (let i = 0; i < t; i++) { while (j + 1 < LS.length && LS[j + 1][0] <= i) j++; if (j < 0 || i - LS[j][0] > 30) continue; const a = aOf(LS[j]), z = zoneOf(a); zc[z]++; zm[z] += mult(a); }   /* 0.80: no fresh alpha 1 (signal lost), no zone time */
   return { zc, zm }; }
 function tiles(t) {
   const r = ride, mm = Math.floor(t / 60), hh = Math.floor(mm / 60), past = t < r.t;
@@ -1080,8 +1151,8 @@ function tiles(t) {
   if (!FT1) { $('cad').textContent = r.c[t - 1] || '–'; const C = r.c.slice(0, t).filter(v => v > 0); $('cadN').textContent = C.length ? Math.round(mean(C)) : '–'; $('cadA').textContent = ''; }   /* 0.79 (he asked): the ride's average cadence, no label, left of VI */   /* 0.57: cadence in the power card, now and ride average (pedalling only) */
   $('cadT').style.display = FT1 ? '' : 'none'; $('carbT').style.display = foot() ? 'none' : ''; $('cadR').style.display = FT1 ? 'none' : '';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
-  const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z; try { const f = fireAt(r, t); fireShow(S.noFire && FIRE.force == null && !(demo && demo.fire) ? 0 : f); } catch (e) {}
-  if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'near LT1' : 'under LT1'); $('laL').innerHTML = L[1].toFixed(1) + '<u> mmol</u>'; }
+  const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z; try { const f = fireAt(r, t), end = r.done && t >= r.t - 1 && FIRE.force == null; FIRE.end = end; fireShow(S.noFire && FIRE.force == null && !(demo && demo.fire) || end ? 0 : f); }   /* 0.80: a finished ride's fire dies down by itself */ catch (e) {}
+  if (L && t - L[0] < 30) { $('la').textContent = (L[3] != null ? L[3] : aOf(L)).toFixed(2); $('lad').textContent = '(' + lacTxt(L[1]) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'near LT1' : 'under LT1'); $('laL').innerHTML = lacTxt(L[1]) + '<u> mmol</u>'; }
   else { $('la').textContent = '–'; $('laL').textContent = ''; $('lad').textContent = t < 130 ? 'needs 2 min of beats' : 'beats too noisy: wet the strap'; }
   if (!r._pj || r._pj.k !== Math.floor(t / 30)) r._pj = { k: Math.floor(t / 30), s: L && t - L[0] < 30 ? projText(r, t, LS) : '' };   /* updated every 30 s so it reads calmly */
   $('proj').textContent = r._pj.s;
@@ -1103,10 +1174,10 @@ function tiles(t) {
   if (+S.fuel > 0 && r.t > 0 && !r.review) { const iv = S.fuel * 60, left = iv - (t % iv), fe = $('fuel'), now = t % iv < 30 && t >= iv; fe.className = 'fuel' + (now ? ' now' : ''); fe.textContent = now ? 'Fuel now' + (false ? '' : '') : 'Fuel ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); } else $('fuel').textContent = '';
   const w = S.warm * 60, ef = (a, b) => { let p = 0, h = 0; for (let i = a; i < b; i++) if (r.h[i] > 0) { p += r.p[i]; h += r.h[i]; } return h ? p / h : 0; };
   $('ef').textContent = t > 60 ? ef(t > w + 60 ? w : 0, t).toFixed(2) : '–';
-  if (!r._vm || r._vm.t !== Math.floor(t / 15)) { r._vm = { t: Math.floor(t / 15), v: vo2Est(r, t) }; const v = r._vm.v; $('vmx').textContent = v.v ? v.v.toFixed(1) : '–'; $('vmxd').textContent = v.how; }
+  if (!r._vm || r._vm.t !== Math.floor(t / 15)) { r._vm = { t: Math.floor(t / 15), v: vo2Est(r, t) }; const v = r._vm.v; $('vmx').textContent = v.v ? v.v.toFixed(1) : '–'; if (v.eta || /^needs/.test(v.how)) $('vmxd').innerHTML = '<i class="eta">' + v.how + '</i>'; else $('vmxd').textContent = v.how; }
   if (!foot()) { const F = fuelOf(r, t); $('kcal').textContent = t > 0 ? Math.round(F.kcal) : '–'; $('fNow').textContent = t > 0 ? Math.round(F.now * 100) + '%' : '–';
-    { const P60 = r.p.slice(Math.max(0, t - 60), t), gh = t > 0 ? netKcalH(mean(P60.length ? P60 : [0])) * F.now / 4 : 0;   /* 0.58: carbs burning now (last minute of power x carb share) and used so far; 0.59: the share follows power vs FTP */
-      $('cbH').textContent = t > 30 ? Math.round(gh) : '–'; $('cbT').innerHTML = t > 0 ? 'g/h now<br>' + (t > 60 ? sweatOf(r, t).now.toFixed(1) + ' L/h sweat' : Math.round(F.carbG) + ' g used') : 'g/h now'; }   /* 0.73: on the phone, the carbs card also carries the sweat rate */
+    { const P60 = r.p.slice(Math.max(0, t - 60), t), hT = 1 + Math.max(0, Math.min(8, sweatOf(r, t).Ta - 25)) / 100, gh = t > 0 ? netKcalH(mean(P60.length ? P60 : [0])) * Math.min(1, F.now * hT) / 4 : 0;   /* 0.80 (he asked): same heat adjustment as the big Fuel card */   /* 0.58: carbs burning now (last minute of power x carb share) and used so far; 0.59: the share follows power vs FTP */
+      $('cbH').textContent = t > 30 ? Math.round(gh) : '–'; $('cbT').innerHTML = t > 0 ? 'g/h burned<br>' + (t > 60 ? sweatOf(r, t).now.toFixed(1) + ' L/h sweat' : Math.round(F.carbG) + ' g used') : 'g/h burned'; }   /* 0.73: on the phone, the carbs card also carries the sweat rate */
     $('fC').textContent = t > 0 ? Math.round(F.cf * 100) + '% · ' + Math.round(F.carbG) + ' g' : '–'; $('fF').textContent = t > 0 ? Math.round((1 - F.cf) * 100) + '% · ' + Math.round(F.fatG) + ' g' : '–';
     { const P60 = r.p.slice(Math.max(0, t - 60), t), sw = sweatOf(r, t), heat = 1 + Math.max(0, Math.min(8, sw.Ta - 25)) / 100,   /* 0.72: hot room burns a little more carbohydrate (Febbraio 1994): +1 % per °C over 25, at most 8 % */
         gh = t > 0 ? netKcalH(mean(P60.length ? P60 : [0])) * Math.min(1, F.now * heat) / 4 : 0;
@@ -1115,9 +1186,13 @@ function tiles(t) {
       r._sw = sw; r._carbG = F.carbG; $('fuR').textContent = t > 60 ? (Math.round(sw.now * SWEAT_NA / 10) * 10).toLocaleString('en-US') : '–';
       $('fuT').title = sw.known ? 'Sweat from power, heart-rate drift, room temperature and humidity' : '* No room sensor: 21 °C and 50 % assumed'; }
     envDraw(r);
-    if (!r._lt || r._lt.k !== Math.floor(t / 15)) { let L = null; try { L = lt1Est(r, t); } catch (e) {} r._lt = { k: Math.floor(t / 15), L };   /* 0.73: LT1 and LT2 from this ride (LT2 = LT1 ÷ the Lab's LT1 share of FTP), every 15 s */
+    const ltK = t < (S.warm + 10) * 60 ? 'a' + Math.floor(t / 15) : 'b' + Math.floor((t - S.warm * 60) / 600);   /* 0.80 (he asked): first value 10 min after the warm-up, then a fresh one every 10 min, from all riding since the warm-up */
+    if (!r._lt || r._lt.k !== ltK) { let L = null; try { L = lt1Est(r, t); } catch (e) {} r._lt = { k: ltK, L };   /* 0.73: LT1 and LT2 from this ride (LT2 = LT1 ÷ the Lab's LT1 share of FTP), every 15 s */
       const ok = L && L.p != null; $('e1v').textContent = ok ? Math.round(L.p) + ' W' : L && L.lo ? '> ' + Math.round(L.lo) + ' W' : '–'; $('e1d').textContent = ok ? (L.h ? Math.round(L.h) + ' bpm · ' : '') + 'this ride' : (L && L.why ? L.why.replace(/^alpha 1 never reached the LT1 line, even at your highest 2 min of (\d+) W$/, 'never reached it this ride') : 'this ride');
-      $('e2v').textContent = ok ? Math.round(L.p / LAB.lt1Frac) + ' W' : '–'; $('e2d').textContent = ok ? (L.p / LAB.lt1Frac / (S.kg || 73.5)).toFixed(2) + ' W/kg · this ride' : 'needs LT1 first'; }
+      $('e2v').textContent = ok ? Math.round(L.p / LAB.lt1Frac) + ' W' : '–'; $('e2d').textContent = ok ? (L.p / LAB.lt1Frac / (S.kg || 73.5)).toFixed(2) + ' W/kg · this ride' : 'needs LT1 first';
+      /* 0.80 (he asked): a small line saying how long until there is a value: LT1 (and LT2 from it) need the warm-up + 10 min of clean beats */
+      const need = (S.warm + 10) * 60, togo = Math.ceil((need - t) / 60), eta = togo > 0 ? '<i class="eta">~' + togo + ' min to go</i>' : '';
+      if (!ok && eta) { $('e1d').innerHTML = eta; $('e2d').innerHTML = eta; } else if (!ok && !(L && L.why) && !(L && L.lo)) { $('e1d').textContent = 'needs clean beats'; } }
     /* 0.69 (he asked, from the Lab): sodium (1000 mg an hour) and fluid (about 0.8 L an hour indoors) to have taken by now */ { const h = t / 3600, na = +S.na || 0, fl = +S.fl || 0;
     $('fNaL').textContent = 'Sodium · ' + na.toLocaleString('en-US') + ' mg/h'; $('fFlL').textContent = 'Fluid · ' + fl + ' L/h';
     $('fNa').textContent = t > 0 && na ? (Math.round(h * na / 10) * 10).toLocaleString('en-US') + ' mg by now' : '–'; $('fFl').textContent = t > 0 && fl ? (h * fl).toFixed(1) + ' L by now' : '–'; } }
@@ -1145,27 +1220,27 @@ function tiles(t) {
           if (aA != null && aB != null) { const ad = (aB - aA) / aA * 100; $('laDr').textContent = (ad > 0 ? '+' : '−') + Math.abs(ad).toFixed(1) + '%'; $('laDr').className = 'dr ' + drTone(-ad); } else { $('laDr').textContent = '–'; $('laDr').className = 'dr'; } }
         $('c1').textContent = cA.toFixed(1); $('c2').textContent = cB.toFixed(1);   /* 0.79 (he asked): just the CLI for each half, no sum */
         $('cx').innerHTML = cd < -1 ? '<b>CLI went down.</b> Fewer beats for each W/kg as you settle in. Good.'
-          : cc === 'g' ? '<b>Steady.</b> Your heart is not paying more for each W/kg. Under 3% is steady.'
-          : cc === 'y' ? '<b>Creeping.</b> Your heart is paying more for each W/kg (3–5%). Check heat, fluids and carbs.'
-          : '<b>Big rise.</b> Your heart is paying a lot more for each W/kg (over 5%). Ease off, cool down, drink and fuel.';
+          : cc === 'g' || cc === '' ? '<b>Steady.</b> Your heart is not paying more for each W/kg. Up to 1.5% is steady.'
+          : cc === 'y' ? '<b>Creeping.</b> Your heart is paying more for each W/kg (1.5–2.5%). Check heat, fluids and carbs.'
+          : '<b>Big rise.</b> Your heart is paying a lot more for each W/kg (over 2.5%). Ease off, cool down, drink and fuel.';
         $('efx').innerHTML = dr < -1 ? '<b>EF went up.</b> The same heart rate is buying more watts as you settle in. Good.'
-          : c === 'g' ? '<b>Steady.</b> Heart rate is not creeping up at the same watts. Under 3% is steady.'
-          : c === 'y' ? '<b>Creeping.</b> Heart rate is rising for the same watts (3–5%). Check heat, fluids and carbs.'
-          : '<b>Big drift.</b> Heart rate is rising a lot for the same watts (over 5%). Ease off, cool down, drink and fuel.'; } }
+          : c === 'g' || c === '' ? '<b>Steady.</b> Heart rate is not creeping up at the same watts. Up to 1.5% is steady.'
+          : c === 'y' ? '<b>Creeping.</b> Heart rate is rising for the same watts (1.5–2.5%). Check heat, fluids and carbs.'
+          : '<b>Big drift.</b> Heart rate is rising a lot for the same watts (over 2.5%). Ease off, cool down, drink and fuel.'; } }
     else { $('dr').textContent = '–'; $('dr').className = 'dr'; $('h1L').textContent = 'First half'; $('h2L').textContent = 'Second half'; $('h1').textContent = '–'; $('h2').textContent = '–';
       $('cdr').textContent = '–'; $('cdr').className = 'dr'; $('c1L').textContent = 'First half'; $('c2L').textContent = 'Second half'; $('c1').textContent = '–'; $('c2').textContent = '–'; $('a1L').textContent = 'First half'; $('a2L').textContent = 'Second half'; $('a1').textContent = '–'; $('a2').textContent = '–'; $('pw1L').textContent = 'First half'; $('pw2L').textContent = 'Second half'; $('pw1').textContent = '–'; $('pw2').textContent = '–'; $('laDr').textContent = '–'; $('laDr').className = 'dr';
-      $('cx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min, the same halves as EF. If CLI rises, your heart is paying more beats for each W/kg. Under 3% is steady.';
-      $('efx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min. It splits the ride after the warm-up into two halves and compares their EF. If EF falls, your heart is working harder for the same watts. Under 3% is steady.'; } }
+      $('cx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min, the same halves as EF. If CLI rises, your heart is paying more beats for each W/kg. Up to 1.5% is steady.';
+      $('efx').textContent = 'Drift starts at ' + (S.warm + 10) + ' min. It splits the ride after the warm-up into two halves and compares their EF. If EF falls, your heart is working harder for the same watts. Up to 1.5% is steady.'; } }
   // load (TSS from normalised power and FTP) -> estimated recovery hours (rule of thumb: 0.2 h per point at IF 0.8, more when harder)
   //   each second's share of the load is multiplied by how far lactate sat from LT1 (see mult); hours = 0.2 per load point
-  { let s4 = 0, sm = 0, n = 0, run = 0, j = -1, mNow = 1; const lacOK = LS.length > 0, ex = { g: 0, y: 0, r: 0 };
+  { let s4 = 0, sm = 0, n = 0, run = 0, j = -1, mNow = 1, m5 = 0, n5 = 0; const lacOK = LS.length > 0, ex = { g: 0, y: 0, r: 0 };
     for (let i = 0; i < t; i++) {
       run += r.p[i] - (i >= 30 ? r.p[i - 30] : 0); while (j + 1 < LS.length && LS[j + 1][0] <= i) j++;
-      const m = j < 0 || i - LS[j][0] > 30 ? 1 : mult(aOf(LS[j])); mNow = m;
+      const m = j < 0 || i - LS[j][0] > 30 ? 1 : mult(aOf(LS[j])); if (i >= t - 300) { m5 += m; n5++; } mNow = n5 ? m5 / n5 : m;   /* 0.80 (he asked): the × is the last 5 minutes' average weight (was the last second's) */
       if (i >= 29) { const w = (run / 30) ** 4; s4 += w; sm += w * m; n++; if (m > 1) ex[zoneOf(aOf(LS[j]))] += w * (m - 1); } }
     const np = n ? (s4 / n) ** 0.25 : 0, IF = np / S.ftp, tss = t * np * IF / (S.ftp * 3600) * 100;
     const M = lacOK && s4 ? sm / s4 : Math.max(1, (IF / 0.8) ** 2), load = tss * M, hrs = recovOf(r, t);
-    for (const z of 'yr') { const mn = s4 ? tss * ex[z] / s4 * 12 : 0; $('e' + z).textContent = mn >= 0.5 ? '+' + (mn >= 90 ? (mn / 60).toFixed(1) + ' h' : Math.round(mn) + ' min') : ''; }   /* 12 min per load point */
+    for (const z of 'yr') $('e' + z).textContent = '';   /* 0.80 (he asked): the +min / +h figures removed: they did not match the Recovery hours */   /* 12 min per load point */
     $('load').innerHTML = 'Load ' + Math.round(load) + ' <em>' + mNow.toFixed(1) + '×</em> · ' + (t < 300 ? 'recovery –' : '~' + Math.round(hrs) + ' h recovery' + (r._carry >= 1 ? ' <em>(' + Math.round(r._carry) + ' h from before)</em>' : ''));
     recCard(r, t, hrs); }
   if (!foot()) { const F = fuelOf(r, t), P60 = r.p.slice(Math.max(0, t - 60), t), gh = netKcalH(mean(P60.length ? P60 : [0])) * F.now / 4; $('fNowL').textContent = t > 30 ? 'carbs now · ' + Math.round(gh) + ' g/h' : 'carbs now'; }   /* 0.60: g/h on the Energy card too (wide screens) */
@@ -1182,21 +1257,30 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
     ps = foot1 ? 25 : Math.max(25, Math.min(150, pa - lo + 10));   /* watts from the line to the bottom: wide enough for the easy parts of this ride */
   const a0 = AR(), minA = Math.min(a0 - 0.25, ...r.lac.map(q => (q[2] != null ? q[2] : 1) - 0.03)), up = a0 - minA, dn = 0.5, f = dn / (dn + up), yl = top + (Hh - top - bot) * (1 - f);   /* alpha 1 drawn upside down: harder is higher, the line is LT1 (0.75) */
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
-  const yP = v => yl - (cl(v, pa - ps, pa + ps * (1 - f) / f) - pa) / (ps * (1 - f) / f) * (yl - top);
+  /* 0.80: power is the 30-s mean of the seconds with power; none in the last 5 s (trainer not connected, a dropout) is a gap, not the bottom.
+     The top makes room for this ride's hard parts (98th percentile of the 30-s power + 8 W); the white line stays LT1, anything still above gets a tick at the top edge */
+  const cs = [0], cn = [0]; for (const v of r.p) { cs.push(cs[cs.length - 1] + (v > 0 ? v : 0)); cn.push(cn[cn.length - 1] + (v > 0 ? 1 : 0)); }
+  const P30 = s => { const a = Math.max(0, s - 29); return cn[s + 1] - cn[Math.max(0, s - 4)] > 0 ? (cs[s + 1] - cs[a]) / (cn[s + 1] - cn[a]) : null; };
+  const pT0 = pa + ps * (1 - f) / f, pv = []; for (let s = 0; s < t; s += 5) { const q = P30(s); if (q != null) pv.push(q); } pv.sort((a, b) => a - b);
+  const pTop = Math.max(pT0, pv.length ? Math.ceil((pv[Math.floor(pv.length * 0.98)] + 8) / 5) * 5 : 0);
+  const yP = v => v >= pa ? yl - (Math.min(v, pTop) - pa) / (pTop - pa) * (yl - top) : yl - (Math.max(v, pa - ps) - pa) / ps * (Hh - bot - yl);
+  const seg = (P, at) => { let o = '', c = ''; for (const q of P) { if (q == null) { if (c) o += at(c); c = ''; } else c += q + ' '; } return c ? o + at(c) : o; };   /* a polyline per stretch with data: gaps stay gaps */
   const hv0 = r.h.filter(v => v > 0), hRef = r.mode && r.mode !== 'ride' && hv0.length ? Math.round(mean(hv0)) : CAP();   /* on foot heart rate sits far under the cap: centre it on the outing's average */
   const Hb = Hh - bot, foot0 = r.mode && r.mode !== 'ride', hLo = foot0 ? hRef - 10 : Math.min(120, hRef - 10), k = (Hb - yl) / (hRef - hLo);   /* 0.30: a ride's heart rate runs from 120 at the bottom to the cap on the LT1 line, so it moves */
   const yH = v => yl - (cl(v, hLo, hRef + (yl - top) / k) - hRef) * k;
   const yL = a => yl - (a0 - cl(a, minA, a0 + dn)) / up * (yl - top);
   let g = '';
   for (let m = 300; m <= Math.max(t, span); m += 300) g += `<line x1="${X(m)}" x2="${X(m)}" y1="${top}" y2="${Hh - bot}" stroke="var(--rule)"/><text x="${X(m)}" y="${Hh - 5}" font-size="11" fill="var(--mute)" text-anchor="middle">${m / 60}</text>`;
-  const L = r.lac.map(q => [q[0], q[2] != null ? q[2] : 1]);
-  if (L.length > 1) g += `<polygon fill="var(--laf)" points="${L.map(q => X(q[0]).toFixed(1) + ',' + yL(Math.min(q[1], a0)).toFixed(1)).join(' ')} ${X(L[L.length - 1][0])},${yl} ${X(L[0][0])},${yl}"/>`;
+  const L = r.lac.map(q => [q[0], q[2] != null ? q[2] : 1]), LS = [[]]; r.lac.forEach((q, i) => { if (q[2] == null || (i && q[0] - r.lac[i - 1][0] > 30)) LS.push([]); if (q[2] != null) LS[LS.length - 1].push([q[0], q[2]]); });   /* 0.80: no alpha 1 yet is a gap, not the bottom */
+  for (const S1 of LS) if (S1.length > 1) g += `<polygon fill="var(--laf)" points="${S1.map(q => X(q[0]).toFixed(1) + ',' + yL(Math.min(q[1], a0)).toFixed(1)).join(' ')} ${X(S1[S1.length - 1][0])},${yl} ${X(S1[0][0])},${yl}"/>`;
   g += `<line x1="0" x2="${FW}" y1="${yl}" y2="${yl}" stroke="var(--lt1c)" stroke-width="2.8"/>`;
-  if (L.length > 1) { const lp = L.map(q => X(q[0]).toFixed(1) + ',' + yL(q[1]).toFixed(1)).join(' ');   /* 0.70 (he asked): a soft glow along both edges, then the line */
-    g += `<defs><filter id="laGlow" x="0" y="0" width="${FW}" height="${Hh}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.1"/></filter></defs><polyline fill="none" stroke="var(--lag)" stroke-opacity="1" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" filter="url(#laGlow)" points="${lp}"/><polyline fill="none" stroke="var(--lal)" stroke-width="1.6" stroke-linejoin="round" points="${lp}"/>`; }
-  let pp = '', hp = '', run = 0; const cs = [0]; for (const v of r.p) cs.push(cs[cs.length - 1] + v);
-  for (let s = 0; s < t; s += 5) { const a = Math.max(0, s - 29), p = (cs[s + 1] - cs[a]) / (s + 1 - a); pp += X(s).toFixed(1) + ',' + yP(p).toFixed(1) + ' '; if (r.h[s]) hp += X(s).toFixed(1) + ',' + yH(r.h[s]).toFixed(1) + ' '; }
-  g += `<polyline fill="none" stroke="var(--pw)" stroke-width="1.6" points="${pp}"/><polyline fill="none" stroke="var(--hr)" stroke-width="1.8" points="${hp}"/>`;
+  if (L.length > 1) { g += `<defs><filter id="laGlow" x="0" y="0" width="${FW}" height="${Hh}" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.1"/></filter></defs>`;   /* 0.70 (he asked): a soft glow along both edges, then the line */
+    for (const S1 of LS) if (S1.length > 1) { const lp = S1.map(q => X(q[0]).toFixed(1) + ',' + yL(q[1]).toFixed(1)).join(' ');
+      g += `<polyline fill="none" stroke="var(--lag)" stroke-opacity="1" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" filter="url(#laGlow)" points="${lp}"/><polyline fill="none" stroke="var(--lal)" stroke-width="1.6" stroke-linejoin="round" points="${lp}"/>`; } }
+  const pp = [], hp = []; let ck = '';
+  for (let s = 0; s < t; s += 5) { const p = P30(s); pp.push(p == null ? null : X(s).toFixed(1) + ',' + yP(p).toFixed(1)); hp.push(r.h[s] ? X(s).toFixed(1) + ',' + yH(r.h[s]).toFixed(1) : null); if (p > pTop) ck += `M${X(s).toFixed(1)} ${top}v4`; }
+  g += seg(pp, q => `<polyline fill="none" stroke="var(--pw)" stroke-width="1.6" points="${q}"/>`) + seg(hp, q => `<polyline fill="none" stroke="var(--hr)" stroke-width="1.8" points="${q}"/>`);
+  if (ck) g += `<path d="${ck}" stroke="var(--pw)" stroke-width="1.6" stroke-opacity=".8"/>`;   /* clipped power: small ticks at the top edge */
   /* 0.65 (he asked): CLI drift as a faint gray line, 0% on the LT1 line and 10% at the top, with faint marks at 3% and 5%; steady rides only
      (power variability NP/avg after the warm-up up to 1.08: his steady rides read 1.00–1.02, interval days 1.12–1.18) */
   let dOn = false; { const w = Math.max(0, S.warm * 60);
@@ -1204,14 +1288,14 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
       const vi = n && sp ? Math.pow(s4 / n, 0.25) / (sp / n) : 9;
       if (vi <= 1.08) { dOn = true; const PH = [0], PP = [0]; for (let i = 0; i < t; i++) { const ok = r.h[i] > 0 && r.p[i] > 0; PH.push(PH[i] + (ok ? r.h[i] : 0)); PP.push(PP[i] + (ok ? r.p[i] : 0)); }
         const dAt = m => { const mid = Math.floor((w + m) / 2), pa1 = PP[mid] - PP[w], pb = PP[m] - PP[mid]; if (!pa1 || !pb) return null; const A = (PH[mid] - PH[w]) / pa1, B = (PH[m] - PH[mid]) / pb; return (B - A) / A * 100; };
-        const yD = v => yl - cl(v, -1.5, 5) / 5 * (yl - top), x0 = X(w + 600);   /* 0.69: 5% at the top, marks at the Lab's 2% and 2.5% */
-        for (const k of [2, 2.5]) g += `<line x1="${x0.toFixed(1)}" x2="${FW}" y1="${yD(k).toFixed(1)}" y2="${yD(k).toFixed(1)}" stroke="var(--drl)" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 5"/><text x="${(x0 + 3).toFixed(1)}" y="${(yD(k) - 3).toFixed(1)}" font-size="10" fill="var(--drl)" fill-opacity=".7">${k}%</text>`;
+        const yD = v => yl - cl(v, -1.5, 5) / 5 * (yl - top), x0 = X(w + 600);   /* 0.80: 5% at the top, marks at 1.5% and 2.5% (the one drift scale) */
+        for (const k of [1.5, 2.5]) g += `<line x1="${x0.toFixed(1)}" x2="${FW}" y1="${yD(k).toFixed(1)}" y2="${yD(k).toFixed(1)}" stroke="var(--drl)" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 5"/><text x="${(x0 + 3).toFixed(1)}" y="${(yD(k) - 3).toFixed(1)}" font-size="10" fill="var(--drl)" fill-opacity=".7">${k}%</text>`;
         let dp = ''; for (let m = w + 600; m <= t; m += 30) { const v = dAt(m); if (v != null) dp += X(m).toFixed(1) + ',' + yD(v).toFixed(1) + ' '; }
         if (dp) g += `<polyline fill="none" stroke="var(--drl)" stroke-opacity=".75" stroke-width="1.6" points="${dp}"/>`; } } }
   $('keyD').hidden = $('keyDi').hidden = !dOn;
   /* 0.69 (he asked): breathing rate from the H10 (median of 90 s, every 10 s), with his LT1 target (28 a minute) on the LT1 line, 12 at the bottom */
   const BR = r.br || [], bT = +S.brLt1 || 32, kB = (Hb - yl) / Math.max(4, bT - 12), yB = v => yl - (cl(v, 8, bT + (yl - top) / kB) - bT) * kB;
-  if (!foot0 && BR.length > 1) g += `<polyline fill="none" stroke="var(--brl)" stroke-opacity=".85" stroke-width="1.6" points="${BR.map(q => X(q[0]).toFixed(1) + ',' + yB(q[1]).toFixed(1)).join(' ')}"/>`;
+  if (!foot0 && BR.length > 1) g += seg(BR.flatMap((q, i) => (i && q[0] - BR[i - 1][0] > 40 ? [null] : []).concat([X(q[0]).toFixed(1) + ',' + yB(q[1]).toFixed(1)])), q => `<polyline fill="none" stroke="var(--brl)" stroke-opacity=".85" stroke-width="1.6" points="${q}"/>`);   /* 0.80: a gap where breathing has no reading */
   $('keyB').hidden = $('keyBi').hidden = foot0 || BR.length < 2;
   if (pick != null && !follow) g += `<line x1="${X(pick)}" x2="${X(pick)}" y1="${top}" y2="${Hh - bot}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const sv = $('svg'); sv.setAttribute('width', FW); sv.setAttribute('height', Hh); sv.setAttribute('viewBox', `0 0 ${FW} ${Hh}`); sv.innerHTML = g;
@@ -1221,7 +1305,7 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
       keyNums(Math.round(pa), hRef, foot0); k.innerHTML = s('lal', AR().toFixed(2) + ' / ≈' + S.lt1.toFixed(1) + ' mmol', 'alpha 1 / lactate (approx.)', 'la') + s('hr', hRef + ' bpm', 'heart rate')   /* 0.73 (he asked): no title; alpha 1 / lactate, heart rate, power, breathing */
         + s('pw', Math.round(pa) + ' W', foot0 ? 'effort' : 'power') + (foot0 ? '' : s('brl', (+S.brLt1 || 32) + '/min', 'breathing')); }   /* lactate comes from alpha 1: one reading, two units */
     $('lt1lab').innerHTML = '<em>LT1</em>' + e('la', S.lt1.toFixed(1) + ' mmol') + e('hr', hRef + ' bpm') + e('pw', Math.round(pa) + ' W') + (foot0 ? '' : e('brl', (+S.brLt1 || 32) + '/min'));
-    $('sTop').innerHTML = e('pw', Math.round(pa + ps * (1 - f) / f) + ' W') + e('hr', Math.round(hRef + (yl - top) / k) + ' bpm') + e('la', lac(minA)) + (foot0 || (r.br || []).length < 2 ? '' : e('brl', Math.round((+S.brLt1 || 32) + (yl - top) / ((Hh - bot - yl) / Math.max(4, (+S.brLt1 || 32) - 12))) + '/min'));
+    $('sTop').innerHTML = e('pw', Math.round(pTop) + ' W') + e('hr', Math.round(hRef + (yl - top) / k) + ' bpm') + e('la', lac(minA)) + (foot0 || (r.br || []).length < 2 ? '' : e('brl', Math.round((+S.brLt1 || 32) + (yl - top) / ((Hh - bot - yl) / Math.max(4, (+S.brLt1 || 32) - 12))) + '/min'));
   }   /* 0.53: no values at the bottom of the chart (he asked) */ $('keyP').textContent = foot0 ? 'Effort' : 'Power';
   if (follow) el.scrollLeft = r.tFull ? Math.max(0, X(t) + 8 - W) : el.scrollWidth;   /* a replay keeps its play-head at the right edge */
 }
@@ -1344,14 +1428,14 @@ function fireDraw(o, x0, y0, W, H, L, items) { if (!o.G) return; const c = o.c, 
   if (c.width !== Math.round(W * K) || c.height !== Math.round(H * K)) { c.width = Math.round(W * K); c.height = Math.round(H * K); c.style.width = W + 'px'; c.style.height = H + 'px'; }
   if (fu.width !== Math.round(W * kf) || fu.height !== Math.round(H * kf)) { fu.width = Math.round(W * kf); fu.height = Math.round(H * kf); }
   fx.globalCompositeOperation = 'source-over'; fx.filter = 'none'; fx.fillStyle = '#000'; fx.fillRect(0, 0, fu.width, fu.height); fx.globalCompositeOperation = 'lighter';
-  for (const it of items) { if (it.pts) { if (it.lv <= 0.003 || it.pts.length < 2) continue; fx.save(); fx.filter = 'blur(' + Math.max(1, 3 * kf).toFixed(1) + 'px)'; fx.lineWidth = (5 + 10 * it.lv) * kf; fx.lineJoin = fx.lineCap = 'round';
+  for (const it of items) { if (it.pts) { if (it.lv <= 0.003 || it.pts.length < 2) continue; fx.save(); fx.filter = 'blur(' + Math.max(1, 3 * kf).toFixed(1) + 'px)'; fx.lineWidth = (it.thin ? 2.5 + 4 * it.lv : 4 + 7 * it.lv) * kf; fx.lineJoin = fx.lineCap = 'round';
       fx.strokeStyle = `rgb(${Math.round(255 * Math.min(1, 0.45 + 0.55 * it.lv))},0,0)`; fx.beginPath(); it.pts.forEach(([px, py], i) => i ? fx.lineTo((px - x0) * kf, (py - y0) * kf) : fx.moveTo((px - x0) * kf, (py - y0) * kf)); fx.stroke(); fx.restore(); continue; }
     fireFuel(fx, kf, { x: it.r.left - x0, y: it.r.top - y0, w: it.r.width, h: it.r.height }, it.lv, it.pr, it.bo, it.sd); }
   gl.viewport(0, 0, c.width, c.height); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture && o.tex || (o.tex = gl.createTexture())); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fu);
   gl.uniform2f(U.uRes, c.width, c.height); gl.uniform1f(U.uK, c.width / W); gl.uniform1f(U.uL, L); gl.uniform1f(U.uT, FIRE.tt % 600); gl.uniform1i(U.uF, 0);
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-function fireShow(f) { const card = $('laT'); if (!card) return; FIRE.goal = f; FIRE.ggoal = FIRE.gforce != null ? FIRE.gforce : FIRE.force != null || (S.noFire && !(demo && demo.fire)) ? 0 : FIRE.g;
+function fireShow(f) { const card = $('laT'); if (!card) return; FIRE.goal = f; FIRE.ggoal = FIRE.gforce != null ? FIRE.gforce : FIRE.force != null || FIRE.end || (S.noFire && !(demo && demo.fire)) ? 0 : FIRE.g;
   const on = f > 0.001 || FIRE.lvl > 0.003 || FIRE.glvl > 0.003; card.classList.toggle('onfire', on); card.classList.toggle('burn', f > 0.001); fireSay(f); card.style.setProperty('--fire', FIRE.lvl.toFixed(3));
   if (on && !FIRE.A) { FIRE.A = fireLayer(document.createElement('canvas'), false); card.prepend(FIRE.A.c); }
   if (on && !FIRE.O) { FIRE.O = fireLayer(document.createElement('canvas'), true); document.body.append(FIRE.O.c); }
@@ -1364,7 +1448,8 @@ function fireLoop(now) { const dt = Math.min(0.05, (now - FIRE.last) / 1000); FI
 const FIRE_SPREAD = '.tiles>.tile, #devS>span, .sigS, .lrow>*, #chart';
 function fireStep(dt) { const card = $('laT'); if (!card || !card.offsetWidth) return;
   if (FIRE.force != null) fireSay(FIRE.goal);   /* (the previews have no ride ticking) */
-  FIRE.lvl += (FIRE.goal - FIRE.lvl) * Math.min(1, dt * (FIRE.goal > FIRE.lvl ? 0.9 : 2.2)); FIRE.glvl += (FIRE.ggoal - FIRE.glvl) * Math.min(1, dt * (FIRE.ggoal > FIRE.glvl ? 0.6 : 2.2)); FIRE.tt += dt;
+  const dn = FIRE.end ? 0.35 : 2.2;   /* at the end of a ride it burns down over several seconds, the far edges first */
+  FIRE.lvl += (FIRE.goal - FIRE.lvl) * Math.min(1, dt * (FIRE.goal > FIRE.lvl ? 0.9 : dn)); FIRE.glvl += (FIRE.ggoal - FIRE.glvl) * Math.min(1, dt * (FIRE.ggoal > FIRE.glvl ? 0.6 : dn * 1.4)); FIRE.tt += dt;
   const L = FIRE.lvl, G = FIRE.glvl; card.style.setProperty('--fire', L.toFixed(3)); card.style.setProperty('--flick', (0.8 + 0.2 * Math.sin(FIRE.tt * 17) * Math.sin(FIRE.tt * 7.3)).toFixed(2));
   const cr = card.getBoundingClientRect();
   if (FIRE.A && FIRE.A.G) { const c = FIRE.A.c, M = 60 + 230 * L, S = 60 + 70 * L; c.style.display = L > 0.003 ? '' : 'none';
@@ -1381,7 +1466,7 @@ function fireStep(dt) { const card = $('laT'); if (!card || !card.offsetWidth) r
       const done = new Set(); for (;;) { let u = null; for (const n of N) if (!done.has(n) && n.ign < Infinity && (!u || n.ign < u.ign)) u = n; if (!u || u.ign > Ts) break; done.add(u);
         for (const v of N) if (!done.has(v) && gap(u.r, v.r) <= 32) { const t = u.ign + RAMP * 0.45 + HOP; if (t < v.ign) { v.ign = t; v.hop = u.hop + 1; v.sd = side(u.r, v.r); } } }
       for (const n of N) if (!n.big && n.ign < Ts) { const cap = Math.max(0.22, 0.62 - 0.08 * (n.hop - 1)), lv = cap * Math.min(1, (Ts - n.ign) / RAMP); if (lv > 0.003) items.push({ r: n.r, lv, pr: 1, sd: n.sd }); } }
-    if (L > 0.003) { const now = performance.now(); if (!FIRE.lnAt || now - FIRE.lnAt > 400) { FIRE.lnAt = now; FIRE.ln = fireLines(); } for (const q of FIRE.ln) items.push({ pts: q.pts, lv: q.lac ? Math.min(1, L * 1.6) * 0.85 : 0.55 * Math.max(0, Math.min(1, G * 5)) }); } else FIRE.ln = [];
+    if (L > 0.003) { const now = performance.now(); if (!FIRE.lnAt || now - FIRE.lnAt > 400) { FIRE.lnAt = now; FIRE.ln = fireLines(); } for (const q of FIRE.ln) items.push({ pts: q.pts, thin: !q.lac, lv: q.lac ? Math.min(1, L * 1.4) * 0.75 : 0.4 * Math.max(0, Math.min(1, G * 5)) }); } else FIRE.ln = [];
     const on = items.length > 0; FIRE.O.c.style.display = on ? '' : 'none';
     if (on) { items.push({ r: cr, lv: 0, pr: 1 }); fireDraw(FIRE.O, 0, 0, innerWidth, innerHeight, 0.35 + 0.35 * G, items); } } }
 /* he asked (21 Dec): the end of the chart burns too. The tail of the lactate line that sits above the LT1 bar (the last 5 minutes at most) lights first,
@@ -1394,7 +1479,9 @@ function fireLines() { const sv = $('svg'), ch = $('chart'); if (!sv || !ch || !
   for (let i = P.length - 1; i >= 0 && P[i][0] >= xe - g5; i--) { if (!(P[i][1] < yl) && FIRE.force == null) break; tail.unshift(P[i]); }   /* (the previews force it) */
   if (tail.length < 2) return []; const xs = tail[0][0], S = q => [M.a * q[0] + M.c * q[1] + M.e, M.b * q[0] + M.d * q[1] + M.f], vis = q => q[0] >= cb.left - 4 && q[0] <= cb.right + 4;
   const out = [{ lac: true, pts: tail.map(S).filter(vis) }];
-  for (const e of pl) { if (e === lac || !/--(pw|hr|brl|drl)/.test(st(e) || '')) continue; const q = pts(e).filter(q => q[0] >= xs && q[0] <= xe + 1).map(S).filter(vis); if (q.length > 1) out.push({ lac: false, pts: q }); }
+  for (const e of pl) { if (e === lac || !/--(pw|hr|brl|drl)/.test(st(e) || '')) continue; let seg = [];   /* 0.80: only the bits above the LT1 bar burn, each its own little fire */
+    for (const q of pts(e)) { if (q[0] >= xs && q[0] <= xe + 1 && q[1] < yl - 2) seg.push(q); else { if (seg.length > 1) out.push({ lac: false, pts: seg.map(S).filter(vis) }); seg = []; } }
+    if (seg.length > 1) out.push({ lac: false, pts: seg.map(S).filter(vis) }); }
   return out; }
 window.__driftFire = { set: (f, g) => { FIRE.force = f; FIRE.gforce = g == null ? null : g; fireShow(f); }, at: fireAt, FIRE };
 /* the sayings while the card burns (shown even with words off), in three heats; a new one every 50 s (he asked) */
@@ -1445,7 +1532,7 @@ function mapDraw(force) { if (!MAP.on) return; const now = Date.now(); if (!forc
   $('mapG').innerHTML = `<polyline points="${under}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>` + segs
     + `<circle cx="${L0[0]}" cy="${L0[1]}" r="7" fill="#fff" stroke="#16a34a" stroke-width="4"/><circle cx="${L1[0]}" cy="${L1[1]}" r="16" fill="#3b82f6" fill-opacity=".22"/><circle cx="${L1[0]}" cy="${L1[1]}" r="8.5" fill="#3b82f6" stroke="#fff" stroke-width="3"/>`;
   const mi = ride.d && ride.d.length ? ride.d[ride.d.length - 1] / 1609.344 : null; $('mapInfo').textContent = mi != null ? mi.toFixed(2) + ' mi' : ''; }
-function mapOpen(on) { MAP.on = on; $('mapS').classList.toggle('on', on); $('mapS').setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) { MAP.key = ''; MAP.fol = !(ride && (ride.done || ride.review)); MAP.fitDone = false; setTimeout(() => mapDraw(true), 30); } }
+function mapOpen(on) { MAP.on = on; if (on) setTimeout(mapTop, 0); $('mapS').classList.toggle('on', on); $('mapS').setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) { MAP.key = ''; MAP.fol = !(ride && (ride.done || ride.review)); MAP.fitDone = false; setTimeout(() => mapDraw(true), 30); } }
 $('bMap').onclick = () => mapOpen(true); $('mapBack').onclick = () => mapOpen(false);
 for (const b of $('mapL').children) b.onclick = () => { MAP.l = b.dataset.l; try { localStorage.setItem('driftLiveMapL', MAP.l); } catch (e) {} MAP.key = ''; mapDraw(true); };
 $('mapFol').onclick = () => { MAP.fol = !MAP.fol; mapDraw(true); };
@@ -1466,6 +1553,19 @@ $('mapV').addEventListener('wheel', e => { e.preventDefault(); const b = $('mapV
     if (dx < 0 && !MAP.on && !(el.closest && el.closest('#chart, .wrap, input, select, textarea'))) mapOpen(true);
     else if (dx > 0 && MAP.on && el.closest && el.closest('#mapH')) mapOpen(false); }, { passive: true }); }
 window.addEventListener('resize', () => { if (MAP.on) { MAP.key = ''; mapDraw(true); } });
+/* 0.80 (he asked): the map's top line repeats the main screen's devices, signal and clock, plus the phone's connection, for safety outdoors.
+   A web page can't read the real band (4G or 5G) or the signal in dBm: Chrome on Android gives the connection type (cell or Wi-Fi) and how fast it measures it,
+   capped at a '4G' class, so the bars show measured quality (round trip and speed), not the radio. Other browsers show only online or offline. */
+function mapNet() { const e = $('mapNet'); if (!e) return; const c = navigator.connection, on = navigator.onLine !== false;
+  let n = 0, t = on ? 'Online' : 'No signal', tip = '';
+  if (on && c) { const kind = c.type === 'wifi' ? 'Wi-Fi' : c.type === 'cellular' ? 'Cell' : c.type === 'ethernet' ? 'Wired' : '', eff = (c.effectiveType || '').replace('slow-2g', '2G').toUpperCase(), dl = +c.downlink || 0, rt = +c.rtt || 0;
+    n = !rt && !dl ? 2 : rt <= 120 && dl >= 5 ? 4 : rt <= 250 && dl >= 1.5 ? 3 : rt <= 500 && dl >= 0.4 ? 2 : 1; t = [kind, kind === 'Wi-Fi' || kind === 'Wired' ? '' : eff].filter(Boolean).join(' ') || 'Online';
+    tip = `${dl ? dl + ' Mb/s' : ''}${rt ? ' · ' + rt + ' ms' : ''} (measured by the browser; it can't tell 4G from 5G)`; }
+  else if (on) n = 3;
+  const bars = [0, 1, 2, 3].map(i => `<rect x="${i * 4}" y="${9 - i * 3}" width="3" height="${3 + i * 3}" rx=".6" fill="currentColor" opacity="${i < n ? 1 : 0.25}"/>`).join('');
+  e.className = 'mapNet' + (on ? '' : ' bad'); e.title = tip; e.innerHTML = `<svg viewBox="0 0 15 12" width="15" height="12">${bars}</svg>${t}`; }
+function mapTop() { if (!MAP.on) return; $('mapDev').innerHTML = $('devS').innerHTML; const sg = document.querySelector('.lrow .sigS'); $('mapSig').innerHTML = sg ? sg.innerHTML : ''; $('mapClk').textContent = $('clock').textContent; mapNet(); }
+setInterval(mapTop, 1000); addEventListener('online', mapTop); addEventListener('offline', mapTop); try { navigator.connection.addEventListener('change', mapTop); } catch (e) {}
 window.__driftMap = { MAP, mapPts, mapDraw, mapOpen };
 /* 0.74 (he asked): the LT1 line card is filled before any ride is drawn, so the second row always has all eight cards */
 function keyNums(w, h, f) { $('knP').textContent = w; $('knH').textContent = h; $('knL').textContent = S.lt1.toFixed(1); $('knB').textContent = f ? '' : (+S.brLt1 || 32); }   /* 0.79: the LT1 line's numbers over the legend */
@@ -1481,7 +1581,8 @@ function cue(z) {
   if (z === 'g' && S.sndH) return;   /* 0.54: half sound: green is a beep, no voice */
   if (S.sndH && lastCue && lastCue.z === z && ride && ride.t - lastCue.t < 120) return;   /* 0.55: half sound never repeats the same zone voice within 2 min */
   if (ride) lastCue = { z, t: ride.t };
-  say(z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z], z === 'g' ? 400 : z === 'y' ? 700 : 950);
+  const vt = z === 'r' && foot() ? 'Red. Over L T 1. Slow down a little.' : SAY[z]; say(vt, z === 'g' ? 400 : z === 'y' ? 700 : 950);
+  if (z === 'r' && ride && !demo && !ride.done) logEv('voice: ' + vt);   /* 0.80 (he asked): only the voice going into red is saved */
 }
 // 0.40: push cues. After 20 min (or the warm-up if longer), when the 3-min alpha 1 is 0.92 or more and heart rate is over 5 bpm under the cap,
 //   at most once every 10 min: a serious cue, or about 1 in 3 times a funny one from the tier (his idea and his taste, 15 Dec 2026)
@@ -1558,7 +1659,7 @@ function sigCheck(ar) {
   if (sigBad === 6 && !sigWarned && +S.snd) { sigWarned = true; beep(330, 2); say('Poor heart signal. Wet or move the strap.', 700, true); }
 }
 // 0.30: replay an opened ride at 1 to 50x: the ride is cut at the play-head and drawn as if it were live
-const SPEEDS = [1, 2, 3, 4, 5, 10, 20, 30, 50, 100], PS = ['p', 'h', 'c', 'sp', 'gr', 'd', 'al'], EV = ['alpha', 'lac', 'art', 'br', 'brRaw'];
+const SPEEDS = [1, 2, 3, 4, 5, 10, 20, 30, 50, 100], PS = ['p', 'h', 'c', 'sp', 'gr', 'd', 'al'], EV = ['alpha', 'lac', 'art', 'br', 'brRaw', 'room', 'out'];
 let rp = null;
 function rpCut(full, t) { const c = Object.assign({}, full, { t, tFull: full.t }); for (const k of PS) if (Array.isArray(full[k])) c[k] = full[k].slice(0, t); for (const k of EV) if (Array.isArray(full[k])) c[k] = full[k].filter(q => q[0] <= t); return c; }
 function rpShow() { $('rpRow').hidden = !(ride && (ride.review || rp)) || !!(timer && !demo); $('bRp').textContent = rp && rp.on ? '❚❚ Pause' : rp ? '▶ Resume ' + mmss(Math.floor(rp.t)) : pick != null ? '▶ Play from ' + mmss(pick) : '▶ Play'; $('bSpd').textContent = (S.rpSpd || 10) + '×'; if (fitChart() && ride) draw(); }
@@ -1571,8 +1672,16 @@ $('bRp').onclick = () => {
   rpShow(); };
 /* 0.64 (he asked): the Demo ride speed (1–50×, 30× to start) and the gap between Demo 2 lines are buttons, kept in Settings storage; a speed change applies at once */
 const D2GAPS = [0.5, 2, 5, 10, 20], dSpd = () => S.dSpd || 30;
-function demoBtns() { $('bDemo').textContent = 'Demo ride · ' + dSpd() + '×'; $('bDSpd').textContent = 'Demo speed ' + dSpd() + '×'; $('bD2Gap').textContent = 'Demo 2: ' + (S.d2Gap || 2) + ' s apart'; }
-function keepS() { try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} }
+function demoBtns() { const on = !!(demo && timer); $('bDemo').textContent = on ? 'Stop demo' : 'Demo ride'; $('bDemo').classList.toggle('on', on); $('bDSpd').textContent = dSpd() + '×'; $('bDFire').setAttribute('aria-pressed', String(!!S.dFire)); $('bD2Gap').textContent = 'Demo 2: ' + (S.d2Gap || 2) + ' s apart'; }
+/* 0.80 (he asked): an opened ride plays back with the settings it was ridden with; the saved settings for future rides are not changed.
+   A setting changed during playback is kept for later too. A new ride (or another file) puts his own settings back first. */
+const RS_SKIP = ['v', 'zip', 'zipLL', 'fbDb', 'fbKey', 'fb', 'lvName', 'lvPv', 'noFire', 'tF'], RS = { own: null, applied: null };
+function rideSOn(st) { rideSOff(); if (!st || typeof st !== 'object') return; RS.own = JSON.parse(JSON.stringify(S)); RS.applied = {};
+  for (const k of Object.keys(st)) if (!RS_SKIP.includes(k) && k in S && typeof st[k] === typeof S[k]) { S[k] = st[k]; RS.applied[k] = JSON.stringify(st[k]); } }
+function rideSOff() { if (!RS.own) return; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, RS.own); RS.own = null; RS.applied = null; }
+function keepS() { let out = S;
+  if (RS.own) { for (const k of Object.keys(S)) { const j = JSON.stringify(S[k]); if (k in RS.applied ? j !== RS.applied[k] : j !== JSON.stringify(RS.own[k])) { RS.own[k] = JSON.parse(j); if (k in RS.applied) RS.applied[k] = j; } } out = RS.own; }
+  try { localStorage.setItem('driftLiveSettings', JSON.stringify(out)); } catch (e) {} }
 $('bDSpd').onclick = () => { const i = SPEEDS.indexOf(dSpd()); S.dSpd = SPEEDS[(i + 1) % SPEEDS.length]; keepS(); demoBtns(); if (demo && timer) { clearInterval(timer); timer = setInterval(tick, 1000 / dSpd()); } msg('Demo ride speed ' + dSpd() + '×.'); };
 $('bD2Gap').onclick = () => { const i = D2GAPS.indexOf(S.d2Gap || 2); S.d2Gap = D2GAPS[(i + 1) % D2GAPS.length]; keepS(); demoBtns(); msg('Demo 2: ' + S.d2Gap + ' s between lines' + (d2 ? ' (from the next line).' : '.')); };
 demoBtns();
@@ -1584,6 +1693,8 @@ $('sndB').onclick = () => { if (S.mute) { S.mute = false; S.sndH = false; } else
 $('qDot').onclick = $('qDot2').onclick = () => { if (S.quiet) { S.quiet = false; S.quietH = false; } else if (S.quietH) { S.quiet = true; S.quietH = false; } else S.quietH = true; document.body.classList.toggle('quiet', !!S.quiet); document.body.classList.toggle('qhalf', !!S.quietH); msg(S.quiet ? 'Words off.' : S.quietH ? 'Half words: shown only in yellow and red; no green banners; CLI words hidden.' : 'Words on.'); try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} if (ride) render(); else fitChart(); };
 $('sPv').value = S.pv || 's';
 $('sPv').onchange = () => { S.pv = $('sPv').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} };
+$('sZip').value = S.zip || ''; $('sZip').onchange = () => { const z = $('sZip').value.trim(); if (z && !/^\d{5}$/.test(z)) { msg('A ZIP code is 5 digits.'); $('sZip').value = S.zip || ''; return; }
+  S.zip = z; delete S.zipLL; keepS(); Object.assign(OUT, { t: null, h: null, aqi: null, err: '' }); if (z) outGet(true).then(() => msg(S.zipLL ? 'Outside weather for ' + S.zipLL.n + '.' : 'No place found for ZIP ' + z + '.')); else { try { envDraw(ride); } catch (e) {} } };   /* 0.80 (he asked) */
 const fireSet = (off, load) => { S.noFire = off; $('sFire').value = off ? '0' : '1'; document.body.classList.toggle('nofire', off); if (load) return; keepS(); if (ride) render(); };
 fireSet(!!S.noFire, true);   /* (on load it saves nothing, so a new rider still gets the quick start) */ $('sFire').onchange = () => fireSet($('sFire').value === '0'); $('fireB').onclick = () => { fireSet(!S.noFire); msg(S.noFire ? 'Alpha 1 fire off.' : 'Alpha 1 fire on.'); };   /* he asked: a switch on the card, under the words dot */   /* he asked (21 Dec): the fire can be switched off */
 $('sPc').value = S.allc ? '1' : '0'; document.body.classList.toggle('allc', !!S.allc);
@@ -1594,8 +1705,8 @@ $('sSnd').value = String(S.snd); $('sSnd').onchange = () => { S.snd = +$('sSnd')
 // ---- controls
 async function keepAwake() { try { wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (timer && document.visibilityState === 'visible') keepAwake(); });
-function start() { $('bDStop').hidden = !demo; audioOn(); rpEnd(); if (d2) demo2Stop(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / dSpd() : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
-function stop() { if (timer && !demo) { tick(); stopAt(); } clearInterval(timer); timer = null; $('bDStop').hidden = true; $('bGo').textContent = ride && !ride.done ? 'Resume' : 'Start'; lockMode(); try { wake && wake.release(); } catch (e) {} save(); }
+function start() { rideSOff(); $('bDStop').hidden = !demo; audioOn(); rpEnd(); if (d2) demo2Stop(); live.lastTick = Date.now(); setTimeout(rpShow, 0); if (!ride || ride.done) { ride = newRide(); follow = true; applyMode(); msg(''); } setTimeout(lockMode, 1500); if (!demo) { (ride.segs = ride.segs || []).push([Date.now(), ride.t]); logEv('start'); } if (!timer) timer = setInterval(tick, demo ? 1000 / dSpd() : 250); $('bGo').textContent = 'Pause'; keepAwake(); }
+function stop() { if (timer && !demo) { tick(); stopAt(); } clearInterval(timer); timer = null; $('bDStop').hidden = true; try { demoBtns(); } catch (e) {} $('bGo').textContent = ride && !ride.done ? 'Resume' : 'Start'; lockMode(); try { wake && wake.release(); } catch (e) {} save(); }
 function stopAt() { if (ride && !demo && timer) { ride.stops = (ride.stops || []).concat([Date.now()]); logEv('pause'); } }
 function save() { if (!ride || demo || ride.review) return; ride.savedAt = Date.now(); try { localStorage.setItem('driftLiveRide', JSON.stringify(ride)); } catch (e) { msg('Phone storage is full: tap Finish & save soon so nothing is lost.'); } }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
@@ -1645,34 +1756,41 @@ function buildFit(r) {
   def(1, 21, [[253, 4, 0x86], [0, 1, 0], [1, 1, 0], [4, 1, 2]]);
   // developer fields (Drift Lab Live's own): alpha 1, lactate estimate, artifacts in the last minute; breathing goes in the standard field
   def(7, 207, [[1, 16, 0x0d], [3, 1, 2]]); put(7, [[0x44,0x52,0x49,0x46,0x54,0x4c,0x49,0x56,0x45,0x30,0x30,0x30,0x30,0x30,0x30,0x31], 0]);
-  const DF = [['alpha1', ''], ['lactate_est', 'mmol/L'], ['artifacts_1min', '%'], ['effort_watts', 'W'], ['humidity', '%'], ['room_temp', 'C']], FOOT = !!r.mode && r.mode !== 'ride' && !!r.sp;
+  const DF = [['alpha1', ''], ['lactate_est', 'mmol/L'], ['artifacts_1min', '%'], ['effort_watts', 'W'], ['humidity', '%'], ['room_temp', 'C'], ['out_temp', 'C'], ['out_humidity', '%'], ['aqi', 'US AQI']], FOOT = !!r.mode && r.mode !== 'ride' && !!r.sp;
   DF.forEach((d, i) => { const nm = Array.from(d[0].padEnd(16, '\0')).map(c => c.charCodeAt(0)), un = Array.from(d[1].padEnd(8, '\0')).map(c => c.charCodeAt(0)); defs[8] = null; u8(0x40 | 8); u8(0); u8(0); u16(206); u8(5); [[0, 1, 2], [1, 1, 2], [2, 1, 2], [3, 16, 7], [8, 8, 7]].forEach(f => { u8(f[0]); u8(f[1]); u8(f[2]); }); u8(8); u8(0); u8(i); u8(0x88); nm.forEach(u8); un.forEach(u8); });
   u8(0x60 | 2); u8(0); u8(0); u16(20); const RF = [[253, 4, 0x86], [3, 1, 2], [4, 1, 2], [7, 2, 0x84], [108, 2, 0x84], [0, 4, 0x85], [1, 4, 0x85], [5, 4, 0x86], [73, 4, 0x86], [78, 4, 0x86], [9, 2, 0x83], [13, 1, 1]]; u8(RF.length); RF.forEach(f => { u8(f[0]); u8(f[1]); u8(f[2]); }); u8(DF.length); for (let i = 0; i < DF.length; i++) { u8(i); u8(4); u8(0); }
   const f32 = v => { const dv = new DataView(new ArrayBuffer(4)); if (v == null || !isFinite(v)) dv.setUint32(0, 0xffffffff, true); else dv.setFloat32(0, v, true); for (let i = 0; i < 4; i++) u8(dv.getUint8(i)); };
   const roomNear = (R, k) => { if (!R || !R.length) return null; let lo = 0, hi = R.length - 1, b = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (R[m][0] <= k) { b = R[m]; lo = m + 1; } else hi = m - 1; } if (!b && R[0][0] - k <= 90) b = R[0]; return b && k - b[0] <= 90 ? b : null; };   // room temperature (record field 13, deg C) and humidity (developer field), nearest kept reading within 90 s
+  const outNear = (R, k) => { let b = null; for (const q of R || []) { if (q[0] <= k) b = q; else break; } return b && k - b[0] <= 3600 ? b : null; };
   const at = (arr, k, maxAge) => { let lo = 0, hi = (arr || []).length - 1, b = null; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m][0] <= k) { b = arr[m]; lo = m + 1; } else hi = m - 1; } return b && k - b[0] <= maxAge ? b[1] : null; };
-  def(3, 78, [[0, 10, 0x84]]);
-  const rr = r.rr || []; let ri = 0, pend = [];
-  const flushRR = all => { while (pend.length >= 5 || (all && pend.length)) { const g = pend.splice(0, 5); while (g.length < 5) g.push(0xffff); put(3, [g]); } };
+  def(3, 78, [[0, 10, 0x84]]); def(14, 0xff05, [[0, 20, 0x86]]); def(15, 0xff06, [[0, 2, 0x84]]);
+  const rr = r.rr || [], B0 = (fts(t0) + FE) * 1000; let ri = 0, pend = [];
+  /* 0.80: each hrv group of five beats is followed by maker message 0xFF05 with each beat's time (ms from the first record), and each timer start by 0xFF06 with its milliseconds, so beats and pauses come back on time; other apps skip both */
+  const flushRR = all => { while (pend.length >= 5 || (all && pend.length)) { const g = pend.splice(0, 5); while (g.length < 5) g.push([0xffff, 0xffffffff]); put(3, [g.map(x => x[0])]); u8(14); g.forEach(x => u32(x[1])); } };
   let si = 0, sti = 0;
   for (let k = 0; k < n; k++) {
     const ts = tsOf(k);
-    while (si < segs.length && segs[si][1] <= k) { put(1, [fts(segs[si][0]), 0, 0, 0]); si++; }
+    while (si < segs.length && segs[si][1] <= k) { put(1, [fts(segs[si][0]), 0, 0, 0]); u8(15); u16(segs[si][0] % 1000); si++; }
     { const kk = k + 1, br = at(r.br, kk, 40), a1 = at(r.alpha, kk, 30), la = at(r.lac, kk, 30), ar = at(r.art, kk, 15);
       u8(2); u32(fts(ts)); u8(hr8(H[k])); u8(FOOT ? 255 : cad8(C[k])); u16(FOOT ? 0xffff : Math.min(65534, Math.max(0, P[k] | 0))); u16(br != null ? Math.round(br * 100) : 0xffff);
       const ll = FOOT && r.ll[k], sc = 2147483648 / 180, sp = FOOT ? r.sp[k] : null, al = FOOT ? r.al[k] : null;
       u32(ll ? Math.round(ll[0] * sc) : 0x7fffffff); u32(ll ? Math.round(ll[1] * sc) : 0x7fffffff); u32(FOOT && r.d[k] != null ? Math.round(r.d[k] * 100) : 0xffffffff);
       u32(sp != null ? Math.round(sp * 1000) : 0xffffffff); u32(al != null ? Math.round((al + 500) * 5) : 0xffffffff); u16(FOOT && r.gr[k] != null ? Math.round(r.gr[k] * 10000) : 0x7fff);
       const rm = roomNear(r.room, kk); u8(rm ? Math.max(-127, Math.min(126, Math.round(rm[1]))) : 0x7f);
-      f32(a1); f32(la); f32(ar != null && ar >= 0 ? ar * 100 : null); f32(FOOT ? P[k] : null); f32(rm ? rm[2] : null); f32(rm ? rm[1] : null); }
-    while (ri < rr.length && r.start + rr[ri][0] <= ts + 1000) { pend.push(Math.min(65534, Math.round(rr[ri][1]))); ri++; }
+      f32(a1); f32(la); f32(ar != null && ar >= 0 ? ar * 100 : null); f32(FOOT ? P[k] : null); f32(rm ? rm[2] : null); f32(rm ? rm[1] : null);
+      const oq = outNear(r.out, kk); f32(oq ? oq[1] : null); f32(oq ? oq[2] : null); f32(oq ? oq[3] : null); }   /* 0.80: outside temperature, humidity and AQI */
+    while (ri < rr.length && r.start + rr[ri][0] <= ts + 1000) { pend.push([Math.min(65534, Math.round(rr[ri][1])), Math.max(0, Math.round(r.start + rr[ri][0] - B0))]); ri++; }
     flushRR(false);
     if (k + 1 < n && sti < stops.length && stops[sti] <= tsOf(k + 1)) { put(1, [fts(stops[sti]), 0, 4, 0]); sti++; }
   }
+  while (ri < rr.length) { pend.push([Math.min(65534, Math.round(rr[ri][1])), Math.max(0, Math.round(r.start + rr[ri][0] - B0))]); ri++; }   // beats in the last second
   flushRR(true);
   put(1, [fts(tEnd), 0, 4, 0]);
   // the ride log (sensor drops and reconnects, pauses, phone gaps, GPS) as text, one message per line: maker-specific message 0xFF01, which other apps skip (0.76)
   const LG = (r.log || []).filter(e => e && isFinite(e[0])); if (LG.length) { def(10, 0xff01, [[253, 4, 0x86], [0, 48, 7]]); for (const e of LG) put(10, [fts(r.start + e[0]), Array.from(String(e[1]).slice(0, 47).padEnd(48, '\0')).map(c => c.charCodeAt(0) < 128 ? c.charCodeAt(0) : 63)]); }
+  { const st = r.meta && r.meta.settings ? JSON.stringify(r.meta.settings).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) : ''; if (st) { def(11, 0xff02, [[0, 48, 7]]); for (let i = 0; i < st.length; i += 47) put(11, [Array.from(st.slice(i, i + 47).padEnd(48, '\0')).map(c => c.charCodeAt(0) < 128 ? c.charCodeAt(0) : 63)]); } }   /* 0.80: the settings at the time, as text in maker message 0xFF02 (other apps skip it) */
+  { const st = r.meta && r.meta.devices ? JSON.stringify(r.meta.devices).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) : ''; if (st) { def(12, 0xff03, [[0, 48, 7]]); for (let i = 0; i < st.length; i += 47) put(12, [Array.from(st.slice(i, i + 47).padEnd(48, '\0')).map(c => c.charCodeAt(0) < 128 ? c.charCodeAt(0) : 63)]); } }   /* 0.80 (he asked): device names and batteries in full, as text in maker message 0xFF03 */
+  { const W = { chat: r.chat || [], vw: r.vw || [] }, st = W.chat.length || W.vw.length ? JSON.stringify(W).replace(/[\u0080-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) : ''; if (st) { def(13, 0xff04, [[0, 48, 7]]); for (let i = 0; i < st.length; i += 47) put(13, [Array.from(st.slice(i, i + 47).padEnd(48, '\0')).map(c => c.charCodeAt(0))]); } }   /* 0.80 (he asked): live chat and viewer counts */
   const tt = n * 1000, ah = hr8(avg(hv)), mh = hv.length ? hr8(Math.max(...hv)) : 255, ap = Math.round(avg(P)), mp = P.length ? Math.max(...P) : 0, ac = Math.round(avg(C.filter(v => v > 0)));
   def(4, 19, [[253, 4, 0x86], [2, 4, 0x86], [7, 4, 0x86], [8, 4, 0x86], [0, 1, 0], [1, 1, 0], [15, 1, 2], [16, 1, 2], [17, 1, 2], [19, 2, 0x84], [20, 2, 0x84], [25, 1, 0], [39, 1, 0], [9, 4, 0x86]]);
   const SPT = r.mode === 'hike' ? [17, 0] : r.mode === 'run' ? [1, 0] : [2, 6], DIS = FOOT && n ? Math.round((r.d[n - 1] || 0) * 100) : 0xffffffff, AP = FOOT ? 0xffff : ap, MP = FOOT ? 0xffff : mp, AC = FOOT ? 255 : ac || 255;
@@ -1714,11 +1832,29 @@ function buildFit(r) {
   if (!had && !VID && (!navigator.webdriver || q === '2')) setTimeout(() => { try { $('dQs').showModal(); } catch (e) {} }, 300);
 }
 $('bSet').onclick = () => $('dSet').showModal(); $('bAbout').onclick = () => $('dAbout').showModal();
+/* 0.80 (he asked): hold a card for its explanation: a short summary, the formula, why that formula, and the sources */
+const EXK = [['.tile.pw', 'power'], ['.tile.hr', 'hr'], ['#laT', 'alpha'], ['.tile.zt', 'zone'], ['.cliT', 'cli'], ['#fuT', 'fuel'], ['#carbT', 'fuel'], ['#envT', 'room'], ['#cadT', 'cadence'], ['.voT', 'vo2c'],
+  ['#vmx', 'vo2max'], ['#e1v', 'lt1'], ['#e2v', 'lt2'], ['#rcT', 'recovery'], ['#devT', 'devices'], ['#vwT', 'chat'], ['.kgT', 'weight'], ['#chart', 'chart'], ['#load', 'load'], ['#devS', 'devices']];
+for (const [q, k] of EXK) document.querySelectorAll(q).forEach(e => (e.closest('.tile') || e).dataset.ex = k);
+{ const g = $('sg'); if (g) (g.closest('.sigS') || g.parentElement || g).dataset.ex = 'signal'; }
+const EXPL = {"hr":{"t":"Heart rate","s":"Heart rate shows how hard your heart is working, not your legs. It lags power by a minute or two and drifts up on long rides as you warm up, lose fluid and tire, so the same watts cost more beats late in a ride. Reserve % is where you sit between resting and max. The Polar H10 matters because it is a chest strap that reads the heart's electrical signal, like a hospital ECG, and times every beat to the millisecond. Wrist sensors guess from blood flow and smooth the beats together. That exact beat timing is what makes alpha 1, the lactate estimate and breathing rate possible.","f":"Heart rate = average of the last 5 s<br>Reserve % = (HR − rest) ÷ (max − rest) × 100<br>rest = this morning's check, else Settings (45) · max = Settings (191)","w":"Heart-rate reserve tracks oxygen-use reserve almost one to one in cycling, so it means the same thing whatever your resting heart rate. In studies the H10 gave 99.6% clean beat timings, against 89.8% for a hospital Holter ECG during exercise.","src":["<a href=\"https://doi.org/10.1007/s00421-019-04142-5\" target=\"_blank\" rel=\"noopener\">Gilgen-Ammann et al. 2019, Eur J Appl Physiol: H10 vs ECG</a>","<a href=\"https://doi.org/10.3390/s22176536\" target=\"_blank\" rel=\"noopener\">Schaffarczyk et al. 2022, Sensors: H10 validity for HRV</a>","Swain &amp; Leutholtz 1997, Med Sci Sports Exerc 29:410: heart-rate reserve = oxygen reserve","<a href=\"https://doi.org/10.1016/s0735-1097(00)01054-8\" target=\"_blank\" rel=\"noopener\">Tanaka et al. 2001, J Am Coll Cardiol: max HR = 208 − 0.7 × age</a>"]},"power":{"t":"Power","s":"Power is the work you are actually doing, in watts, measured by the trainer. It reacts instantly and does not drift with heat or tiredness the way heart rate does: power is the output, heart rate is the cost. The big number is 3-second power; 10 s, 30 s and the ride average smooth out the bumps. VI (variability) is normalised power ÷ average: 1.00 is perfectly steady. Power meters began with Ulrich Schoberer in Germany, who patented a crank power meter in 1986. His SRM went on sale around 1989 and pros like Greg LeMond used it in the early 1990s. Cheaper hub meters followed in the late 1990s, and Allen and Coggan's 2006 book made FTP and TSS mainstream.","f":"Each second = mean of the trainer's readings in that second<br>3 s, 10 s, 30 s, ride = rolling means<br>NP = (mean of 30-s power⁴)^¼ · VI = NP ÷ average","w":"Rolling averages are the standard way to tame second-to-second spikes. NP, IF and TSS are Coggan's definitions, used by TrainingPeaks, intervals.icu, Garmin and most power apps.","src":["<a href=\"https://en.wikipedia.org/wiki/Schoberer_Rad_Me%C3%9Ftechnik\" target=\"_blank\" rel=\"noopener\">SRM history (Schoberer Rad Messtechnik)</a>","<a href=\"https://pubmed.ncbi.nlm.nih.gov/15235334/\" target=\"_blank\" rel=\"noopener\">Gardner et al. 2004, Med Sci Sports Exerc: SRM and PowerTap accuracy</a>","<a href=\"https://www.trainingpeaks.com/learn/articles/what-is-threshold-power/\" target=\"_blank\" rel=\"noopener\">Allen &amp; Coggan, Training and Racing with a Power Meter (2006)</a>"]},"alpha":{"t":"Alpha 1 · lactate est.","s":"Alpha 1 (DFA alpha 1) reads the pattern in the tiny changes between heartbeats. Riding easy, the gaps vary in a rich, fractal way and alpha 1 sits near 1.0. As effort rises the nervous system locks the rhythm down and the pattern turns random, so alpha 1 falls. Studies tie 0.75 to the first threshold (about 2 mmol) and 0.5 to the second (about 4 mmol) in fresh ramp tests. The app uses your own line instead: red starts at 0.545, which your rides pinned at 2.1 mmol. The lactate number is not measured: it is read off a scale through four points. No study gives a formula from alpha 1 to mmol, so trust it to about ±1 mmol, and less in red, where alpha 1 is noisier and also falls with tiredness on long rides. Because alpha 1 drifts down on long steady rides, the colours and lactate add 0.04 for each hour after the warm-up (at most 0.08); the big number stays raw. In red the scale is kept calm on purpose: 4.0 mmol sits at 0.40, anything higher shows \"> 4\", and the number can change by at most 1.2 mmol a minute.","f":"Alpha 1: last 2 min of beats, every 5 s; bad beats dropped (refused if over 5%); box sizes 4–16 beats; shown as a 3-min average<br>Lactate: 1.25+ → 0.7 mmol · 1.0 → 1.2 · your line 0.545 → 2.1 · 0.40 → 4.0 · over 4 shows \"&gt; 4\"<br>Speed limit: the mmol moves at most 0.1 per 5-s update (1.2 mmol a minute)<br>Green 0.62+ · orange 0.55–0.61 · red 0.54 and under<br>Time allowance: zones and lactate use alpha 1 + 0.04 × hours after warm-up (max + 0.08)","w":"Box sizes 4–16 on a 2-minute window is the method used in the Rogers and Gronwald studies that tied alpha 1 to the thresholds. The lactate scale joins those anchor points with straight lines, moved to your own LT1 line. The red part was made gentler (4.0 at 0.40, a speed limit, \"> 4\" instead of a number) because one ride's alpha 1 in red is noisy: the H10 agrees with an ECG much less closely at hard efforts (Schaffarczyk 2022), and at steady watts the old scale swung by 3 mmol in minutes.","src":["<a href=\"https://doi.org/10.3389/fphys.2020.596567\" target=\"_blank\" rel=\"noopener\">Rogers et al. 2021, Front Physiol: alpha 1 0.75 = first threshold</a>","<a href=\"https://doi.org/10.3390/jfmk6020038\" target=\"_blank\" rel=\"noopener\">Rogers et al. 2021, J Funct Morphol Kinesiol: alpha 1 0.5 = second threshold</a>","<a href=\"https://hdl.handle.net/11000/35248\" target=\"_blank\" rel=\"noopener\">Mateo-March et al. 2023, Eur J Sport Sci: elite cyclists with blood lactate</a>","<a href=\"https://doi.org/10.1186/s40798-023-00607-2\" target=\"_blank\" rel=\"noopener\">Kaufmann et al. 2023, Sports Med Open: review of HRV thresholds</a>"]},"zone":{"t":"Zone time","s":"How long you have spent in each alpha 1 colour. Colours use alpha 1 with the time allowance (+0.04 an hour after the warm-up). Green: 0.62 and up, under your LT1. Orange: 0.55 to 0.61, near LT1. Red: 0.54 and under, past LT1. These are your own lines, from your rides; the textbook line is 0.75. The × by each colour is the average load weight of that time (the same weights as Load at the top): under 1× in green means easy time counts for less than plain TSS, orange is 1.0–1.25×, red 1.5× and up.","f":"Zone from the latest alpha 1: red &lt; 0.545 · orange 0.545–0.615 · green &gt; 0.615<br>× = average load weight of those seconds","w":"Alpha 1 falls with intensity and crosses about 0.75 near the first threshold in studies, so colours from it follow the body rather than the power meter. Your lines are set lower from your own data.","src":["<a href=\"https://doi.org/10.3389/fphys.2020.596567\" target=\"_blank\" rel=\"noopener\">Rogers et al. 2021, Front Physiol</a>","<a href=\"https://www.frontiersin.org/articles/10.3389/fphys.2022.879071/full\" target=\"_blank\" rel=\"noopener\">Rogers &amp; Gronwald 2022, Front Physiol: review</a>"]},"cli":{"t":"CLI · cardiac load index","s":"CLI is heartbeats per minute for each watt per kilo: average heart rate ÷ average W/kg, after the warm-up. Lower is better: your heart is doing less work for the same output. It is the flip side of Joe Friel's efficiency factor (watts per heartbeat), scaled by your weight. CLI is the Drift Lab's own name, not a standard metric. Drift compares the two halves of the ride: if the second half is higher, your heart is paying more beats for the same watts because of heat, low fluid, low carbs or tiredness. Friel calls this aerobic decoupling and counts under 5% on a long steady ride as good aerobic endurance. The app is stricter than Friel: green up to 1.5%, orange to 2.5%, red over 2.5%; recovery adds time from 1.5% and carbs react over 2.5%.","f":"CLI = average HR ÷ (average watts ÷ kg) = kg ÷ EF<br>Drift = (second half − first half) ÷ first half × 100<br>Colours: green ≤ 1.5% · orange ≤ 2.5% · red &gt; 2.5%","w":"Heart rate per watt is the simplest live sign of strain on the heart. Its rise at the same power (cardiac drift) comes mainly from heat and fluid loss, which is what the drift catches. Dividing by kg keeps it comparable as your weight changes.","src":["<a href=\"https://help.trainingpeaks.com/hc/en-us/articles/204071724-Aerobic-Decoupling-and-Efficiency-Factor\" target=\"_blank\" rel=\"noopener\">TrainingPeaks: aerobic decoupling and efficiency factor</a>","<a href=\"https://www.trainingpeaks.com/learn/articles/aerobic-endurance-and-decoupling/\" target=\"_blank\" rel=\"noopener\">Friel: aerobic endurance and decoupling</a>","<a href=\"https://pubmed.ncbi.nlm.nih.gov/11337829/\" target=\"_blank\" rel=\"noopener\">Coyle &amp; González-Alonso 2001, Exerc Sport Sci Rev: cardiovascular drift</a>"]},"fuel":{"t":"Fuel","s":"What you are burning and losing, per hour and so far. Carbs: your last minute of power is turned into calories (23.5% efficiency, minus what you burn at rest). The share from carbs rises with power against your FTP: about 55% at 70% of FTP, 75% at 90%, 85% at FTP, nudged by your lactate estimate, and up to 8% more in a room over 25 °C. This is what you burn, not what to eat: most riders absorb about 60 g an hour, up to 90–120 with glucose and fructose mixes. Sweat is your sweat rate, 0.75 L/h easy up to 1.3 L/h hard, raised by a warm room and drift, and corrected by your weigh-ins (tap the card). * means no room sensor, 21 °C assumed. Sodium lost is sweat × 950 mg per litre. The labels say burned and lost on purpose: these are not eating or drinking targets.","f":"kcal/s = W ÷ 1000 ÷ 4.184 ÷ 0.235 − resting<br>Carbs g/h = kcal/h × carb share × heat ÷ 4<br>Sweat mL/h = 750 + 550 × effort (power vs LT1, alpha 1, room, drift) × your weigh-in factor<br>Sodium = sweat L × 950 mg","w":"Power gives the energy cost directly, and the carb share rises steeply with intensity relative to FTP. Sweat depends mostly on heat to lose (power) and the room, and varies two to three times between people, so weighing before and after is the recommended way to calibrate it.","src":["<a href=\"https://pubmed.ncbi.nlm.nih.gov/24791914/\" target=\"_blank\" rel=\"noopener\">Jeukendrup 2014, Sports Med: carbs during exercise (60–90 g/h)</a>","<a href=\"https://link.springer.com/article/10.1007/s00421-022-05019-w\" target=\"_blank\" rel=\"noopener\">Podlogar et al. 2022, Eur J Appl Physiol: 120 g/h</a>","<a href=\"https://pubmed.ncbi.nlm.nih.gov/17277604/\" target=\"_blank\" rel=\"noopener\">Sawka et al. 2007, ACSM fluid replacement position stand</a>","<a href=\"https://pubmed.ncbi.nlm.nih.gov/26070030/\" target=\"_blank\" rel=\"noopener\">Baker et al. 2016, J Sports Sci: sweat rate and sodium in athletes</a>"]},"room":{"t":"Room","s":"Left: room temperature (blue) and humidity (teal) from your Bluetooth sensor, with a bar for every 5 minutes. Right: outside temperature, humidity and air quality (US AQI) for your ZIP code, from Open-Meteo, a free weather service, every 15 minutes. The AQI is a model estimate, not a monitor reading. AQI colours follow the US scale: green 0–50 good, yellow 51–100 moderate, orange 101–150 unhealthy for sensitive groups, then red, purple and maroon. Heat sends blood to the skin and makes you sweat more, so heart rate drifts up at the same watts and you burn more carbs. That shows up as CLI drift and a lower alpha 1, not as lost fitness. Room temperature feeds the sweat and carb numbers; humidity and outside are shown only.","f":"Room: sensor reading every 30 s, saved with the ride<br>Outside: ZIP → place (once), then current temperature, humidity and US AQI every 15 min","w":"Temperature is the main outside driver of heart-rate drift, sweat and carb use on a trainer, so the other cards need it for context.","src":["<a href=\"https://doi.org/10.1152/physrev.00038.2020\" target=\"_blank\" rel=\"noopener\">Périard et al. 2021, Physiol Rev: exercise under heat stress</a>","<a href=\"https://open-meteo.com/en/docs/air-quality-api\" target=\"_blank\" rel=\"noopener\">Open-Meteo air quality API</a>","<a href=\"https://www.airnow.gov/sites/default/files/2020-05/aqi-technical-assistance-document-sept2018.pdf\" target=\"_blank\" rel=\"noopener\">US EPA: AQI categories</a>"]},"cadence":{"t":"Cadence","s":"Pedal turns a minute, from the trainer. Most riders settle around 85–100 rpm on long rides. Higher cadence moves strain from the muscles to the heart and lungs; lower cadence does the opposite.","f":"Average of the trainer's cadence readings over the last few seconds","w":"","src":[]},"vo2c":{"t":"VO2 cost","s":"How much oxygen your current effort is burning, worked out from your 30-second power and your weight, with the American College of Sports Medicine cycling equation: 7 ml for resting and spinning the legs, plus about 10.8 ml for every watt per kilo. Below it, the same in litres a minute. Compare it with your VO2max to see what share of your engine you are using. It assumes typical pedalling efficiency (about 23%) and was tested from 50 to 200 W, so at your watts it is stretched: an efficient rider uses a bit less than shown.","f":"VO2 (ml/kg/min) = 7 + 10.8 × 30-s watts ÷ kg<br>L/min = VO2 × kg ÷ 1000","w":"It is the ACSM leg-cycling equation, used in ACSM's exercise testing guidelines and clinical labs. The Drift Lab uses the same one, so the numbers match.","src":["<a href=\"https://www.depts.ttu.edu/ksm/_documents/grad/acsm_comps/6a_Formulas_for_Met_Calucations-Table_7.3.pdf\" target=\"_blank\" rel=\"noopener\">ACSM metabolic equations (table)</a>","ACSM's Guidelines for Exercise Testing and Prescription, metabolic calculations"]},"vo2max":{"t":"VO2max est.","s":"VO2max is the most oxygen you can use per kilo per minute: the size of your engine. This is an estimate, not a lab test. Before LT1 is found, it uses steady 2-minute stretches: your share of heart-rate reserve is close to your share of oxygen reserve, so it scales the oxygen cost up to max. Once this ride pins your LT1, it switches to the Drift Lab's model: FTP = LT1 ÷ 0.80, then two readings averaged, one from heart-rate reserve and one from extending your watts-per-heartbeat line to max heart rate. Once both are known the card shows their average, so it does not jump. Expect ±5% or more; trust the Lab's 10-day number over one ride.","f":"VO2(W) = 7 + 10.8 × W ÷ kg<br>Early: 3.5 + (VO2(watts) − 3.5) ÷ %HR reserve, averaged<br>Lab model: FTP = LT1 ÷ 0.80; reserve way = 3.5 + (VO2(FTP) − 3.5) × (max − rest) ÷ (169 − rest); line way = VO2(FTP + (max − 169) ÷ 0.30); Lab = average of the two<br>Shown: average of the Lab model and the early way, once both exist<br>Heart rate at FTP 169 (from your rides); max and rest from Settings","w":"The reserve way rests on Swain's finding that %HR reserve ≈ %oxygen reserve, the basis of ACSM intensity guidance. The line way is the classic sub-maximal test idea (Åstrand, YMCA): extend the heart rate vs watts line to max. Averaging the two evens out each one's bias.","src":["Swain &amp; Leutholtz 1997, Med Sci Sports Exerc 29:410","<a href=\"https://www.depts.ttu.edu/ksm/_documents/grad/acsm_comps/6a_Formulas_for_Met_Calucations-Table_7.3.pdf\" target=\"_blank\" rel=\"noopener\">ACSM metabolic equations</a>"]},"lt1":{"t":"LT1 est.","s":"LT1, the first lactate threshold, is the top of truly easy riding: lactate starts to rise above resting (about 2 mmol for you), breathing first deepens, and you can still talk in full sentences. The app finds it from this ride, without a blood test. It splits the ride after the warm-up into 2-minute pieces and pairs each piece's watts with its alpha 1. The first value comes 10 minutes after the warm-up and it refreshes every 10 minutes. A pause restarts the count: no piece crosses it, and pieces start again 2 minutes after you ride on. If at least 5 pieces sit right on your line (alpha 1 within 0.04 of 0.545), LT1 is their average watts. Otherwise it draws a line of alpha 1 against watts and reads where it crosses your line, if the ride crossed it. It uses the time-adjusted alpha 1 (+0.04 an hour after the warm-up), so long rides do not drag LT1 down.","f":"2-min pieces after warm-up (needs 5; none across a pause or in the 2 min after it; refreshed every 10 min)<br>≥ 5 pieces with |alpha 1 − 0.545| ≤ 0.04 → LT1 = their mean watts<br>else line fit: LT1 = watts where alpha 1 = 0.545<br>alpha 1 includes the time allowance: +0.04 per hour after warm-up, max +0.08","w":"Reading the watts where alpha 1 crosses a threshold value is how the heart-rate-variability threshold is found in the validation studies. Using steady pieces of a normal ride, not a ramp test, lets it update every ride.","src":["<a href=\"https://doi.org/10.3389/fphys.2020.596567\" target=\"_blank\" rel=\"noopener\">Rogers et al. 2021, Front Physiol</a>","<a href=\"https://hdl.handle.net/11000/35248\" target=\"_blank\" rel=\"noopener\">Mateo-March et al. 2023, Eur J Sport Sci</a>","<a href=\"https://doi.org/10.1186/s40798-023-00607-2\" target=\"_blank\" rel=\"noopener\">Kaufmann et al. 2023, Sports Med Open</a>"]},"lt2":{"t":"LT2 est.","s":"LT2, the second lactate threshold, is roughly the hardest effort you can hold steady for about an hour: above it lactate keeps climbing until you slow down. It is close to what power-meter riders call FTP (Andrew Coggan's term). The app does not measure LT2 directly: it takes this ride's LT1 and divides by 0.80, the Drift Lab's model that your LT1 sits at 80% of FTP. So it moves with the LT1 card. Well-trained riders often sit nearer 80–85%, less trained riders lower, and no study fixes 0.80, so check it now and then with a proper FTP test. The separate LT2 alarm uses alpha 1 under 0.50 (about 4 mmol).","f":"LT2 ≈ FTP = LT1 ÷ 0.80<br>W/kg = LT2 ÷ kg","w":"It gives an LT2 every ride without a maximal test, using a middle value for a trained amateur.","src":["<a href=\"https://www.trainingpeaks.com/learn/articles/what-is-threshold-power/\" target=\"_blank\" rel=\"noopener\">Allen &amp; Coggan: FTP</a>","<a href=\"https://doi.org/10.1519/JSC.0000000000003403\" target=\"_blank\" rel=\"noopener\">Lillo-Beviá et al. 2022, J Strength Cond Res: FTP vs lactate steady state</a>","<a href=\"https://doi.org/10.3390/jfmk6020038\" target=\"_blank\" rel=\"noopener\">Rogers et al. 2021, J Funct Morphol Kinesiol: alpha 1 0.5</a>"]},"recovery":{"t":"Recovery","s":"Hours until you are ready for your next training day, led by your alpha 1. Every second the app takes your heart-rate load (where your heart rate sits between resting and max, weighted so hard seconds count much more: TRIMP, Banister's method) and multiplies it by your alpha 1 weight, the same as Load: 0.6× when very easy, 1.0× at the top of green, 1.0–1.25× in orange, 1.5× and up in red, at most 3×. So steady green riding costs less, red costs more. Each point is worth 0.12 hours (the Drift Lab's own figure). CLI drift over 1.5% adds 3% per point, a high morning heart rate adds 5% a beat, a low morning HRV (RMSSD) adds 8% for each SD under your last 7 mornings (a high one takes up to 10% off), and hours left from recent rides are added. A guide, not a measurement.","f":"x = (HR − rest) ÷ (max − rest)<br>Load each minute = x × 0.64 × e^(1.92x) × alpha 1 weight<br>Hours = (0.12 × total × drift factor + carry-over) × morning factor, max 96<br>Morning factor = (1 + 0.05 × HR above 7-day average) × (1 − 0.08 × (z − 0.5)), z = ln RMSSD vs last 7 mornings in SD; 0.85–1.4","w":"Banister's TRIMP makes an hour near threshold cost far more than easy spinning. Weighting it by alpha 1 (your choice, 21 Dec) lets the body's own strain signal lead: the same heart rate costs less in green than in red. No study weights TRIMP by alpha 1; it is the app's own rule. A raised morning heart rate as a sign of fatigue is mainstream (Buchheit 2014); a drop in ln RMSSD beyond half a standard deviation of your own recent mornings is the usual HRV flag (Plews 2012, 2013).","src":["<a href=\"https://pubmed.ncbi.nlm.nih.gov/23852425/\" target=\"_blank\" rel=\"noopener\">Plews et al. 2013, Sports Med: HRV in elite athletes</a>","<a href=\"https://pubmed.ncbi.nlm.nih.gov/2246166/\" target=\"_blank\" rel=\"noopener\">Morton, Fitz-Clarke &amp; Banister 1990, J Appl Physiol</a>","<a href=\"https://polar.com/img/static/whitepapers/pdf/polar-training-load-pro-white-paper.pdf\" target=\"_blank\" rel=\"noopener\">Polar Training Load Pro white paper</a>","<a href=\"https://pubmed.ncbi.nlm.nih.gov/24578692/\" target=\"_blank\" rel=\"noopener\">Buchheit 2014, Front Physiol: monitoring with heart rate</a>"]},"load":{"t":"Load","s":"How much this ride has cost, in TSS-style points. It starts from Training Stress Score (Coggan's method, used by TrainingPeaks and most power apps): an hour at your FTP is 100 points, and normalised power counts surges more than steady watts. Then each second is weighted by your alpha 1: 0.6× when very easy, 1.0× at the top of green, 1.0–1.25× in orange, 1.5× in red, then 0.5× more for each extra mmol of estimated lactate, up to 3×. The small × is the average weight over the last 5 minutes. This weighting is the app's own idea; no study weights TSS by alpha 1. The recovery hours beside it come from the Recovery card.","f":"TSS = hours × NP × IF ÷ FTP × 100, IF = NP ÷ FTP<br>Load = TSS × average alpha 1 weight","w":"TSS is the standard power-based load. Weighting by alpha 1 makes the same watts cost more on a day the body is under more strain (heat, tiredness).","src":["<a href=\"https://www.trainingpeaks.com/learn/articles/normalized-power-intensity-factor-training-stress/\" target=\"_blank\" rel=\"noopener\">Coggan: NP, IF and TSS (TrainingPeaks)</a>"]},"signal":{"t":"Signal","s":"How clean your heartbeat data is. The strap times every beat; now and then it misses one, counts one twice or mistimes it. Each beat is checked against the 11 around it: more than 20% off their middle value, or impossible, counts as bad. The % is clean beats in the last minute; the second number is the whole ride's missed beats. Alpha 1 reads tiny patterns in beat timing, so a few bad beats bend it: studies find a small bias from 1–3% and a bigger one by 6%. So any alpha 1 window over 5% bad is dropped and you are warned. Wet the strap.","f":"Bad beat: |RR − median of 11| &gt; 20%, or under 250 ms or over 2.2 s<br>Signal % = 100 − bad % (last 60 s)","w":"Missed or extra beats add false short-term variation, which is exactly what alpha 1 measures.","src":["<a href=\"https://doi.org/10.3390/s21030821\" target=\"_blank\" rel=\"noopener\">Rogers et al. 2021, Sensors: artifacts and alpha 1</a>","<a href=\"https://doi.org/10.3390/s22176536\" target=\"_blank\" rel=\"noopener\">Schaffarczyk et al. 2022, Sensors: H10 validity</a>"]},"devices":{"t":"Devices","s":"What is connected over Bluetooth: heart rate strap, trainer and room sensor. The dot is green when connected, yellow when dropped, grey when not paired; the % is the battery the device reports. Names and batteries are saved in the ride file.","f":"","w":"","src":[]},"chat":{"t":"Viewers and chat","s":"When Watch live is on, people with your link watch the ride and chat. The number is how many are watching now, the line how that changed, then the peak, how many in all, the average and the message count. In a demo ride it shows made-up viewers and messages so you can see how it looks; nothing is sent. Chat and viewer counts are saved in the ride file.","f":"","w":"","src":[]},"weight":{"t":"Weight","s":"Your weight from Settings or the last weigh-in. It turns watts into W/kg and feeds VO2, CLI, fuel and sweat.","f":"","w":"","src":[]},"chart":{"t":"Chart","s":"Power (blue), heart rate (red), lactate estimate (gold), breathing (teal) and CLI drift (grey) over the ride. The white line is your LT1 line: each line is scaled so that its LT1 value sits on it (240 W, 154 bpm, 2.1 mmol, 32 breaths). Swipe to look back; Summary opens the ride summary.","f":"","w":"","src":[]}};
+let exSkip = 0;
+function exShow(k) { const E = EXPL[k]; if (!E) return; $('dExH').textContent = E.t;
+  $('exBody').innerHTML = '<p>' + E.s + '</p>' + (E.f ? '<h4>How it is worked out</h4><p class="exF">' + E.f + '</p>' : '') + (E.w ? '<h4>Why this way</h4><p>' + E.w + '</p>' : '') + (E.src && E.src.length ? '<h4>Sources</h4><ul class="exS">' + E.src.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '');
+  if (!$('dEx').open) $('dEx').showModal(); }
+{ let H = null; const end = () => { if (H) { clearTimeout(H.tm); H.el.classList.remove('hold'); H = null; } };
+  document.addEventListener('pointerdown', e => { if (e.button > 0) return; const el = e.target.closest('[data-ex]'); if (!el || e.target.closest('button,input,select,textarea,a,form,.qdot')) return; end();
+    H = { el, x: e.clientX, y: e.clientY, tm: setTimeout(() => { if (!H) return; const k = H.el.dataset.ex; end(); exSkip = Date.now(); exShow(k); }, 550) }; el.classList.add('hold'); });
+  document.addEventListener('pointermove', e => { if (H && Math.hypot(e.clientX - H.x, e.clientY - H.y) > 10) end(); });
+  ['pointerup', 'pointercancel', 'scroll'].forEach(n => document.addEventListener(n, end, true));
+  document.addEventListener('click', e => { if (Date.now() - exSkip < 900) { e.stopPropagation(); e.preventDefault(); exSkip = 0; } }, true);   /* the hold is not also a tap */
+  document.addEventListener('contextmenu', e => { if (e.target.closest('[data-ex]')) e.preventDefault(); }); }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-$('bDemo').onclick = () => { if (demo && timer) { $('bDSpd').onclick(); return; }   /* 0.70 (he asked): one button: it starts the demo, and each more tap is the next speed */
-  rpEnd(); stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: your 18 Dec ride at ' + dSpd() + '× speed (tap Demo ride again to go faster). It slows down while the voice talks.'); start(); $('bDStop').hidden = false; say('Demo ride.', 150); };
-$('bDFire').onclick = () => { $('bDemo').onclick(); if (demo) { demo.fire = true; msg('Fire demo: alpha 1 drops under 0.54 at minute 3. The card lights 5 minutes later, spreads, then dies down in orange and goes out in green. Tap Demo ride to go faster.'); } };
+$('bDemo').onclick = () => { if (demo && timer) { stop(); demoBtns(); msg('Demo stopped. Tap Demo ride to play it again.'); return; }   /* 0.80 (he asked): left part starts and stops; speed and fire have their own parts */
+  rpEnd(); stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; demoChatReset(); ride = newRide(); follow = true; zone = null; if (S.dFire) demo.fire = true; msg(S.dFire ? 'Fire demo: alpha 1 drops under 0.54 at minute 3. The card lights 5 minutes later, spreads, then dies down in orange and goes out in green.' : 'Demo: your 18 Dec ride at ' + dSpd() + '× speed. It slows down while the voice talks.'); start(); demoBtns(); say('Demo ride.', 150); };
+$('bDFire').onclick = () => { S.dFire = !S.dFire; keepS(); demoBtns();   /* fire on or off, also while the demo runs (the pattern starts from now) */
+  if (demo && timer) { demo.fire = !!S.dFire; demo.f0 = ride ? ride.t / 60 : 0; msg(S.dFire ? 'Fire on: alpha 1 drops under 0.54 in 3 minutes; the card lights 5 minutes later.' : 'Fire off: the demo goes back to the real ride.'); } else msg(S.dFire ? 'Fire is on for the demo ride.' : 'Fire is off for the demo ride.'); };
 $('bDStop').onclick = () => { if (demo) { stop(); msg('Demo stopped. Tap Demo ride to play it again.'); } };
 // resume a ride that was running if the page reloaded mid-ride
 try { const o = JSON.parse(localStorage.getItem('driftLiveRide') || 'null'); if (o && !o.done && Date.now() - o.start < 4 * 3600e3 && o.t > 0) { if (o.segs && o.segs.length > (o.stops || []).length) o.stops = (o.stops || []).concat([o.savedAt || Date.now()]); ride = o; S.mode = o.mode || 'ride'; $('bGo').textContent = 'Resume'; render(); msg('Found an unfinished ride from ' + new Date(o.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. Tap Resume to carry on, or Demo/Start after Finish to begin fresh.'); } } catch (e) {}
@@ -1726,15 +1862,15 @@ if (!BT) msg('Bluetooth is not available in this view. On the phone, open the pa
 
 // ---- open a finished outing: a .fit from any watch or app (needs beat-to-beat data for alpha 1) or Drift Lab Live's own .json
 function readFit(buf) {   // a small FIT reader: records, beat-to-beat (hrv) and the sport; developer fields are skipped
-  const dv = new DataView(buf), hs = dv.getUint8(0), end = hs + dv.getUint32(4, true), defs = {}, recs = [], rr = []; let sport = null, ascent = null, o = hs, lastTs = null;
+  const dv = new DataView(buf), hs = dv.getUint8(0), end = hs + dv.getUint32(4, true), defs = {}, recs = [], rr = [], rrT = [], ev = [], dn = {}, logs = []; let setJ = '', devJ = '', wJ = '', sport = null, ascent = null, o = hs, lastTs = null;
   while (o < end && o < dv.byteLength) {
     const h = dv.getUint8(o++);
     if (h & 0x80) { const lm = (h >> 5) & 3, d = defs[lm]; if (!d) break; if (lastTs != null) { const off = h & 31; lastTs = lastTs + ((off - (lastTs & 31)) & 31); } o = rd(d, o, lastTs); continue; }
     const lm = h & 15;
     if (h & 0x40) { o++; const le = dv.getUint8(o++) === 0, g = dv.getUint16(o, le); o += 2; const nf = dv.getUint8(o++), f = [];
       for (let i = 0; i < nf; i++) { f.push([dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2)]); o += 3; }
-      let dev = 0; if (h & 0x20) { const nd = dv.getUint8(o++); for (let i = 0; i < nd; i++) { dev += dv.getUint8(o + 1); o += 3; } }
-      defs[lm] = { le, g, f, dev }; }
+      let dev = 0; const df = []; if (h & 0x20) { const nd = dv.getUint8(o++); for (let i = 0; i < nd; i++) { df.push([dv.getUint8(o), dv.getUint8(o + 1)]); dev += dv.getUint8(o + 1); o += 3; } }
+      defs[lm] = { le, g, f, dev, df }; }
     else { const d = defs[lm]; if (!d) break; o = rd(d, o, null); }
   }
   function rd(d, o, cts) {
@@ -1742,39 +1878,57 @@ function readFit(buf) {   // a small FIT reader: records, beat-to-beat (hrv) and
     for (const [num, size, bt] of d.f) {
       const b = bt & 31, le = d.le; let x = null;
       if (d.g === 78 && num === 0) { const a = []; for (let i = 0; i + 1 < size; i += 2) a.push(dv.getUint16(q + i, le)); x = a; }
+      else if (d.g === 0xff05 && num === 0) { const a = []; for (let i = 0; i + 3 < size; i += 4) a.push(dv.getUint32(q + i, le)); x = a; }
+      else if (b === 7) { let t = ''; for (let i = 0; i < size; i++) { const ch = dv.getUint8(q + i); if (!ch) break; t += String.fromCharCode(ch); } x = t; }
       else if (size === 1) { x = b === 1 ? dv.getInt8(q) : dv.getUint8(q); if (x === (b === 1 ? 127 : 255)) x = null; }
       else if (size === 2) { x = b === 3 ? dv.getInt16(q, le) : dv.getUint16(q, le); if (x === (b === 3 ? 32767 : 65535)) x = null; }
       else if (size === 4) { x = b === 5 ? dv.getInt32(q, le) : b === 8 ? dv.getFloat32(q, le) : dv.getUint32(q, le); if (x === (b === 5 ? 2147483647 : 4294967295)) x = null; }
       v[num] = x; q += size;
     }
-    q += d.dev;
+    for (const [fn, sz] of d.df || []) { if (sz === 4) { const y = dv.getFloat32(q, d.le); if (isFinite(y)) v['d' + fn] = y; } q += sz; }   /* 0.80: developer fields are read back (room, outside, AQI) */
     if (v[253] != null) lastTs = v[253]; else if (cts != null) v[253] = cts;
     if (d.g === 20 && v[253] != null) recs.push(v);
     else if (d.g === 78 && v[0]) { for (const x of v[0]) { if (x !== 65535) rr.push([lastTs, x]); } }
+    else if (d.g === 0xff05 && v[0]) { for (const x of v[0]) { if (x !== 0xffffffff) rrT.push(x); } }
+    else if (d.g === 21 && v[0] === 0 && v[253] != null && v[1] != null) ev.push([v[253], v[1], 0]);
+    else if (d.g === 0xff06 && v[0] != null && ev.length) ev[ev.length - 1][2] = v[0];
     else if (d.g === 18) { if (v[5] != null) sport = v[5]; if (v[22] != null) ascent = v[22]; }
     else if (d.g === 12 && v[0] != null && sport == null) sport = v[0];
+    else if (d.g === 206 && v[1] != null && v[3]) dn[v[3]] = 'd' + v[1];
+    else if (d.g === 0xff01 && v[0] != null) logs.push([lastTs, v[0]]);
+    else if (d.g === 0xff02 && v[0] != null) setJ += v[0];
+    else if (d.g === 0xff03 && v[0] != null) devJ += v[0];
+    else if (d.g === 0xff04 && v[0] != null) wJ += v[0];
     return q;
   }
-  return { recs, rr, sport, ascent };
+  return { recs, rr, rrT, ev, sport, ascent, dn, logs, setJ, devJ, wJ };
 }
 function analyse(r) {   // fill alpha 1, lactate, signal and breathing every 5 s, exactly as during a live outing
   r.alpha = []; r.lac = []; r.art = []; r.br = []; r.brRaw = []; r.artI = 0; r.artBad = 0;
-  const RR = r.rr; let a0 = 0, b0 = 0, c0 = 0;
+  const RR = r.rr, sg = r.segs && r.segs.length ? r.segs : null; let a0 = 0, b0 = 0, c0 = 0;
+  const wall = t => { if (!sg) return t * 1000; let s = sg[0]; for (const q of sg) if (q[1] < t) s = q; return s[0] - r.start + (t - s[1]) * 1000; };   /* 0.80: beats are on the clock, so pauses are skipped */
   for (let t = 5; t <= r.t; t += 5) {
-    const now = t * 1000; while (a0 < RR.length && RR[a0][0] < now - 120000) a0++; while (b0 < RR.length && RR[b0][0] < now - 60000) b0++; while (c0 < RR.length && RR[c0][0] <= now) c0++;
+    const now = wall(t); while (a0 < RR.length && RR[a0][0] < now - 120000) a0++; while (b0 < RR.length && RR[b0][0] < now - 60000) b0++; while (c0 < RR.length && RR[c0][0] <= now) c0++;
     const w2 = RR.slice(a0, c0).map(q => q[1]), w1 = RR.slice(b0, c0).map(q => q[1]), hrOn = r.h[t - 1] > 0;
-    if (t % 10 === 0) { const b = breathRate(w1); if (b != null) { r.brRaw.push([t, +b.toFixed(1)]); const w = r.brRaw.filter(q => q[0] > t - 90).map(q => q[1]).sort((x, y) => x - y); r.br.push([t, +med(w).toFixed(1)]); } }
+    if (t % 10 === 0) { brAdd(r, t, breathRate(w1, true)); }
     const a = alpha1(w2), ar = hrOn ? artRate(w1) : null;
     { const save = r.rr; r.rr = RR.slice(0, c0); const keep = ride; ride = r; artCount(); ride = keep; r.rr = save; }
     r.art.push([t, ar == null ? (hrOn ? -1 : null) : +ar.toFixed(4), r.artBad, r.artI]);
-    if (a != null) { r.alpha.push([t, +a.toFixed(3)]); const W3 = r.alpha.filter(q => q[0] > t - AWIN).map(q => q[1]), am = W3.reduce((x, y) => x + y, 0) / W3.length; r.lac.push([t, estLac(am), +am.toFixed(3)]); }
+    if (a != null) { r.alpha.push([t, +a.toFixed(3)]); const W3 = r.alpha.filter(q => q[0] > t - AWIN).map(q => q[1]), am = W3.reduce((x, y) => x + y, 0) / W3.length; const ad = aTime(t); r.lac.push([t, lacStep(r.lac, t, estLac(am + ad)), +(am + ad).toFixed(3), +am.toFixed(3)]); }
   }
 }
 function openFit(buf, name) {
   const F = readFit(buf); if (F.recs.length < 60) throw new Error('no per-second records in this file');
-  const t0 = F.recs[0][253], n = F.recs[F.recs.length - 1][253] - t0 + 1, foot = [1, 11, 17].includes(F.sport);
-  const FE = 631065600, r = { v: 3, start: (t0 + FE) * 1000, t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [], mode: foot ? 'hike' : 'ride', sp: [], gr: [], d: [], al: [], ll: [], raw: null, log: [], review: name, done: true, ascent: F.ascent, meta: { app: 'Drift Lab Live (opened file)' } };
-  const by = new Array(n).fill(null); for (const q of F.recs) { const k = q[253] - t0; if (k >= 0 && k < n) by[k] = q; }
+  const FE = 631065600, foot = [1, 11, 17].includes(F.sport);
+  /* 0.80: the timer start/stop events split the file into riding stretches; the pauses between them are left out, as in a live ride (segs, stops) */
+  let sp = [], on = null; for (const [ts, ty, ms] of F.ev) { if (ty === 0) { if (on == null) on = [ts, ms]; } else if ([1, 4, 8, 9].includes(ty) && on != null) { sp.push([on[0], ts, on[1]]); on = null; } }
+  if (on != null) sp.push([on[0], Infinity, on[1]]);
+  const inSp = S => { const o = S.map(() => []); let j = 0; for (const q of F.recs) { const ts = q[253]; while (j < S.length && ts > S[j][1]) j++; if (j >= S.length) break; if (ts >= S[j][0] || j === 0) o[j].push(q); } return o; };
+  let G = sp.length ? inSp(sp) : []; if (G.reduce((a, g) => a + g.length, 0) < F.recs.length / 2) { sp = [[F.recs[0][253], Infinity]]; G = [F.recs]; }
+  const t0 = G.find(g => g.length)[0][253], by = [], stops = [], segs = [];
+  G.forEach((g, j) => { if (!g.length) return; const s0 = g[0][253], e1 = g[g.length - 1][253], k0 = by.length; segs.push([(s0 + FE) * 1000 + (s0 === sp[j][0] && sp[j][2] || 0), k0]); stops.push((Math.max(e1 + 1, isFinite(sp[j][1]) ? sp[j][1] : 0) + FE) * 1000);
+    for (let ts = s0; ts <= e1; ts++) by.push(null); for (const q of g) by[k0 + q[253] - s0] = q; });
+  const n = by.length, fr = segs[0][0] - (t0 + FE) * 1000, r = { v: 3, start: segs[0][0], t: 0, segs, stops, p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [], mode: foot ? 'hike' : 'ride', sp: [], gr: [], d: [], al: [], ll: [], raw: null, log: [], review: name, done: true, ascent: F.ascent, meta: { app: 'Drift Lab Live (opened file)' } };
   let lastQ = null; const keep = ride; ride = r;
   for (let k = 0; k < n; k++) {
     const q = by[k] || (lastQ && k - lastQ.k <= 5 ? lastQ.q : null); if (by[k]) lastQ = { k, q: by[k] };
@@ -1784,8 +1938,17 @@ function openFit(buf, name) {
     else { r.p.push(q && q[7] != null ? q[7] : 0); r.c.push(q && q[4] != null ? q[4] : 0); }
     r.t++;
   }
+  { const N = F.dn || {}, g = (q, nm) => q && N[nm] && q[N[nm]] != null ? q[N[nm]] : null; let lastRoom = -1e9, lastOut = '';   /* 0.80: room, outside and AQI come back from the file */
+    for (let k = 0; k < n; k++) { const q = by[k]; if (!q) continue; let tc = g(q, 'room_temp'); const hu = g(q, 'humidity'); if (tc == null && q[13] != null) tc = q[13];
+      if (tc != null && k + 1 - lastRoom >= 30) { (r.room = r.room || []).push([k + 1, +tc.toFixed(1), hu != null ? Math.round(hu) : null]); lastRoom = k + 1; }
+      const ot = g(q, 'out_temp'), oh = g(q, 'out_humidity'), oa = g(q, 'aqi'), key = [ot, oh, oa].join(); if (ot != null && key !== lastOut) { (r.out = r.out || []).push([k + 1, +ot.toFixed(1), oh != null ? Math.round(oh) : null, oa != null ? Math.round(oa) : null]); lastOut = key; } }
+    r.log = (F.logs || []).filter(e => e[0] != null).map(e => [(e[0] - t0) * 1000 - fr, e[1]]);
+    if (F.setJ) try { r.meta = Object.assign(r.meta || {}, { settings: JSON.parse(F.setJ) }); } catch (e) {}
+    if (F.devJ) try { r.meta = Object.assign(r.meta || {}, { devices: JSON.parse(F.devJ) }); } catch (e) {}
+    if (F.wJ) try { const W = JSON.parse(F.wJ); if (W.chat && W.chat.length) r.chat = W.chat; if (W.vw && W.vw.length) r.vw = W.vw; } catch (e) {} }
   ride = keep;
   // beats: timed by adding up the intervals, re-anchored to the record clock after a gap (as the Lab's dfa.py)
+  if (F.rrT.length && F.rrT.length === F.rr.length) { F.rr.forEach((b, i) => { if (b[1]) r.rr.push([F.rrT[i] - fr, b[1]]); }); return r; }   /* 0.80: Drift Lab Live files carry each beat's time */
   let acc = null; for (const [ts, x] of F.rr) { if (!x) continue; const clock = (ts - t0) * 1000; acc = acc == null || Math.abs(acc - clock) > 3000 ? clock : acc; acc += x; r.rr.push([Math.round(acc), x]); }
   return r;
 }
@@ -1793,12 +1956,12 @@ $('bOpen').onclick = () => { if (timer && !demo) { msg('Finish the outing first.
 $('fOpen').onchange = async () => {
   const f = $('fOpen').files[0]; $('fOpen').value = ''; if (!f) return;
   try {
-    stop(); demo = null; msg('Reading ' + f.name + '…'); await new Promise(res => setTimeout(res, 30));
+    stop(); demo = null; rideSOff(); msg('Reading ' + f.name + '…'); await new Promise(res => setTimeout(res, 30));
     let r;
     if (/\.json$/i.test(f.name)) { r = JSON.parse(await f.text()); r.done = true; r.review = f.name; }
     else { r = openFit(await f.arrayBuffer(), f.name); if (r.rr.length < 200) msg('No beat-to-beat data in this file, so no alpha 1 or lactate. Turn on Log HRV on the watch.'); }
     if (!r.alpha || !r.alpha.length) analyse(r);
-    rpEnd(); ride = r; zone = null; follow = true; applyMode(); render(); rpShow(); $('bGo').textContent = 'Start'; window.scrollTo(0, 0); if (r.mode !== 'hike') keepCheck(r);
+    rpEnd(); ride = r; zone = null; follow = true; rideSOn(r.meta && r.meta.settings); applyMode(); render(); rpShow(); $('bGo').textContent = 'Start'; window.scrollTo(0, 0); if (r.mode !== 'hike') keepCheck(r);
     const mm = Math.floor(r.t / 60), lab = r.mode === 'hike' ? 'hike' : 'ride';
     if (r.rr.length >= 200 || r.alpha.length) msg('Opened ' + f.name + ': ' + Math.floor(mm / 60) + ':' + String(mm % 60).padStart(2, '0') + ' ' + lab + ', ' + r.rr.length.toLocaleString() + ' beats. Swipe the chart to look back. Start begins a new outing.');
   } catch (e) { msg('Could not open ' + f.name + ': ' + e.message); }
@@ -1839,14 +2002,23 @@ function showSum() {
 $('bSum').onclick = showSum;
 // the Lab's estimates from this ride (0.28, he asked): LT1 watts from alpha 1, then the Lab's own model (src/engine.js physiology):
 //   LT2 = FTP = LT1 / 0.80; VO2max = mean of the heart-rate-reserve and power-line readings; FatMax = the watts at 63% of VO2max (ACSM cycling)
-const LAB = { lthr: 163, hrMax: 191, hrRest: 45, sLine: 0.30, lt1Frac: 0.80, fatFrac: 0.63 };
-function labPhys(ftp) { const kg = S.kg, v = w => 10.8 * w / kg + 7, atF = v(ftp), res = 3.5 + (atF - 3.5) * (LAB.hrMax - LAB.hrRest) / (LAB.lthr - LAB.hrRest), line = v(ftp + (LAB.hrMax - LAB.lthr) / LAB.sLine), vo2 = (res + line) / 2; return { vo2, fat: (LAB.fatFrac * vo2 - 7) * kg / 10.8 }; }
+const LAB = { lthr: 169, hrMax: 191, hrRest: 45, sLine: 0.30, lt1Frac: 0.80, fatFrac: 0.63 };
+/* 0.80 (he asked, 21 Dec): heart rate at FTP 169 (was 163; his rides put it near 169), and max/rest heart rate from Settings instead of fixed numbers */
+function labPhys(ftp) { const kg = S.kg, mx = +S.hmax || LAB.hrMax, rs = +S.rest || LAB.hrRest, v = w => 10.8 * w / kg + 7, atF = v(ftp), res = 3.5 + (atF - 3.5) * (mx - rs) / (LAB.lthr - rs), line = v(ftp + (mx - LAB.lthr) / LAB.sLine), vo2 = (res + line) / 2; return { vo2, fat: (LAB.fatFrac * vo2 - 7) * kg / 10.8 }; }
+/* 0.80 (he asked, 21 Dec): alpha 1 drifts down over a long steady ride even with flat heart rate (about 0.12 an hour on his rides; Rogers 2021, 6-h run).
+   Zones, lactate, red time, the LT2 alarm, the fire and the LT1 estimate use alpha 1 + 0.04 for each hour after the warm-up (at most +0.08; he picked a small allowance). The big number stays the raw value. */
+const ADRIFT = 0.04, ADRIFT_MAX = 0.08, aTime = t => Math.min(ADRIFT_MAX, ADRIFT * Math.max(0, (t - (S.warm || 20) * 60) / 3600));
+/* 0.80 (he asked): a break restarts the measurement. Every pause (or a dropped connection) is a break: 2-min stretches never cross one,
+   and counting starts again 2 min after you ride on, once heart rate and alpha 1 have settled */
+function winStarts(r, w, T) { const B = (r.segs || []).slice(1).map(s => s[1]).filter(b => b > w).sort((a, b) => a - b), out = []; let a = w, i = 0;
+  while (a + 120 <= T) { while (i < B.length && B[i] < a) i++; if (i < B.length && B[i] < a + 120) { a = B[i] + 120; i++; continue; } out.push(a); a += 120; }
+  return out; }
 function lt1Est(r, T) {   // 2-min windows after the warm-up: average watts, heart rate and alpha 1; LT1 = the watts where alpha 1 sits at the LT1 line
   const w = S.warm * 60, W = [], R = AR();
-  for (let a = w; a + 120 <= T; a += 120) { const A = r.lac.filter(q => q[0] > a && q[0] <= a + 120 && q[2] != null).map(q => q[2]), P = r.p.slice(a, a + 120), H = r.h.slice(a, a + 120).filter(v => v > 0);
-    const fc = 1 + Math.min(0.05, 0.025 * Math.max(0, (a + 60 - w) / 3600 - 1));   /* 0.74 (he asked): a little credit for getting tired: after the first hour, alpha 1 counts 2.5 % higher per hour (at most 5 %), so long rides help LT1 slightly instead of pulling it down */
+  for (const a of winStarts(r, w, T)) { const A = r.lac.filter(q => q[0] > a && q[0] <= a + 120 && q[2] != null).map(q => q[2]), P = r.p.slice(a, a + 120), H = r.h.slice(a, a + 120).filter(v => v > 0);
+    const fc = 1;   /* 0.80: the old tiredness credit is replaced by the time allowance already in the stored alpha (aTime) */   /* 0.74 (he asked): a little credit for getting tired: after the first hour, alpha 1 counts 2.5 % higher per hour (at most 5 %), so long rides help LT1 slightly instead of pulling it down */
     if (A.length >= 18 && mean(P) > 50) W.push({ p: mean(P), a: mean(A) * fc, h: H.length ? mean(H) : null }); }
-  if (W.length < 10) return { why: 'needs ' + (S.warm + 20) + ' min with clean beats' };
+  if (W.length < 5) return { why: 'needs ' + (S.warm + 10) + ' min with clean beats' };
   const near = W.filter(x => Math.abs(x.a - R) <= 0.04), hs = L => { const H = L.map(x => x.h).filter(v => v); return H.length ? mean(H) : null; };
   if (near.length >= 5) return { p: mean(near.map(x => x.p)), h: hs(near), n: near.length, how: 'from ' + near.length * 2 + ' min near the LT1 line' };
   const n = W.length, mp = mean(W.map(x => x.p)), ma = mean(W.map(x => x.a)); let sxy = 0, sxx = 0; for (const x of W) { sxy += (x.p - mp) * (x.a - ma); sxx += (x.p - mp) ** 2; }
@@ -1863,13 +2035,14 @@ function vo2Est(r, T) {
   if (foot()) return { how: 'rides only' };
   const w = S.warm * 60, day = new Date(r.start || Date.now()), ds = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0') + '-' + String(day.getDate()).padStart(2, '0'),
     mo = mornList().find(x => x.d === ds), rest = mo ? mo.hr : S.rest, res = S.hmax - rest, E = [];
-  for (let a = w; a + 120 <= T; a += 120) { const P = r.p.slice(a, a + 120), H = r.h.slice(a, a + 120).filter(v => v > 0); if (H.length < 100) continue;
+  for (const a of winStarts(r, w, T)) { const P = r.p.slice(a, a + 120), H = r.h.slice(a, a + 120).filter(v => v > 0); if (H.length < 100) continue;
     const mp = mean(P), sp = Math.sqrt(mean(P.map(v => (v - mp) ** 2))), mh = mean(H), f = (mh - rest) / res;
     if (mp > 80 && sp / mp < 0.15 && Math.max(...H) - Math.min(...H) <= 12 && f > 0.4 && f < 0.95) E.push(3.5 + (10.8 * mp / S.kg + 7 - 3.5) / f); }
-  const L = T >= w + 1200 ? lt1Est(r, T) : {};
-  if (L.p != null) { const v = labPhys(L.p / LAB.lt1Frac).vo2; return { v, how: 'Lab model, LT1 ' + Math.round(L.p) + ' W' + (E.length >= 3 ? ' · HR way ' + mean(E).toFixed(1) : '') }; }
+  const L = T >= w + 600 ? lt1Est(r, T) : {};
+  if (L.p != null) { const lv = labPhys(L.p / LAB.lt1Frac).vo2, hv = E.length >= 3 ? mean(E) : null, v = hv != null ? (lv + hv) / 2 : lv;   /* 0.80: one blended number (Lab model and heart-rate way averaged), so it no longer jumps when LT1 is found */
+    return { v, how: hv != null ? 'blend of Lab ' + lv.toFixed(1) + ' and HR ' + hv.toFixed(1) : 'Lab model, LT1 ' + Math.round(L.p) + ' W' }; }
   if (E.length >= 3) return { v: mean(E), how: 'from ' + E.length * 2 + ' min steady (HR reserve)' };
-  return { how: T > w ? 'needs 6 min steady' : 'after warm-up' };
+  return { how: T > w ? 'needs 6 min steady' : '~' + Math.ceil((w + 360 - T) / 60) + ' min to go', eta: T <= w };   /* 0.80: warm-up + 6 min of steady riding */
 }
 function labLine() { let qs = null; try { qs = localStorage.getItem('driftLiveQS'); } catch (e) {} const B = LABNOW; if (!B || qs) return '';   /* his devices only (a quick-start rider has the flag) */
   const dd = new Date(B.d + 'T12:00:00').toLocaleDateString([], { day: 'numeric', month: 'short' });
@@ -1881,7 +2054,7 @@ function estHtml(r, T) {
   const ftp = L.p / LAB.lt1Frac, ph = labPhys(ftp);
   h += '<div class="sg2">' + box('LT1', Math.round(L.p) + ' W', (L.h ? Math.round(L.h) + ' bpm · ' : '') + L.how) + box('LT2 · FTP', Math.round(ftp) + ' W', (ftp / S.kg).toFixed(2) + ' W/kg')
     + box('VO2max', ph.vo2.toFixed(1), 'ml/kg/min') + box('FatMax', Math.round(ph.fat) + ' W', 'most fat burned per hour') + '</div>';
-  return h + '<p class="small" style="margin:6px 0 0">Same model as the Lab: LT2 = LT1 ÷ 0.80, VO2max and FatMax from that, at ' + S.kg + ' kg. One ride says less than the Lab\'s 10-day trend; ±5%.</p>' + labLine();
+  return h + '<p class="small" style="margin:6px 0 0">Same model as the Lab: LT2 = LT1 ÷ 0.80, VO2max and FatMax from that, at ' + S.kg + ' kg. One ride says less than the Lab\'s 10-day trend; about ±10%.</p>' + labLine();
 }
 // what the ride did for you and the recovery: plain rules of thumb from the ride's own numbers
 function gains(r, T, zc, pc, mm, drop, foot0) {
@@ -1901,7 +2074,7 @@ function gains(r, T, zc, pc, mm, drop, foot0) {
     + box('Carbs · fat', carbG ? carbG + ' g · ' + fatG + ' g' : '–', 'estimated from your zones') + '</div>';
   const kg = S.kg || 73.5, tm = ready == null || demo ? '' : new Date((r.start || Date.now()) + T * 1000 + ready * 3600e3).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
   const rec = [];
-  rec.push('<li><b>Recovered in about ' + (ready == null ? '–' : ready + ' h') + '</b>' + (tm ? ' (around ' + tm + ')' : '') + ', from load ' + load + '. ' + (ready == null ? '' : ready <= 18 ? 'An easy LT1 ride tomorrow is fine.' : ready <= 30 ? 'Tomorrow: easy or short, keep it green.' : 'Tomorrow: rest or a very easy spin.') + '</li>');
+  rec.push('<li><b>Recovered in about ' + (ready == null ? '–' : ready + ' h') + '</b>' + (tm ? ' (around ' + tm + ')' : '') + ', from heart-rate load weighted by alpha 1. ' + (ready == null ? '' : ready <= 18 ? 'An easy LT1 ride tomorrow is fine.' : ready <= 30 ? 'Tomorrow: easy or short, keep it green.' : 'Tomorrow: rest or a very easy spin.') + '</li>');
   rec.push('<li><b>Eat within an hour:</b> ' + Math.round(kg * 0.3) + '–' + Math.round(kg * 0.5) + ' g protein and ' + (carbG ? 'about ' + Math.round(Math.min(carbG, kg * 1.2) / 10) * 10 + ' g carbs' : 'some carbs') + ' to refill what the ride used.</li>');
   rec.push('<li><b>Fluids:</b> weigh yourself before and after; drink about 1.5 L for every kg lost.</li>');
   h += '<h3>Recovery</h3><ul class="gain">' + rec.join('') + '</ul>';
@@ -2022,7 +2195,7 @@ const room = { dev: null, t: null, h: null, bat: null, at: 0, iv: 0, kept: -99 }
 function roomCmd(a, b) { const u = new Uint8Array(20); u[0] = a; u[1] = b; let x = 0; for (let i = 0; i < 19; i++) x ^= u[i]; u[19] = x; return u; }
 function roomParse(v) { if (v.byteLength < 6 || v.getUint8(0) !== 0xaa) return false; const k = v.getUint8(1), le = k === 0x0a; if (k !== 0x01 && !le) return false;
   const tc = v.getInt16(2, le) / 100, hu = v.getInt16(4, le) / 100; if (!(tc > -40 && tc < 70 && hu >= 0 && hu <= 100)) return false;
-  room.t = tc; room.h = hu; room.at = Date.now(); if (!le && v.byteLength > 6) room.bat = v.getUint8(6); roomShow();
+  room.t = tc; room.h = hu; room.at = Date.now(); if (!le && v.byteLength > 6) room.bat = v.getUint8(6); if (room.bat != null) { devs.roomBattery = room.bat; if (ride && ride.meta && !demo && !ride.done) ride.meta.devices = Object.assign({}, devs); } roomShow();
   if (ride && timer && !demo && ride.t - room.kept >= 30) { (ride.room = ride.room || []).push([ride.t, +tc.toFixed(1), Math.round(hu)]); room.kept = ride.t; } return true; }
 function roomShow() { const e = $('room'), ok = room.t != null && Date.now() - room.at < 60000; e.hidden = !room.dev && !ok; const f = S.tF == null ? /^en-US/i.test(navigator.language || '') : !!S.tF;
   e.innerHTML = ok ? 'Room <b>' + (f ? (room.t * 9 / 5 + 32).toFixed(1) + ' °F' : room.t.toFixed(1) + ' °C') + '</b> · <b>' + Math.round(room.h) + '%</b>' : 'Room –'; $('lR').className = 'led ' + (ok ? 'on' : room.dev ? 'wait' : ''); $('bRt').textContent = room.dev ? (ok ? 'Environment on' : 'Environment…') : 'Connect environment'; }
@@ -2041,14 +2214,14 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261221142124'; let updAt = 0;
+const BUILD = '20261221201301'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
     const go = () => { if (timer || (ride && !ride.done && !ride.review && !demo)) return false; u.searchParams.set('b', m[1]); location.replace(u.href); return true; };
     if (!go()) { msg('A newer version is ready. It loads when this ride is finished.'); const iv = setInterval(() => { if (go()) clearInterval(iv); }, 5000); } }).catch(() => {}); }
 setTimeout(updCheck, 1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) updCheck(); });
-window.__driftTest = { BUILD, sweatGH, sweatOf, envDraw, vidMake, roomParse, roomCmd, room,  durab: (t) => durab(ride, t), checkA: () => checkA(ride), mornLight, rmssd, showSum, onHr, onCps, onPos, buildFit, openFit, analyse, pushCheck, cue, streak, streakTick, nameShow, zone: z => { zone = z; }, ride: () => ride, setRide: r => { ride = r; } };   /* lets a test feed fake sensor packets */
+window.__driftTest = { BUILD, rideSOn, rideSOff, keepS, S: () => S, sweatGH, sweatOf, envDraw, vidMake, roomParse, roomCmd, room,  durab: (t) => durab(ride, t), checkA: () => checkA(ride), mornLight, rmssd, showSum, onHr, onCps, onPos, buildFit, openFit, analyse, pushCheck, cue, streak, streakTick, nameShow, zone: z => { zone = z; }, ride: () => ride, setRide: r => { ride = r; } };   /* lets a test feed fake sensor packets */
 // ---- 0.78 (he asked): Devices card, watch live (link, privacy, viewers, chat, replay). Firebase Realtime Database over plain REST with anonymous sign-in: no library.
 const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* Devices: each sensor's exact model from its own Device Information (manufacturer + model number); heart rate first, trainer, room sensor last */
@@ -2116,14 +2289,27 @@ async function lvViewers(r) { const [v, at] = await Promise.all([fb('GET', 'view
   const n = Object.values(V).filter(x => +x > now - 25000).length, dt = LV.vT ? Math.max(0, Math.min(30, r.t - LV.vT)) : 0; LV.vsec += LV.vn * dt; LV.vT = r.t;
   LV.vn = n; LV.peak = Math.max(LV.peak, n); LV.uniq = Object.keys(V).length; r.vw = r.vw || []; const l = r.vw[r.vw.length - 1]; if (!l || l[1] !== n || r.t - l[0] >= 60) r.vw.push([r.t, n]); }
 async function chatPoll(id) { const o = await fb('GET', 'chat/' + id, undefined, LV.chatKey ? kq(LV.chatKey) : 'orderBy=' + encodeURIComponent('"$key"') + '&limitToLast=80') || {}; let nw = 0;
-  for (const k of Object.keys(o).sort()) { if (LV.chatKey && k <= LV.chatKey) continue; if (!o[k] || typeof o[k].m !== 'string') continue; LV.chat.push(Object.assign({ k }, o[k])); LV.chatKey = k; nw++; }
+  for (const k of Object.keys(o).sort()) { if (LV.chatKey && k <= LV.chatKey) continue; if (!o[k] || typeof o[k].m !== 'string') continue; LV.chat.push(Object.assign({ k }, o[k])); LV.chatKey = k; nw++; if (!WATCH && ride && !ride.done && !demo) (ride.chat = ride.chat || []).push([Math.round(+o[k].t || ride.t), String(o[k].n || '').slice(0, 24), o[k].m.slice(0, 200)]); }
   if (LV.chat.length > 120) LV.chat.splice(0, LV.chat.length - 120); if (!WATCH) LV.chatN += nw; if (nw) chatShow(); }
 async function chatSend(text) { const id = WATCH || LV.id; text = text.trim().slice(0, 200); if (!text || !id) return; const r = rp ? rp.full : ride;
   const n = WATCH ? (localStorage.getItem('driftLiveChatName') || '').slice(0, 24) : (S.lvName || 'Rider').slice(0, 24);
   await fbTok(); await fb('POST', 'chat/' + id, { n: n || 'Viewer', m: text, u: fbA.uid, at: SV, t: r ? r.t : 0 }); await chatPoll(id); }
-function chatShow() { const e = $('chL'); if (!e) return; const own = WATCH ? WV.m && WV.m.o : fbA && fbA.uid, near = e.scrollHeight - e.scrollTop - e.clientHeight < 30;
+function chatShow() { const e = $('chL'); if (!e) return; const own = WATCH ? WV.m && WV.m.o : (fbA && fbA.uid) || 'me', near = e.scrollHeight - e.scrollTop - e.clientHeight < 30;
   e.innerHTML = LV.chat.length ? LV.chat.slice(-60).map(c => `<p${c.u && c.u === own ? ' class="me"' : ''}><b>${escH(c.n)}</b> ${escH(c.m)}</p>`).join('') : '<p class="none">No messages yet.</p>'; if (near) e.scrollTop = e.scrollHeight; }
-function lvCard() { const on = !!(LV.on || WATCH); document.body.classList.toggle('lvOn', on); const e = $('vwT'); if (!e) return; e.hidden = !on; if (!on) return;
+/* 0.80 (he asked): a look at the chat card before Firebase is set up: a demo ride shows it with made-up viewers and messages (nothing is sent anywhere).
+   An opened ride that has chat in it shows its chat too. */
+const DCH = { next: 90, i: 0, L: [['Maya', 'Morning! What are we doing today?'], ['Tom', 'Is that 246 again? Steady.'], ['Maya', 'Heart rate looks calm 👌'], ['Dev', 'Just tuned in. How long is this one?'],
+  ['Tom', 'Cadence is buttery today'], ['Rosa', 'Hi from the couch 😂'], ['Dev', 'That alpha number keeps dropping, careful'], ['Maya', 'Drink something!'], ['Tom', 'Halfway?'], ['Rosa', 'You got this'],
+  ['Dev', 'Power line looks like a heartbeat lol'], ['Maya', 'Fuel check: did you eat yet?'], ['Tom', 'Respect the plan 🙏'], ['Rosa', 'Brb making coffee'], ['Dev', 'Back. Still going?!'],
+  ['Maya', 'Legs okay?'], ['Tom', 'Last push, almost there'], ['Rosa', 'This is weirdly relaxing to watch'], ['Dev', 'Ease off a little maybe'], ['Maya', 'Great ride 👏']] };
+function demoChat() { if (!demo || LV.on || WATCH || !ride) return;
+  if (!ride.vw || !ride.vw.length) { LV.vn = 2; LV.peak = 2; LV.uniq = 2; LV.vsec = 0; ride.vw = [[ride.t, 2]]; }
+  if (ride.t >= DCH.next) { const q = DCH.L[DCH.i++ % DCH.L.length]; LV.chat.push({ k: 'd' + DCH.i, n: q[0], m: q[1], u: 'd' + q[0], t: ride.t }); LV.chatN++; chatShow(); DCH.next = ride.t + 150 + Math.random() * 210;
+    const n = Math.max(1, Math.min(9, LV.vn + (Math.random() < 0.55 ? 1 : -1))); LV.vn = n; LV.peak = Math.max(LV.peak, n); LV.uniq = Math.max(LV.uniq, LV.peak + (DCH.i >> 2)); ride.vw.push([ride.t, n]); }
+  LV.vsec += LV.vn * 5; }
+function demoChatReset() { if (LV.on || WATCH) return; LV.chat = []; LV.chatN = 0; LV.vn = 0; LV.peak = 0; LV.uniq = 0; LV.vsec = 0; DCH.next = 90; DCH.i = 0; DCH.rv = null; chatShow(); }
+function lvCard() { if (!LV.on && !WATCH && ride && ride.review && ride.chat && ride.chat.length && DCH.rv !== ride) { DCH.rv = ride; LV.chat = ride.chat.map((c, i) => ({ k: 'r' + i, t: c[0], n: c[1], m: c[2] })); LV.chatN = LV.chat.length; const V = ride.vw || []; LV.vn = V.length ? V[V.length - 1][1] : 0; LV.peak = Math.max(0, ...V.map(q => q[1])); LV.uniq = LV.peak; chatShow(); }
+  const on = !!(LV.on || WATCH || (demo && !LV.on) || (ride && ride.review && ride.chat && ride.chat.length)); document.body.classList.toggle('lvOn', on); const e = $('vwT'); if (!e) return; e.hidden = !on; if (!on) return;
   const m = WATCH ? WV.m || {} : { vn: LV.vn, pk: LV.peak, uq: LV.uniq, cn: LV.chatN, av: ride && ride.t ? LV.vsec / ride.t : 0 };
   $('vwN').textContent = m.vn || 0; $('vwS').innerHTML = `peak <em>${m.pk || 0}</em> · <em>${m.uq || 0}</em> in all · avg <em>${(+m.av || 0).toFixed(1)}</em> · <em>${m.cn || 0}</em> msgs`;
   const V = (ride && ride.vw) || [], T = Math.max(1, ride ? ride.t : 1), mx = Math.max(1, ...V.map(q => q[1])); let d = '';
@@ -2162,7 +2348,8 @@ function watchStart() { document.body.classList.add('watch'); document.title = '
   watchPoll(); setInterval(watchPoll, 2000); lvCard(); devShow(); }
 $('chF').onsubmit = async e => { e.preventDefault(); const t = $('chM').value; if (!t.trim()) return;
   if (WATCH && !$('chN').hidden) { const n = $('chN').value.trim(); if (!n) { $('chN').focus(); return; } try { localStorage.setItem('driftLiveChatName', n.slice(0, 24)); } catch (x) {} $('chN').hidden = true; }
-  $('chM').value = ''; try { await chatSend(t); } catch (x) { msg('Chat: ' + x.message); } };
+  $('chM').value = ''; if (!LV.on && !WATCH) { LV.chat.push({ k: 'm' + Date.now(), n: S.lvName || 'Rider', m: t.trim().slice(0, 200), u: 'me', t: ride ? ride.t : 0 }); chatShow(); return; }   /* demo: stays on this screen */
+  try { await chatSend(t); } catch (x) { msg('Chat: ' + x.message); } };
 $('bLive').onclick = () => { $('lvDb').value = S.fbDb || ''; $('lvKey').value = S.fbKey || ''; $('lvName').value = S.lvName || ''; const p = LVP(); for (const k of ['h', 'a', 'p', 'll']) $('lvP' + k).value = p[k] ? '1' : '0'; $('lvSetup').open = !fbCfg().db || !fbCfg().key; lvDlg(); $('dLive').showModal(); };
 $('lvGo').onclick = () => lvSet(!LV.on);
 $('lvCopy').onclick = async () => { try { await navigator.clipboard.writeText(lvLink()); $('lvSay').textContent = 'Link copied.'; } catch (e) { $('lvLink').select(); } };
