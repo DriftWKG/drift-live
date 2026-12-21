@@ -241,7 +241,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #fuT .fgrid strong{color:var(--ink);font-weight:800;font-size:clamp(15px,2.25vh,20px);white-space:nowrap}
 /* 0.74 (he asked): Recovery card at the end of the second row; 48 columns so eight cards fit */
 #rcT .rcTop{display:block}#rcT .rcTop b{display:block;font-size:clamp(22px,3.6vh,36px);line-height:1.05;color:var(--ink)}#rcT .rcTop span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;line-height:1.15}#rcT .rcTop span b{display:inline;font-size:inherit;color:var(--ink)}
-#rcT .rgrid{display:grid;column-gap:7px;row-gap:0;align-items:baseline;justify-content:start;margin-top:2px}#rcT .r3{grid-template-columns:auto auto auto}#rcT .r2{grid-template-columns:auto auto}
+#rcT .rgrid[hidden]{display:none}#rcT .rgrid{display:grid;column-gap:7px;row-gap:0;align-items:baseline;justify-content:start;margin-top:2px}#rcT .r3{grid-template-columns:auto auto auto}#rcT .r2{grid-template-columns:auto auto}
 #rcT .rgrid i{font-style:normal;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap}#rcT .rgrid em{font-style:normal;font-weight:700;color:var(--ink);font-size:clamp(11px,1.65vh,14px);white-space:nowrap}
 #rcT .rgrid em.g{color:var(--g)}#rcT .rgrid em.y{color:var(--y)}
 @media(min-width:900px) and (orientation:landscape){
@@ -269,7 +269,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* 0.74 (he asked): power halves at the bottom right of the power card (wide screens) */
 .pwH{display:none}
 @media(min-width:900px) and (orientation:landscape){
-.tiles>.pw{position:relative}.tiles>.tile.pw>.rows.cadW[hidden]{display:grid!important}.tiles>.pw #cadR{display:none!important}   /* 0.74 (he asked): cadence off for now (always about 100); the row shows VI instead */
+.tiles>.pw{position:relative}.tiles>.tile.pw>.rows.cadW[hidden]{display:grid!important}.tiles>.pw #cadR[style*="none"]{display:none!important}.tiles>.pw .rows.cadW{grid-template-columns:auto auto!important;justify-content:start!important;column-gap:clamp(14px,1.4vw,22px)!important}   /* 0.74 (he asked): cadence off for now (always about 100); the row shows VI instead */
 
 .tiles>.pw .pwH{display:grid;grid-template-columns:auto;gap:3px;position:absolute;right:11px;bottom:9px}
 .tiles>.pw .pwH>div{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:1px 8px;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -320,6 +320,31 @@ body.lvOn .tiles>.rcT{display:none!important}body.lvOn .tiles>.devT{order:17!imp
 .lvSetup{margin-top:16px}.lvSetup summary{cursor:pointer;font-weight:700}.lvSetup ol{margin:8px 0}.lvRules{font-size:11px;background:var(--tile);padding:8px;border-radius:8px;overflow-x:auto;user-select:all;white-space:pre}
 .grid input#lvName,.grid input#lvDb,.grid input#lvKey{width:12em;text-align:left}
 body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none!important}
+/* 0.79 (he asked): the LT1 numbers sit just above their own legend entries; the separate row is gone */
+.key .ki{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0}.key .ki>span{display:inline-flex;align-items:center;gap:4px}.key .ki[hidden]{display:none}
+.key .kn{display:none;font-style:normal;font-size:12.5px;font-weight:700;line-height:1.1;padding-left:16px;min-height:14px}
+.key{gap:10px!important}
+@media(min-width:900px) and (orientation:landscape){.key .kn{display:block}.wrap>.ltk:not([hidden]){display:none!important}}
+/* 0.79 (he asked): devices on the top line next to the signal, instead of a card; the second row's cards share its room */
+.devS{display:none}
+@media(min-width:900px) and (orientation:landscape){
+.devS{display:flex;margin-left:auto;gap:14px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}.devS span{display:inline-flex;align-items:center;gap:5px}.devS i{width:7px;height:7px;border-radius:50%;background:#4b5160}
+.devS .on i{background:var(--g);box-shadow:0 0 5px var(--g)}.devS .off i{background:var(--y)}.devS .no{color:var(--mute);font-weight:500}.devS u{text-decoration:none;color:var(--mute);font-weight:500;margin-left:3px}
+.lrow .devS+.sigS{margin-left:18px}
+.tiles>.devT{display:none!important}
+.tiles>.envT,.tiles>.fuT,.tiles>.nph,.tiles>.estT,.tiles>.rcT{grid-column:span 7!important}.tiles>.voT{grid-column:span 6!important}
+.tiles>.vwT:not([hidden]){grid-column:span 7!important;order:16!important}
+}
+/* 0.79 (he asked): the alpha 1 card on fire after 5 min in red; flames behind the text, the halves give way to a saying */
+.fireC{position:absolute;pointer-events:none;z-index:0}.fireO{position:fixed;left:0;top:0;pointer-events:none;z-index:40}
+.tile.la.onfire{z-index:3;box-shadow:inset 0 0 0 3px #ef4444,0 0 calc((12px + 44px * var(--fire,0)) * var(--flick,1)) calc(4px * var(--fire,0)) rgba(255,96,16,calc(.25 + .55 * var(--fire,0)))}
+.tile.la.onfire>*:not(.fireC):not(.qdot):not(.sndb):not(.fireb){position:relative;z-index:1}.fireb{position:absolute;bottom:4px;right:4px;width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;color:#f97316;opacity:.3;display:grid;place-items:center;z-index:2}.fireb svg{width:12px;height:12px}body.nofire .fireb{opacity:.16}.fireb .x{display:none}body.nofire .fireb{color:var(--mute)}body.nofire .fireb .x{display:inline}body.watch .fireb{display:none!important}
+.tile.la.onfire{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.55)}
+.laF{display:none}
+.tile.la.burn .laH{display:none!important}
+.tile.la.burn .laF:not(:empty){display:block;margin:auto 0 clamp(10px,2.2vh,26px);font-weight:900;font-size:clamp(15px,2.4vh,24px);line-height:1.1;letter-spacing:.03em;color:#ffe2b8;text-align:center;text-shadow:0 2px 4px #000,0 0 12px rgba(0,0,0,.9),0 0 22px rgba(255,90,0,.55);opacity:0}.tile.la.burn .laF.pop{animation:laP 6.5s ease forwards}
+.laF.h1{color:#ffd08a!important;text-transform:uppercase}.laF.h2{color:#fff!important;text-transform:uppercase;letter-spacing:.06em}
+@keyframes laP{0%{opacity:0;transform:scale(.85)}6%{opacity:1;transform:scale(1.06)}10%{transform:scale(1)}76%{opacity:1}100%{opacity:0}}
 </style>
 
 <div class="frame" id="light" role="img" aria-label="Lactate light"></div>
@@ -332,7 +357,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <span class="clock" id="clock">0:00</span>
     <button type="button" class="mapTab" id="bMap" aria-label="Map: swipe left or tap">Map ›</button><!-- 0.77 (he asked): a second screen with a live map, swipe left to reach it -->
   </div>
-  <div class="lrow"><span class="load" id="load">Load 0 · recovery –</span><button class="roomS" id="room" hidden title="Room temperature and humidity. Tap for °C or °F."></button><span class="sigS">Signal <em id="sg">–</em><em id="sgc"></em></span></div>
+  <div class="lrow"><span class="load" id="load">Load 0 · recovery –</span><button class="roomS" id="room" hidden title="Room temperature and humidity. Tap for °C or °F."></button><span class="devS" id="devS"></span><span class="sigS">Signal <em id="sg">–</em><em id="sgc"></em></span></div>
   <div class="tiles">
     <div class="tile pw big"><small id="pwL">Power · 3 sec</small><b id="p3">–</b>
       <div class="rows">
@@ -349,7 +374,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
       <div class="rows"><div class="avg"><i>Avg</i><em id="ha">–</em></div><div class="hrrR"><i>Reserve</i><em id="hrr">–</em></div></div>
     </div>
     <div hidden><span id="hrrd"></span><span id="brv"></span><span id="sgr"></span><span id="sgn"></span></div><!-- 0.57: HR reserve moved into the HR card; breathing off the screen (still saved); signal moved to the top line -->
-    <div class="tile la" id="laT"><button type="button" class="qdot" id="qDot2" aria-label="Words: on, half or off"></button><button type="button" class="sndb" id="sndB" aria-label="Sound: on, half or off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><small>Alpha 1<span class="lxt"> · lactate est.</span></small><div class="laTop"><b id="la">–</b><span class="laL" id="laL"></span></div><span id="lad">needs 2 min of beats</span><span class="proj" id="proj"></span><div class="laM"><div><b id="laAvg">–</b><span>whole ride</span></div><div><b id="laDr" class="dr">–</b><span>drift</span></div></div><div class="laH"><div><i id="a1L">First half</i><em id="a1">–</em></div><div><i id="a2L">Second half</i><em id="a2">–</em></div></div></div><!-- 0.74 (he asked): alpha 1 first half vs second half, the same halves as CLI -->
+    <div class="tile la" id="laT"><button type="button" class="qdot" id="qDot2" aria-label="Words: on, half or off"></button><button type="button" class="fireb" id="fireB" aria-label="Alpha 1 fire: on or off" title="Alpha 1 fire: on or off"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.4-5.2.2 1.6.9 2.7 1.9 3.2C11 8 11 5 12 2z" fill="currentColor"/><path class="x" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="sndb" id="sndB" aria-label="Sound: on, half or off"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="w w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><small>Alpha 1<span class="lxt"> · lactate est.</span></small><div class="laTop"><b id="la">–</b><span class="laL" id="laL"></span></div><span id="lad">needs 2 min of beats</span><span class="proj" id="proj"></span><div class="laM"><div><b id="laAvg">–</b><span>whole ride</span></div><div><b id="laDr" class="dr">–</b><span>drift</span></div></div><div class="laH"><div><i id="a1L">First half</i><em id="a1">–</em></div><div><i id="a2L">Second half</i><em id="a2">–</em></div></div><div class="laF" id="laF" aria-live="off"></div></div><!-- 0.74 (he asked): alpha 1 first half vs second half, the same halves as CLI -->
     <div class="tile zt"><small>Zone time</small><b><i class="zd g" aria-label="Green"></i><i class="mx" id="mg">0.8×</i><span id="zg">0:00</span></b>
       <div class="rows"><div class="zy"><i><i class="zd y" aria-label="Yellow"></i><i class="mx" id="my">1.1×</i><strong class="ex" id="ey"></strong></i><em id="zy">0:00</em></div><div class="zr"><i><i class="zd r" aria-label="Red"></i><i class="mx" id="mr">1.5×</i><strong class="ex" id="er"></strong></i><em id="zr">0:00</em></div></div></div>
     <div id="efHold" hidden><!-- 0.37: EF card removed at his word (CLI kept); its numbers still feed the CLI halves -->
@@ -373,12 +398,12 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <div class="tile sm nph"><small>VO2max est.</small><b id="vmx">–</b><span id="vmxd">after warm-up</span></div>
     <div class="tile sm estT pc"><small>LT1 est.</small><b id="e1v">–</b><span id="e1d">this ride</span></div><div class="tile sm estT pc"><small>LT2 est.</small><b id="e2v">–</b><span id="e2d">this ride</span></div><!-- 0.73 (he asked): LT1 and LT2 from this ride, as in the Summary -->
     <div class="tile rcT pc" id="rcT"><small>Recovery</small><div class="rcTop"><b id="rcH">–</b><span id="rcBy">to next training day</span></div>
-      <div class="rgrid r3"><i style="grid-column:1/-1">Refuel, first hour</i><em id="rcC">–</em><em id="rcF">–</em><em id="rcN">–</em></div><div class="rgrid r2"><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
+      <div class="rgrid r3" hidden><em id="rcC"></em><em id="rcF"></em><em id="rcN"></em></div><div class="rgrid r2" hidden><i>Efficient</i><i>Off target</i><em id="rcE" class="g">–</em><em id="rcO" class="y">–</em></div></div><!-- 0.74 (he asked): recovery hours, refuel targets, and efficient (green) vs off-target (yellow + red) time for steady rides -->
     <div class="tile devT pc" id="devT"><small>Devices</small><div class="devL" id="devL"></div></div><!-- 0.78 (he asked): every connected device by exact model -->
     <div class="tile vwT" id="vwT" hidden><div class="vwTop"><small>Viewers</small><b id="vwN">0</b><svg class="vwG" id="vwG" viewBox="0 0 100 22" preserveAspectRatio="none"></svg></div><span class="vwS" id="vwS"></span><div class="chL" id="chL"><p class="none">No messages yet.</p></div><form class="chF" id="chF" autocomplete="off"><input id="chN" maxlength="24" placeholder="Your name" hidden><input id="chM" maxlength="200" placeholder="Say something"><button aria-label="Send">➤</button></form></div><!-- 0.78 (he asked): viewers and chat while live -->
     <div class="tile sm xs nph kgT"><small>Weight</small><b id="kgv">–</b><span id="kgd">kg</span></div>
   </div>
-  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="scl" id="sTop" hidden></span><div class="ltk" id="ltk" hidden></div><!-- 0.78 (he asked): the LT1 line numbers on the chart, just above the legend (was a card) --><span class="key" id="key"><i style="background:var(--pw)"></i><span id="keyP">Power</span><i style="background:var(--hr)"></i>Heart rate<i style="background:var(--lal)"></i>Lactate<i class="kb" id="keyBi" style="background:var(--brl)"></i><span class="kb" id="keyB">Breathing</span><i class="kd" id="keyDi" style="background:var(--drl)"></i><span class="kd" id="keyD">CLI drift</span></span><button class="live" id="live" hidden>Live ▶</button><button class="sumB" id="bSum">Summary</button></div>
+  <div class="wrap"><div class="chart" id="chart"><svg id="svg"></svg></div><span class="lt1lab" id="lt1lab">LT1 line</span><span class="scl" id="sTop" hidden></span><div class="ltk" id="ltk" hidden></div><!-- 0.78 (he asked): the LT1 line numbers on the chart, just above the legend (was a card) --><span class="key" id="key"><span class="ki"><em class="kn" id="knP" style="color:var(--pw)"></em><span><i style="background:var(--pw)"></i><span id="keyP">Power</span></span></span><span class="ki"><em class="kn" id="knH" style="color:var(--hr)"></em><span><i style="background:var(--hr)"></i>Heart rate</span></span><span class="ki"><em class="kn" id="knL" style="color:var(--la)"></em><span><i style="background:var(--lal)"></i>Lactate</span></span><span class="ki kb" id="keyB"><em class="kn" id="knB" style="color:var(--brl)"></em><span><i id="keyBi" style="background:var(--brl)"></i>Breathing</span></span><span class="ki kd" id="keyD"><em class="kn"></em><span><i id="keyDi" style="background:var(--drl)"></i>CLI drift</span></span></span><!-- 0.79 (he asked): each LT1 number just above its own legend entry (was a separate row that repeated the colours) --><button class="live" id="live" hidden>Live ▶</button><button class="sumB" id="bSum">Summary</button></div>
   <div class="rprow" id="rpRow" hidden><button id="bRp">▶ Play</button><button id="bSpd">10×</button><button id="bVid">Save video</button></div>
   <p class="msg" id="msg" role="status"></p>
   <div class="ctl">
@@ -393,7 +418,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <button id="bSet">Settings</button>
     <button id="bAbout">About</button>
     <button id="bLive">Live</button>
-    <span class="dgrp"><button id="bDemo">Demo ride</button><button id="bDStop" aria-label="Stop the demo" title="Stop the demo" hidden><i></i></button></span>
+    <span class="dgrp"><button id="bDemo">Demo ride</button><button id="bDStop" aria-label="Stop the demo" title="Stop the demo" hidden><i></i></button></span><button id="bDFire" title="A demo ride that sets the alpha 1 card on fire">Fire demo</button>
     <button id="bDSpd" style="display:none">Demo speed 30×</button>
     <button id="bMorn" style="display:none">Morning check</button>
     <button id="bDemo2" style="display:none">Demo 2: push lines</button>
@@ -441,7 +466,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Sound</h3>
-  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sPv">Push voice<select id="sPv"><option value="s">Drill sergeant</option><option value="c">Aerobics coach</option><option value="mix">Random each ride</option></select></label></div>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sFire">Alpha 1 fire<select id="sFire"><option value="1">On</option><option value="0">Off</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sPv">Push voice<select id="sPv"><option value="s">Drill sergeant</option><option value="c">Aerobics coach</option><option value="mix">Random each ride</option></select></label></div>
   <p class="small">Set a field to 0 to switch off the fuel reminder. Settings stay on this phone.</p>
 </dialog>
 
@@ -566,6 +591,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
   <h3>Change log</h3>
   <ol class="log" reversed>
     <li><b>0.26</b> Green zone time no longer cut off on the phone; hints removed.</li>
+    <li><b>0.79</b> On wide screens the LT1 line's numbers (power, heart rate, lactate, breathing) now sit just above their own entries in the chart's legend, instead of a separate row that repeated the colours. The Recovery card no longer shows Refuel, first hour. Devices moved from their card to the top line, next to Signal: each one's model, a green dot when connected, and battery; the other cards in the second row got the room. On wide screens the power card's bottom line shows the ride's average cadence on the left and VI to its right. The Recovery card is just the hours and when you're ready (Efficient and Off target are gone), and the room sensor shows no battery. The CLI card's halves show just the CLI number, without the heart rate ÷ W/kg sum. No more messages in place of the app name at the top left (like Fuel · eat and drink, or Over LT1): it always says Drift Lab Live. New: the alpha 1 card catches fire. After 5 minutes in a row under 0.54 it lights small and keeps growing; after it has burned 2 minutes it starts to spread to whatever touches it (the cards around it, the device names, the chart), slowly at first, then faster, each step away burning a little less. The end of the chart's lactate line burns too when it sits above the LT1 bar, and the other lines catch from it. Orange lets it die down, green puts it out. While it burns, a saying pops up every 90 seconds and fades after about 5. Turn it on or off with the tiny flame at the bottom right of the card, or in Settings. The fire shows in saved videos. A new Fire demo button plays a ride that sets the card on fire.</li>
     <li><b>0.78</b> Watch live: tap Live, then Go live, and send the link. Anyone with it watches your ride as it happens in any browser, sees how many are watching, and can chat with you; when you finish, the link replays the ride. You choose what viewers see (heart rate, alpha 1, power, location) and can stop it or make a new link any time. While you are live, a Viewers card with the chat takes the Recovery card's place. A Devices card shows each connected sensor by its exact model, with battery. The LT1 line numbers moved from their card onto the chart, just above the legend. Sweat (Fuel card): now 750 mL to 1.3 L an hour by intensity, from your power against LT1 and your alpha 1, nudged a little by the room and heart-rate drift. Fans no longer lower it. A weigh-in still tunes it to you. On wide screens the alpha 1 card shows the estimated lactate (mmol) next to alpha 1, and its title is just Alpha 1 so it fits.</li>
     <li><b>0.77</b> A map screen to the right of the stats: swipe left (or tap Map) to see your route and where you are now, on OpenStreetMap, updated once a second, in Topo, Dark or Satellite, with your route coloured by alpha 1 zone. It is for hikes, runs and outdoor rides (GPS in Hike mode, or an opened file with GPS). Drag to look around, +/− to zoom, Follow keeps you centred, Whole route fits it all. Swipe right on its top bar (or ‹ Stats) to go back. Save video is now sharper: full HD (1920×1080) at a much higher quality, so the numbers stay crisp.</li>
     <li><b>0.76</b> The saved FIT file now also carries the ride log: when each sensor dropped and came back, pauses, phone gaps and GPS, each with its time. Other apps skip it; the Lab reads it. Starts with your next ride.</li>
@@ -666,7 +692,7 @@ const live = { pw: 0, hr: 0, cad: 0, pwAt: 0, hrAt: 0, rr: [], ps: 0, pn: 0 };  
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, lt2 = false, l2n = 0, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.78', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.79', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -900,6 +926,7 @@ function tick() {
   if (fives) {
     let a = null;
     if (demo) { const m = ride.t / 60; let b = null; for (const q of DEMO.alpha) if (!b || Math.abs(q[0] - m) < Math.abs(b[0] - m)) b = q; a = b && Math.abs(b[0] - m) < 1.5 ? b[1] : null;
+      if (demo.fire) a = (m < 3 ? 0.85 : m < 36 ? 0.46 : m < 41 ? 0.58 : 0.82) + (Math.random() - 0.5) * 0.04;   /* the fire demo (he asked): 33 min under 0.54, then orange, then green */
       /* 0.66 (he asked): the demo shows the ride's real signal, recorded every 10 s */ if (DEMO.art) { let q0 = null; for (const q of DEMO.art) if (!q0 || Math.abs(q[0] - m) < Math.abs(q0[0] - m)) q0 = q; if (q0 && Math.abs(q0[0] - m) < 0.25) ride.art.push([ride.t, q0[1], q0[2], q0[3]]); } }
     else { const cut = now - 120000; const w = live.rr.filter(q => q[0] >= cut).map(q => q[1]); a = alpha1(w); const ar = live.hr && now - live.hrAt < 4000 ? artRate(live.rr.filter(q => q[0] >= now - 60000).map(q => q[1])) : null; artCount(); ride.art.push([ride.t, ar == null ? (live.hr && now - live.hrAt < 4000 ? -1 : null) : +ar.toFixed(4), ride.artBad, ride.artI]); sigCheck(ar); }
     if (a != null) { ride.alpha.push([ride.t, +a.toFixed(3)]); const mOf = w => { const V = ride.alpha.filter(q => q[0] > ride.t - w).map(q => q[1]); return V.reduce((x, y) => x + y, 0) / V.length; }, am = mOf(AWIN);   /* alpha 1, 3-minute rolling mean (AWIN); lactate follows from it */ ride.lac.push([ride.t, estLac(am), +am.toFixed(3)]); cueCheck(am, mOf(180)); }
@@ -1050,10 +1077,10 @@ function tiles(t) {
   if (!r._vi || r._vi.k !== Math.floor(t / 5)) { let s4 = 0, n = 0, run = 0, sp = 0; for (let i = 0; i < t; i++) { run += (r.p[i] || 0) - (i >= 30 ? (r.p[i - 30] || 0) : 0); sp += r.p[i] || 0; if (i >= 29) { s4 += (run / 30) ** 4; n++; } }   /* 0.74 (he asked): VI = normalized power ÷ average power, whole ride so far */
     r._vi = { k: Math.floor(t / 5), v: n >= 30 && sp > 0 ? Math.pow(s4 / n, 0.25) / (sp / t) : null }; }
   $('viN').textContent = !foot() && r._vi.v ? r._vi.v.toFixed(2) : '–';
-  if (!FT1) { $('cad').textContent = r.c[t - 1] || '–'; const C = r.c.slice(0, t).filter(v => v > 0); $('cadN').textContent = r.c[t - 1] || '–'; $('cadA').textContent = C.length ? 'avg ' + Math.round(mean(C)) : ''; }   /* 0.57: cadence in the power card, now and ride average (pedalling only) */
+  if (!FT1) { $('cad').textContent = r.c[t - 1] || '–'; const C = r.c.slice(0, t).filter(v => v > 0); $('cadN').textContent = C.length ? Math.round(mean(C)) : '–'; $('cadA').textContent = ''; }   /* 0.79 (he asked): the ride's average cadence, no label, left of VI */   /* 0.57: cadence in the power card, now and ride average (pedalling only) */
   $('cadT').style.display = FT1 ? '' : 'none'; $('carbT').style.display = foot() ? 'none' : ''; $('cadR').style.display = FT1 ? 'none' : '';
   const LS = r.lac.filter(q => q[0] <= t), AS = r.alpha.filter(q => q[0] <= t), L = LS[LS.length - 1], A = AS[AS.length - 1];
-  const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z;
+  const aOf = q => q[2] != null ? q[2] : 1, z = L && t - L[0] < 30 ? zoneOf(aOf(L)) : ''; $('laT').className = 'tile la ' + z; $('light').className = 'frame ' + z; try { const f = fireAt(r, t); fireShow(S.noFire && FIRE.force == null && !(demo && demo.fire) ? 0 : f); } catch (e) {}
   if (L && t - L[0] < 30) { $('la').textContent = aOf(L).toFixed(2); $('lad').textContent = '(' + L[1].toFixed(1) + ' mmol) ' + (z === 'r' ? 'over LT1' : z === 'y' ? 'near LT1' : 'under LT1'); $('laL').innerHTML = L[1].toFixed(1) + '<u> mmol</u>'; }
   else { $('la').textContent = '–'; $('laL').textContent = ''; $('lad').textContent = t < 130 ? 'needs 2 min of beats' : 'beats too noisy: wet the strap'; }
   if (!r._pj || r._pj.k !== Math.floor(t / 30)) r._pj = { k: Math.floor(t / 30), s: L && t - L[0] < 30 ? projText(r, t, LS) : '' };   /* updated every 30 s so it reads calmly */
@@ -1116,7 +1143,7 @@ function tiles(t) {
           $('a1').textContent = aA != null ? aA.toFixed(2) + ' at ' + Math.round(A.p) + unit : '–';
           $('a2').textContent = aB != null ? aB.toFixed(2) + ' at ' + Math.round(B.p) + unit : '–';
           if (aA != null && aB != null) { const ad = (aB - aA) / aA * 100; $('laDr').textContent = (ad > 0 ? '+' : '−') + Math.abs(ad).toFixed(1) + '%'; $('laDr').className = 'dr ' + drTone(-ad); } else { $('laDr').textContent = '–'; $('laDr').className = 'dr'; } }
-        $('c1').innerHTML = '<span class="cq">' + Math.round(A.h) + ' ÷ ' + (A.p / S.kg).toFixed(2) + ' = </span>' + cA.toFixed(1); $('c2').innerHTML = '<span class="cq">' + Math.round(B.h) + ' ÷ ' + (B.p / S.kg).toFixed(2) + ' = </span>' + cB.toFixed(1);
+        $('c1').textContent = cA.toFixed(1); $('c2').textContent = cB.toFixed(1);   /* 0.79 (he asked): just the CLI for each half, no sum */
         $('cx').innerHTML = cd < -1 ? '<b>CLI went down.</b> Fewer beats for each W/kg as you settle in. Good.'
           : cc === 'g' ? '<b>Steady.</b> Your heart is not paying more for each W/kg. Under 3% is steady.'
           : cc === 'y' ? '<b>Creeping.</b> Your heart is paying more for each W/kg (3–5%). Check heat, fluids and carbs.'
@@ -1191,7 +1218,7 @@ function draw() {   // the whole ride, 20 minutes per screen width; the box scro
   $('lt1lab').style.top = (yl - 18) + 'px';
   { const e = (c, s) => `<em style="color:var(--${c})">${s}</em>`, lac = a => estLac(a).toFixed(1) + ' mmol';   /* 0.33: values on the scale: the LT1 line, the top and the bottom of the chart */
     { const k = $('ltk'), s = (c, v, n, cl) => `<span class="${cl || ''}" style="color:var(--${c})"><em>${v}</em><i>${n}</i></span>`; k.hidden = false; document.body.classList.add('ltkOn');
-      k.innerHTML = s('lal', AR().toFixed(2) + ' / ≈' + S.lt1.toFixed(1) + ' mmol', 'alpha 1 / lactate (approx.)', 'la') + s('hr', hRef + ' bpm', 'heart rate')   /* 0.73 (he asked): no title; alpha 1 / lactate, heart rate, power, breathing */
+      keyNums(Math.round(pa), hRef, foot0); k.innerHTML = s('lal', AR().toFixed(2) + ' / ≈' + S.lt1.toFixed(1) + ' mmol', 'alpha 1 / lactate (approx.)', 'la') + s('hr', hRef + ' bpm', 'heart rate')   /* 0.73 (he asked): no title; alpha 1 / lactate, heart rate, power, breathing */
         + s('pw', Math.round(pa) + ' W', foot0 ? 'effort' : 'power') + (foot0 ? '' : s('brl', (+S.brLt1 || 32) + '/min', 'breathing')); }   /* lactate comes from alpha 1: one reading, two units */
     $('lt1lab').innerHTML = '<em>LT1</em>' + e('la', S.lt1.toFixed(1) + ' mmol') + e('hr', hRef + ' bpm') + e('pw', Math.round(pa) + ' W') + (foot0 ? '' : e('brl', (+S.brLt1 || 32) + '/min'));
     $('sTop').innerHTML = e('pw', Math.round(pa + ps * (1 - f) / f) + ' W') + e('hr', Math.round(hRef + (yl - top) / k) + ' bpm') + e('la', lac(minA)) + (foot0 || (r.br || []).length < 2 ? '' : e('brl', Math.round((+S.brLt1 || 32) + (yl - top) / ((Hh - bot - yl) / Math.max(4, (+S.brLt1 || 32) - 12))) + '/min'));
@@ -1238,9 +1265,7 @@ document.addEventListener('pointerdown', voiceOn, { once: true, capture: true })
 function beep(f, n) { if (!actx || S.mute) return; for (let i = 0; i < n; i++) { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.28; o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2); o.start(t0); o.stop(t0 + 0.22); } }
 // 0.37: every alert also shows for a few seconds in place of the app name at the top, then the name comes back
 let bnT = null;
-function banner(text, cls) { if (S.quietH && !S.quiet && cls === 'g') return; const h = $('appName');   /* 0.54: half words = no green banners */
-  clearTimeout(bnT); bnOn = true; h.textContent = text; h.className = 'al ' + cls; void h.offsetWidth;
-  bnT = setTimeout(() => { bnOn = false; nameShow(); }, 2500); }
+function banner(text, cls) { }   /* 0.79 (he said): never show messages in place of the app name, ever; the colours, sounds and voice still work */
 function nameShow() { const h = $('appName'); h.textContent = APPNAME; h.className = ''; }
 const APPNAME = 'Drift Lab Live';
 /* 0.77 (he asked): live map on a second screen, no library. Three free map styles (Topo: OpenTopoMap trails and contours; Dark: CARTO; Satellite: Esri),
@@ -1254,6 +1279,141 @@ let mapL0 = 'topo'; try { const v = localStorage.getItem('driftLiveMapL'); if (M
 const MAP = { on: false, l: mapL0, z: 15, cx: null, cy: null, fol: true, fitDone: false, key: '', at: 0 };
 const ZCOL = { g: '#16a34a', y: '#f97316', r: '#dc2626', '': '#3b82f6' };
 const mProj = (lat, lon, z) => { const n = 256 * 2 ** z, s = Math.sin(lat * Math.PI / 180); return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
+/* 0.79 (he asked): the alpha 1 card catches fire. After 5 minutes in a row under alpha 1 0.54 it starts, and grows the longer you stay red (full after about 15 more minutes).
+   Orange lets it die down over a few minutes; green puts it out at once. A new spell under 0.54 needs another 5 minutes before it lights again.
+   Drawn as moving flames on a canvas behind the card's text (edges first, then the whole card), so the numbers stay readable. Worked out from the ride itself, so replays and videos burn too. */
+const FIRE = { r: null, i: -1, t: 0, f: 0, g: 0, red: null, z: '', raf: 0, lvl: 0, glvl: 0, goal: 0, ggoal: 0, last: 0, tt: 0, force: null, gforce: null, A: null, O: null, fz: 0 };
+const FIRE_A = 0.54;   /* he asked (21 Dec): the 5-minute timer starts when alpha 1 drops under 0.54 */
+function fireAt(r, t) { const LS = r.lac || [];
+  if (FIRE.r !== r || t < FIRE.t) Object.assign(FIRE, { r, i: -1, t: 0, f: 0, g: 0, red: null, z: '' });
+  while (FIRE.i + 1 < LS.length && LS[FIRE.i + 1][0] <= t) { const q = LS[++FIRE.i], dt = Math.max(0, Math.min(30, q[0] - FIRE.t)), a = q[2], hot = a != null && a < FIRE_A, z = a != null ? zoneOf(a) : '';
+    if (hot) { if (FIRE.red == null) FIRE.red = q[0]; } else FIRE.red = null;
+    if (hot && q[0] - FIRE.red >= 300) { FIRE.f = Math.min(1, Math.max(FIRE.f, 0.14) + dt / 900); if (q[0] - FIRE.red >= 420) FIRE.g = Math.min(1, FIRE.g + dt / 1500 * (0.4 + 1.2 * FIRE.g)); }   /* the card lights small and grows for 15 min; after it has burned 2 min (he asked) it starts to spread, gently at first, then faster */
+    else if (z === 'g') { FIRE.f = Math.max(0, FIRE.f - dt / 8); FIRE.g = Math.max(0, FIRE.g - dt / 8); }   /* green puts it all out */
+    else { FIRE.f = Math.max(0, FIRE.f - dt / 240); FIRE.g = Math.max(0, FIRE.g - dt / 180); }   /* orange lets it die down */
+    FIRE.t = q[0]; FIRE.z = z; }
+  return FIRE.force != null ? FIRE.force : FIRE.f; }
+/* The flames are a small WebGL program. A low-res "fuel" picture marks what is burning (an edge of each card, from the bottom up, more as it gets worse);
+   the program lifts that heat upward through moving noise, so tongues lick, split and flicker like real fire, with smoke and sparks at the top.
+   Two layers use it: one inside the alpha 1 card, behind its text (so the numbers always read), and one over the whole screen for everything the fire spreads to. */
+const FIRE_VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FIRE_FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;uniform float uK,uL,uT;uniform sampler2D uF;
+float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+void main(){vec2 uv=vec2(gl_FragCoord.x/uRes.x,1.-gl_FragCoord.y/uRes.y),cs=uRes/uK,p=uv*cs;
+  float Hf=30.+105.*uL,j=h1(gl_FragCoord.xy+fract(uT*3.7)*91.),h=0.,w=0.;
+  for(int i=0;i<12;i++){float fi=(float(i)+j)/12.,k=(1.-fi)*(1.-fi);
+    float wx=(vn(vec2(p.x*.021+fi*1.3,p.y*.017+uT*1.8))-.5)*56.*fi+(vn(vec2(p.x*.06,p.y*.05+uT*3.))-.5)*14.*fi;
+    vec2 q=p+vec2(wx,fi*Hf);h+=texture2D(uF,q/cs).r*(.3+1.4*vn(q*.03+vec2(uT*.35,-uT*.5)))*k;w+=k;}
+  h/=w*.62;
+  float n=fbm(vec2(p.x*.019,p.y*.013+uT*2.2)),n2=fbm(vec2(p.x*.052-uT*.35,p.y*.046+uT*4.6));
+  float f=h*(n*1.25+n2*.55)-.12*(1.-h);f=max(f,0.)*1.35;
+  vec3 c=mix(vec3(.38,.02,0.),vec3(.92,.2,.02),smoothstep(.1,.34,f));c=mix(c,vec3(1.,.48,.05),smoothstep(.3,.58,f));
+  c=mix(c,vec3(1.,.76,.24),smoothstep(.55,.85,f));c=mix(c,vec3(1.,.95,.75),smoothstep(.9,1.3,f));
+  float a=smoothstep(.07,.38,f),pr=texture2D(uF,uv).b;a*=1.-pr*.5;c=mix(c,c*vec3(1.,.62,.45),pr*.45);
+  float hs=0.;for(int i=1;i<4;i++)hs+=texture2D(uF,(p+vec2(0.,Hf*(.8+.5*float(i))))/cs).r;
+  float sm=clamp(hs*.5,0.,1.)*smoothstep(.25,.95,uL)*fbm(vec2(p.x*.011+uT*.1,p.y*.009+uT*.7))*.6*(1.-a)*(1.-pr);
+  vec2 g=p/vec2(14.)+vec2(sin(p.y*.02+uT)*.4,uT*2.7),ci=floor(g);float r=h1(ci);
+  vec2 ep=vec2(.5+.3*sin(uT*3.+r*40.),fract(r*13.));float e=step(.962,r)*smoothstep(.12,0.,length(fract(g)-ep))*clamp(hs*.6,0.,1.)*(.5+uL);
+  c=mix(c,vec3(1.,.72,.28),clamp(e,0.,1.));a=max(a,clamp(e,0.,1.));
+  float ed=smoothstep(0.,36.,min(p.x,cs.x-p.x))*smoothstep(0.,50.,p.y);a*=ed;sm*=ed;float A=a+sm*(1.-a);gl_FragColor=vec4(c*a+vec3(.06,.05,.045)*sm*(1.-a),A);}`;
+function fireGL(c) { const gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: true, antialias: false }); if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, FIRE_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FIRE_FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+  const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const U = {}; for (const k of ['uRes', 'uK', 'uL', 'uT', 'uF']) U[k] = gl.getUniformLocation(pr, k);
+  const fu = document.createElement('canvas'); return { gl, U, fu, fx: fu.getContext('2d') }; }
+function fireLayer(c, outside) { const o = { c, G: fireGL(c), box: '' }; c.className = outside ? 'fireO' : 'fireC'; c.setAttribute('aria-hidden', 'true'); return o; }
+/* one burning thing in the fuel picture: its edge burns from the bottom up (cov), the inside starts to burn near the top level; pr keeps the flames thinner over text */
+function fireFuel(x, k, r, lv, pr, bo, sd) { bo = bo || 1; if (lv <= 0.003) return; const cov = Math.min(1.1, 0.12 + lv * 1.45), R = Math.min(14, r.h / 2, r.w / 2), rr = (a, b, w, h, q) => { x.beginPath(); if (x.roundRect) x.roundRect(a * k, b * k, w * k, h * k, q * k); else x.rect(a * k, b * k, w * k, h * k); };
+  x.save(); x.beginPath(); const cv = Math.min(1, cov);   /* it burns from the side the fire came from (bottom up for the alpha 1 card itself) */
+  if (sd === 'l') x.rect((r.x - 60) * k, (r.y - 60) * k, (r.w * cv + 60) * k, (r.h + 120) * k); else if (sd === 'r') x.rect((r.x + r.w * (1 - cv)) * k, (r.y - 60) * k, (r.w * cv + 60) * k, (r.h + 120) * k);
+  else if (sd === 't') x.rect((r.x - 60) * k, (r.y - 60) * k, (r.w + 120) * k, (r.h * cv + 60) * k); else x.rect((r.x - 60) * k, (r.y + r.h * (1 - cov)) * k, (r.w + 120) * k, (r.h * cov + 60) * k); x.clip();
+  x.filter = 'blur(' + Math.max(1, 3 * k).toFixed(1) + 'px)'; x.lineWidth = (4 + 9 * lv) * bo * k; x.strokeStyle = `rgb(${Math.round(255 * Math.min(1, 0.5 + 0.5 * lv))},0,0)`; rr(r.x, r.y, r.w, r.h, R); x.stroke();
+  if (lv > 0.68) { const gr = x.createLinearGradient(0, (r.y + r.h) * k, 0, r.y * k), s = Math.round(70 * (lv - 0.68) / 0.32); gr.addColorStop(0, `rgb(${s},0,0)`); gr.addColorStop(1, 'rgb(0,0,0)'); x.fillStyle = gr; rr(r.x, r.y, r.w, r.h, R); x.fill(); }
+  x.restore(); if (pr) { x.save(); x.filter = 'blur(' + Math.max(1, 4 * k).toFixed(1) + 'px)'; x.fillStyle = 'rgb(0,0,255)'; rr(r.x + 8, r.y + 8, r.w - 16, r.h - 16, R); x.fill(); x.restore(); } }
+function fireDraw(o, x0, y0, W, H, L, items) { if (!o.G) return; const c = o.c, { gl, U, fu, fx } = o.G, K = Math.min(1.25, (window.devicePixelRatio || 1) * 0.7), kf = 0.5;
+  if (c.width !== Math.round(W * K) || c.height !== Math.round(H * K)) { c.width = Math.round(W * K); c.height = Math.round(H * K); c.style.width = W + 'px'; c.style.height = H + 'px'; }
+  if (fu.width !== Math.round(W * kf) || fu.height !== Math.round(H * kf)) { fu.width = Math.round(W * kf); fu.height = Math.round(H * kf); }
+  fx.globalCompositeOperation = 'source-over'; fx.filter = 'none'; fx.fillStyle = '#000'; fx.fillRect(0, 0, fu.width, fu.height); fx.globalCompositeOperation = 'lighter';
+  for (const it of items) { if (it.pts) { if (it.lv <= 0.003 || it.pts.length < 2) continue; fx.save(); fx.filter = 'blur(' + Math.max(1, 3 * kf).toFixed(1) + 'px)'; fx.lineWidth = (5 + 10 * it.lv) * kf; fx.lineJoin = fx.lineCap = 'round';
+      fx.strokeStyle = `rgb(${Math.round(255 * Math.min(1, 0.45 + 0.55 * it.lv))},0,0)`; fx.beginPath(); it.pts.forEach(([px, py], i) => i ? fx.lineTo((px - x0) * kf, (py - y0) * kf) : fx.moveTo((px - x0) * kf, (py - y0) * kf)); fx.stroke(); fx.restore(); continue; }
+    fireFuel(fx, kf, { x: it.r.left - x0, y: it.r.top - y0, w: it.r.width, h: it.r.height }, it.lv, it.pr, it.bo, it.sd); }
+  gl.viewport(0, 0, c.width, c.height); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture && o.tex || (o.tex = gl.createTexture())); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fu);
+  gl.uniform2f(U.uRes, c.width, c.height); gl.uniform1f(U.uK, c.width / W); gl.uniform1f(U.uL, L); gl.uniform1f(U.uT, FIRE.tt % 600); gl.uniform1i(U.uF, 0);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+function fireShow(f) { const card = $('laT'); if (!card) return; FIRE.goal = f; FIRE.ggoal = FIRE.gforce != null ? FIRE.gforce : FIRE.force != null || (S.noFire && !(demo && demo.fire)) ? 0 : FIRE.g;
+  const on = f > 0.001 || FIRE.lvl > 0.003 || FIRE.glvl > 0.003; card.classList.toggle('onfire', on); card.classList.toggle('burn', f > 0.001); fireSay(f); card.style.setProperty('--fire', FIRE.lvl.toFixed(3));
+  if (on && !FIRE.A) { FIRE.A = fireLayer(document.createElement('canvas'), false); card.prepend(FIRE.A.c); }
+  if (on && !FIRE.O) { FIRE.O = fireLayer(document.createElement('canvas'), true); document.body.append(FIRE.O.c); }
+  if (VID) { if (on) fireStep(1 / 30); return; }   /* a saved video steps the flames itself (the hidden copy gets no animation frames) */
+  if (on && !FIRE.raf) { FIRE.last = performance.now(); FIRE.raf = requestAnimationFrame(fireLoop); } }
+function fireLoop(now) { const dt = Math.min(0.05, (now - FIRE.last) / 1000); FIRE.last = now; fireStep(dt);
+  FIRE.raf = FIRE.lvl > 0.003 || FIRE.goal > 0.001 || FIRE.glvl > 0.003 || FIRE.ggoal > 0.001 ? requestAnimationFrame(fireLoop) : 0;
+  if (!FIRE.raf) { $('laT').classList.remove('onfire'); for (const o of [FIRE.A, FIRE.O]) if (o) o.c.style.display = 'none'; } }
+/* what the fire spreads to: every card, the device names and the signal line, nearest first; they never burn as hard as the alpha 1 card */
+const FIRE_SPREAD = '.tiles>.tile, #devS>span, .sigS, .lrow>*, #chart';
+function fireStep(dt) { const card = $('laT'); if (!card || !card.offsetWidth) return;
+  if (FIRE.force != null) fireSay(FIRE.goal);   /* (the previews have no ride ticking) */
+  FIRE.lvl += (FIRE.goal - FIRE.lvl) * Math.min(1, dt * (FIRE.goal > FIRE.lvl ? 0.9 : 2.2)); FIRE.glvl += (FIRE.ggoal - FIRE.glvl) * Math.min(1, dt * (FIRE.ggoal > FIRE.glvl ? 0.6 : 2.2)); FIRE.tt += dt;
+  const L = FIRE.lvl, G = FIRE.glvl; card.style.setProperty('--fire', L.toFixed(3)); card.style.setProperty('--flick', (0.8 + 0.2 * Math.sin(FIRE.tt * 17) * Math.sin(FIRE.tt * 7.3)).toFixed(2));
+  const cr = card.getBoundingClientRect();
+  if (FIRE.A && FIRE.A.G) { const c = FIRE.A.c, M = 60 + 230 * L, S = 60 + 70 * L; c.style.display = L > 0.003 ? '' : 'none';
+    c.style.left = (-S - card.clientLeft) + 'px'; c.style.top = (-M - card.clientTop) + 'px'; if (L > 0.003) fireDraw(FIRE.A, cr.left - S, cr.top - M, cr.width + 2 * S, cr.height + M + 10, Math.min(1.6, L * 1.6), [{ r: cr, lv: L, pr: 1, bo: 1 + 1.2 * L }]); }   /* the alpha 1 card is the heart of the fire: thicker fuel and much taller flames than anything it spreads to */
+  if (FIRE.O && FIRE.O.G) { const items = [];
+    /* he asked: it spreads like real fire. Only something touching a burning thing can catch, a couple of minutes after its neighbour got going,
+       from the side facing the flames, then it slowly builds; each step away burns a little less. Cooling runs it backwards, the far edges going out first. */
+    if (G > 0.003) { const Ts = G * 1500, HOP = 150, RAMP = 300, N = [{ r: cr, ign: -RAMP, hop: 0, sd: 'b', big: true }];
+      for (const e of document.querySelectorAll(FIRE_SPREAD)) { if (e === card || !e.offsetWidth || e.offsetParent === null) continue; const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+        N.push({ r: r.height < 60 ? { left: r.left - 6, top: r.top - 4, right: r.right + 6, bottom: r.bottom + 4, width: r.width + 12, height: r.height + 8 } : r, ign: Infinity, hop: 0, sd: 'b' }); }
+      const gap = (a, b) => Math.hypot(Math.max(0, a.left - b.right, b.left - a.right), Math.max(0, a.top - b.bottom, b.top - a.bottom));
+      const side = (src, r) => { const cx = (src.left + src.right) / 2 - (r.left + r.right) / 2, cy = (src.top + src.bottom) / 2 - (r.top + r.bottom) / 2;
+        return Math.abs(cx) / (src.width + r.width) > Math.abs(cy) / (src.height + r.height) ? (cx < 0 ? 'l' : 'r') : (cy < 0 ? 't' : 'b'); };
+      const done = new Set(); for (;;) { let u = null; for (const n of N) if (!done.has(n) && n.ign < Infinity && (!u || n.ign < u.ign)) u = n; if (!u || u.ign > Ts) break; done.add(u);
+        for (const v of N) if (!done.has(v) && gap(u.r, v.r) <= 32) { const t = u.ign + RAMP * 0.45 + HOP; if (t < v.ign) { v.ign = t; v.hop = u.hop + 1; v.sd = side(u.r, v.r); } } }
+      for (const n of N) if (!n.big && n.ign < Ts) { const cap = Math.max(0.22, 0.62 - 0.08 * (n.hop - 1)), lv = cap * Math.min(1, (Ts - n.ign) / RAMP); if (lv > 0.003) items.push({ r: n.r, lv, pr: 1, sd: n.sd }); } }
+    if (L > 0.003) { const now = performance.now(); if (!FIRE.lnAt || now - FIRE.lnAt > 400) { FIRE.lnAt = now; FIRE.ln = fireLines(); } for (const q of FIRE.ln) items.push({ pts: q.pts, lv: q.lac ? Math.min(1, L * 1.6) * 0.85 : 0.55 * Math.max(0, Math.min(1, G * 5)) }); } else FIRE.ln = [];
+    const on = items.length > 0; FIRE.O.c.style.display = on ? '' : 'none';
+    if (on) { items.push({ r: cr, lv: 0, pr: 1 }); fireDraw(FIRE.O, 0, 0, innerWidth, innerHeight, 0.35 + 0.35 * G, items); } } }
+/* he asked (21 Dec): the end of the chart burns too. The tail of the lactate line that sits above the LT1 bar (the last 5 minutes at most) lights first,
+   then the other lines over that same stretch catch from it. Screen points, refreshed a few times a second. */
+function fireLines() { const sv = $('svg'), ch = $('chart'); if (!sv || !ch || !ch.offsetWidth || !sv.getScreenCTM) return []; const M = sv.getScreenCTM(), cb = ch.getBoundingClientRect(); if (!M) return [];
+  const pl = [...sv.querySelectorAll('polyline')], st = e => e.getAttribute('stroke'), pts = e => (e.getAttribute('points') || '').trim().split(/\s+/).map(q => q.split(',').map(Number)).filter(q => q.length === 2 && isFinite(q[0]) && isFinite(q[1]));
+  const ru = [...sv.querySelectorAll('line')].filter(e => st(e) === 'var(--rule)'), g5 = ru.length > 1 ? Math.abs(+ru[1].getAttribute('x1') - +ru[0].getAttribute('x1')) : 100;
+  const lt = [...sv.querySelectorAll('line')].find(e => st(e) === 'var(--lt1c)'), yl = lt ? +lt.getAttribute('y1') : -Infinity, lac = pl.filter(e => st(e) === 'var(--lag)').pop(); if (!lac) return [];
+  const P = pts(lac); if (P.length < 2) return []; const xe = P[P.length - 1][0], tail = [];
+  for (let i = P.length - 1; i >= 0 && P[i][0] >= xe - g5; i--) { if (!(P[i][1] < yl) && FIRE.force == null) break; tail.unshift(P[i]); }   /* (the previews force it) */
+  if (tail.length < 2) return []; const xs = tail[0][0], S = q => [M.a * q[0] + M.c * q[1] + M.e, M.b * q[0] + M.d * q[1] + M.f], vis = q => q[0] >= cb.left - 4 && q[0] <= cb.right + 4;
+  const out = [{ lac: true, pts: tail.map(S).filter(vis) }];
+  for (const e of pl) { if (e === lac || !/--(pw|hr|brl|drl)/.test(st(e) || '')) continue; const q = pts(e).filter(q => q[0] >= xs && q[0] <= xe + 1).map(S).filter(vis); if (q.length > 1) out.push({ lac: false, pts: q }); }
+  return out; }
+window.__driftFire = { set: (f, g) => { FIRE.force = f; FIRE.gforce = g == null ? null : g; fireShow(f); }, at: fireAt, FIRE };
+/* the sayings while the card burns (shown even with words off), in three heats; a new one every 50 s (he asked) */
+const FIRE_SAY = [   /* his set (21 Dec): 40 in all with 'Mild concern', which always comes first; the swearing is his choice */
+  ['Smoke detected in the quads', 'Check engine light is on', 'Uh oh', 'Well, shit', 'Oh crap', 'Oh shit'],
+  ['Mayday, mayday', 'SOS', 'Abandon ship', 'Your heart has stopped doing math', 'Oh fuck', 'Holy shit', 'Shit shit shit', 'What the hell are you doing', 'This is some bullshit', 'Legs: absolutely fucked',
+   'Fucking mayday', 'My legs are fucking cooked', 'What in the actual fuck', 'Fucking hell, ease off', 'Absolute dumpster fire'],
+  ['SYSTEMS FAILURE', 'Ejection seat armed', 'Error 404: aerobic base not found', 'Aerobic zone: a distant memory', 'Alpha 1 status: toast', 'Alpha 1? Never heard of her', 'HOLY SHIT', 'OH FUCK OH FUCK',
+   'Everything is on fucking fire', 'Alpha 1 said fuck this', 'Fuck it, we ride', 'Who the hell set the dashboard on fire', 'Oh fuck, oh fuck, oh fuck', 'Fuck this shit', 'Holy fucking shit, pedal less',
+   'Alpha 1 can go fuck itself', 'Who the fuck set this on fire', 'Goddamn fucking inferno']];
+function fireSay(f) { const e = $('laF'); if (!e) return; if (f <= 0.001) { e.textContent = ''; FIRE.say0 = 0; FIRE.sayN = -1; return; }
+  const now = Date.now(); if (!FIRE.say0) { FIRE.say0 = now; FIRE.sayN = -1; FIRE.wtf = FIRE.wtfR !== FIRE.r && Math.random() < 0.5; if (FIRE.wtf) FIRE.wtfR = FIRE.r; }   /* at most once a ride (he asked) */
+  const per = demo && demo.fire ? 9000 : 90000, n = Math.floor((now - FIRE.say0) / per), k = n === 0 && FIRE.wtf ? (now - FIRE.say0 < 6500 ? 'a' : 'b') : n;   /* the fire demo runs fast, so a saying every 9 s there */ if (k === FIRE.sayN) return; FIRE.sayN = k;   /* he asked (21 Dec): one every 90 s, up for about 5 s, then it fades; the fire stays */
+  let tier = f < 0.35 ? 0 : f < 0.7 ? 1 : 2, s;
+  if (k === 'a') { s = 'What the fuck are you doing???'; tier = 2; } else if (k === 'b') { s = 'We had a plan!'; tier = 1; }   /* half the time it opens like this (he asked) */
+  else if (n === 0) { s = 'Mild concern'; tier = 0; }   /* otherwise this one first */
+  else { const L = FIRE_SAY[tier]; do { s = L[Math.floor(Math.random() * L.length)]; } while (L.length > 1 && s === FIRE.sayLast); }
+  FIRE.sayLast = s; e.textContent = s; e.className = 'laF h' + tier; void e.offsetWidth; e.classList.add('pop'); }
+
 function mapPts() { const L = (ride && ride.ll) || [], P = []; for (let k = 0; k < L.length; k++) { const q = L[k]; if (q && (q[0] || q[1])) P.push([q[0], q[1], k]); } return P; }
 function mapFit(P) { const V = $('mapV'), W = V.clientWidth || 360, H = V.clientHeight || 600, top = ($('mapK').offsetHeight || 60) + 20; let la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
   for (const [la, lo] of P) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
@@ -1308,8 +1468,9 @@ $('mapV').addEventListener('wheel', e => { e.preventDefault(); const b = $('mapV
 window.addEventListener('resize', () => { if (MAP.on) { MAP.key = ''; mapDraw(true); } });
 window.__driftMap = { MAP, mapPts, mapDraw, mapOpen };
 /* 0.74 (he asked): the LT1 line card is filled before any ride is drawn, so the second row always has all eight cards */
+function keyNums(w, h, f) { $('knP').textContent = w; $('knH').textContent = h; $('knL').textContent = S.lt1.toFixed(1); $('knB').textContent = f ? '' : (+S.brLt1 || 32); }   /* 0.79: the LT1 line's numbers over the legend */
 function ltkIdle() { const k = $('ltk'); if (!k || document.body.classList.contains('ltkOn')) return; k.hidden = false; const s = (c, v, n, cl) => `<span class="${cl || ''}" style="color:var(--${c})"><em>${v}</em><i>${n}</i></span>`;
-  try { k.innerHTML = s('lal', AR().toFixed(2) + ' / ≈' + S.lt1.toFixed(1) + ' mmol', 'alpha 1 / lactate (approx.)', 'la') + s('hr', CAP() + ' bpm', 'heart rate') + s('pw', (+S.lt1W || 240) + ' W', 'power') + s('brl', (+S.brLt1 || 32) + '/min', 'breathing'); } catch (e) {} }
+  try { keyNums(+S.lt1W || 240, CAP(), foot()); k.innerHTML = s('lal', AR().toFixed(2) + ' / ≈' + S.lt1.toFixed(1) + ' mmol', 'alpha 1 / lactate (approx.)', 'la') + s('hr', CAP() + ' bpm', 'heart rate') + s('pw', (+S.lt1W || 240) + ' W', 'power') + s('brl', (+S.brLt1 || 32) + '/min', 'breathing'); } catch (e) {} }
 setTimeout(ltkIdle, 0);   /* 0.74: 'War Room' was tried in the header and dropped at his word */
 // 0.48: installed app on a computer (own window): if it opens filling the screen, make the window a little smaller (90%) and centre it
 try { if (matchMedia('(display-mode: standalone)').matches && !/Android|iPhone|iPad/i.test(navigator.userAgent) && screen.availWidth >= 1000 && window.outerWidth >= screen.availWidth * 0.95) { const W = Math.round(screen.availWidth * 0.9), H = Math.round(screen.availHeight * 0.9); window.resizeTo(W, H); window.moveTo(Math.round((screen.availWidth - W) / 2) + (screen.availLeft || 0), Math.round((screen.availHeight - H) / 2) + (screen.availTop || 0)); } } catch (e) {}
@@ -1423,6 +1584,8 @@ $('sndB').onclick = () => { if (S.mute) { S.mute = false; S.sndH = false; } else
 $('qDot').onclick = $('qDot2').onclick = () => { if (S.quiet) { S.quiet = false; S.quietH = false; } else if (S.quietH) { S.quiet = true; S.quietH = false; } else S.quietH = true; document.body.classList.toggle('quiet', !!S.quiet); document.body.classList.toggle('qhalf', !!S.quietH); msg(S.quiet ? 'Words off.' : S.quietH ? 'Half words: shown only in yellow and red; no green banners; CLI words hidden.' : 'Words on.'); try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} if (ride) render(); else fitChart(); };
 $('sPv').value = S.pv || 's';
 $('sPv').onchange = () => { S.pv = $('sPv').value; try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} };
+const fireSet = (off, load) => { S.noFire = off; $('sFire').value = off ? '0' : '1'; document.body.classList.toggle('nofire', off); if (load) return; keepS(); if (ride) render(); };
+fireSet(!!S.noFire, true);   /* (on load it saves nothing, so a new rider still gets the quick start) */ $('sFire').onchange = () => fireSet($('sFire').value === '0'); $('fireB').onclick = () => { fireSet(!S.noFire); msg(S.noFire ? 'Alpha 1 fire off.' : 'Alpha 1 fire on.'); };   /* he asked: a switch on the card, under the words dot */   /* he asked (21 Dec): the fire can be switched off */
 $('sPc').value = S.allc ? '1' : '0'; document.body.classList.toggle('allc', !!S.allc);
 $('sPc').onchange = () => { S.allc = $('sPc').value === '1'; document.body.classList.toggle('allc', S.allc); try { localStorage.setItem('driftLiveSettings', JSON.stringify(S)); } catch (e) {} if (ride) render(); };
 $('bVoice').onclick = () => { audioOn(); if (+S.snd !== 2) { msg('Cues are set to ' + (+S.snd ? 'beeps only' : 'off') + ': pick Beeps and voice.'); return; } beep(880, 1); say('Green. Steady. Fuel.', 300); };
@@ -1555,6 +1718,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.close
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 $('bDemo').onclick = () => { if (demo && timer) { $('bDSpd').onclick(); return; }   /* 0.70 (he asked): one button: it starts the demo, and each more tap is the next speed */
   rpEnd(); stop(); if (S.mode !== 'ride') { S.mode = 'ride'; applyMode(); } demo = { i: 0 }; ride = newRide(); follow = true; zone = null; msg('Demo: your 18 Dec ride at ' + dSpd() + '× speed (tap Demo ride again to go faster). It slows down while the voice talks.'); start(); $('bDStop').hidden = false; say('Demo ride.', 150); };
+$('bDFire').onclick = () => { $('bDemo').onclick(); if (demo) { demo.fire = true; msg('Fire demo: alpha 1 drops under 0.54 at minute 3. The card lights 5 minutes later, spreads, then dies down in orange and goes out in green. Tap Demo ride to go faster.'); } };
 $('bDStop').onclick = () => { if (demo) { stop(); msg('Demo stopped. Tap Demo ride to play it again.'); } };
 // resume a ride that was running if the page reloaded mid-ride
 try { const o = JSON.parse(localStorage.getItem('driftLiveRide') || 'null'); if (o && !o.done && Date.now() - o.start < 4 * 3600e3 && o.t > 0) { if (o.segs && o.segs.length > (o.stops || []).length) o.stops = (o.stops || []).concat([o.savedAt || Date.now()]); ride = o; S.mode = o.mode || 'ride'; $('bGo').textContent = 'Resume'; render(); msg('Found an unfinished ride from ' + new Date(o.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '. Tap Resume to carry on, or Demo/Start after Finish to begin fresh.'); } } catch (e) {}
@@ -1807,6 +1971,7 @@ function vidPaint(ctx, D, Wn, img) { ctx.setTransform(1.5, 0, 0, 1.5, 0, 0); con
   const walk = (el, a) => { if (el.nodeType === 3) { text(el, a); return; } if (el.nodeType !== 1) return; const tag = el.tagName; if (tag === 'BUTTON' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'INPUT') return;
     const st = cs(el); if (st.display === 'none' || st.visibility === 'hidden') return; a *= +st.opacity; if (a <= 0.01) return; const r = el.getBoundingClientRect();
     if (el.id === 'svg') { const cr = D.getElementById('chart').getBoundingClientRect(); ctx.globalAlpha = a; if (img) ctx.drawImage(img, cr.left - r.left, 0, cr.width, r.height, cr.left, r.top, cr.width, r.height); el.querySelectorAll('text').forEach(e => e.childNodes.forEach(c => walk(c, a))); return; }
+    if (tag === 'CANVAS') { if (el.width && /fire/.test(el.className)) { ctx.globalAlpha = a; try { ctx.drawImage(el, r.left, r.top, r.width, r.height); } catch (e) {} } return; }   /* the alpha 1 fire shows in saved videos too */
     if (el instanceof Wn.SVGElement) return;
     if (r.width && r.height && r.top < H && r.bottom > 0) { const pc = v => v.endsWith('%') ? parseFloat(v) / 100 * Math.min(r.width, r.height) : parseFloat(v) || 0, rad = pc(st.borderTopLeftRadius), bw = parseFloat(st.borderTopWidth) || 0; ctx.globalAlpha = a;
       if (!none(st.backgroundColor)) { rr(r, rad); ctx.fillStyle = st.backgroundColor; ctx.fill(); }
@@ -1876,7 +2041,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261220221651'; let updAt = 0;
+const BUILD = '20261221142124'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
@@ -1896,9 +2061,11 @@ async function devInfo(g, k, dev) { const d = DV[k] = Object.assign(DV[k] || {},
     d.mfr = await rd('manufacturer_name_string') || d.mfr; d.model = await rd('model_number_string') || d.model; d.fw = await rd('firmware_revision_string') || d.fw; } catch (e) {}
   devs[{ h: 'hr', p: 'power', r: 'room' }[k] + 'Model'] = devLabel(k); if (ride && ride.meta && !demo) ride.meta.devices = Object.assign({}, devs); devShow(); }
 function devRows() { const now = Date.now(), fr = (at, ms) => at && now - at < ms;
-  return [['h', 'Heart rate', fr(live.hrAt, 5000), devs.hrBattery], ['p', 'Trainer', fr(live.pwAt, 5000), devs.powerBattery], ['r', 'Room', fr(room.at, 60000), room.bat]]
+  return [['h', 'Heart rate', fr(live.hrAt, 5000), devs.hrBattery], ['p', 'Trainer', fr(live.pwAt, 5000), devs.powerBattery], ['r', 'Room', fr(room.at, 60000), null]]   /* 0.79 (he asked): no battery for the room sensor */
     .map(([k, l, on, b]) => ({ k, l, m: devLabel(k), on: !!(on && DV[k]), b: DV[k] && b != null ? b : null })); }
 function devShow() { const e = $('devL'); if (!e) return; const R = WATCH ? (WV.s && WV.s.dv) || [] : devRows();
+  /* 0.79 (he asked): the devices on the top line, by the signal: a dot (green connected, yellow dropped, grey none), the model and battery */
+  $('devS').innerHTML = R.map(d => `<span class="${d.on ? 'on' : d.m ? 'off' : 'no'}" title="${escH(d.l)}"><i></i>${escH(d.m || ({ h: 'Heart rate', p: 'Trainer', r: 'Room sensor' }[d.k] || d.l))}${d.b != null ? '<u>' + d.b + '%</u>' : ''}</span>`).join('');
   e.innerHTML = R.map(d => `<div class="${d.on ? 'on' : d.m ? 'off' : 'no'}"><i></i><b>${escH(d.m || 'Not connected')}</b><span>${escH(d.l)}${d.b != null ? ' · ' + d.b + '%' : ''}</span></div>`).join(''); }
 
 /* Watch live. Anyone with the link watches the ride as it happens in any browser, chats, and replays it after the finish. The rider chooses what viewers see.
