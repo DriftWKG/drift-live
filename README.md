@@ -1,3 +1,3 @@
 Drift Lab Live: live ride screen (Kickr power, H10 heart rate, DFA alpha 1 lactate estimate). Open https://driftwkg.github.io/drift-live/ in Chrome on Android.
 
-Current version: 0.95 (build 20261222180138)
+Current version: 0.96 (build 20261222183400)
