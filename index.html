@@ -133,6 +133,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 }
 .grid label[hidden]{display:none}#qsAge,#qsFt,#qsIn{min-width:0}.qsb{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif}.qsb.go{background:#22c55e;color:#06210f;border:0}
 .sheet::backdrop{background:rgba(0,0,0,.55)}
+#preB:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}#preB button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 7px;text-align:left;min-height:56px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:inherit}#preB button[hidden]{display:none}#preB b{font-size:14px;font-weight:600}#preB span{grid-column:1/-1;font-size:12px;color:var(--mute)}#preBm:empty{display:none}@media(min-width:700px) and (max-height:900px){#dPre .preQ{margin:9px 0 4px}#dPre .pre5 button{min-height:40px}#dPre #preB{margin-bottom:8px}#dPre #preB button{min-height:48px;padding:6px 10px}#dPre .small{margin:8px 0 0}}
 .preQ{margin:16px 0 6px;font-weight:600}.preQ i{font-style:normal;font-weight:400;color:var(--mute);font-size:12px;margin-left:6px}
 #pwL.gone{color:#ef4444!important;font-weight:700}#preR{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:14px;padding:14px;border-radius:14px;background:var(--btn);border:2px solid var(--line);text-align:center}#preR[hidden]{display:none}#preR small{display:block;color:var(--mute);font-size:13px}#preR b{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}#preR p{grid-column:1/-1;margin:4px 0 0;font-size:15px}#preR.g{border-color:#22c55e}#preR.y{border-color:#eab308}#preR.r{border-color:#ef4444}#preR.g b{color:#22c55e}#preR.y b{color:#eab308}#preR.r b{color:#ef4444}
 .pre5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pre5 button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font:700 18px Barlow,system-ui,sans-serif}
@@ -523,7 +524,7 @@ body:not(.onfoot) .tiles .pw .rows #p10::after,body:not(.onfoot) .tiles .pw .row
   </div>
   <p class="small" id="fuelSay"></p>
   <h3>Sound</h3>
-  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sAuto">Start and pause with the pedals<select id="sAuto"><option value="1">On</option><option value="0">Off</option></select></label><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sZip">ZIP code, for outside weather and air<span><input id="sZip" inputmode="numeric" maxlength="5" placeholder="5 digits" autocomplete="postal-code"></span></label><label for="sFire">Alpha 1 fire<select id="sFire"><option value="1">On</option><option value="0">Off</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sPv">Push voice<select id="sPv"><option value="s">Drill sergeant</option><option value="c">Aerobics coach</option><option value="mix">Random each ride</option></select></label></div>
+  <div class="grid one"><button type="button" id="bVoice" style="min-height:46px;border-radius:12px;border:0;background:var(--btn)">Test voice</button><label for="sEcg">Record ECG on bike rides (Polar H10)<select id="sEcg"><option value="0">Off</option><option value="1">On</option></select></label><p class="small" id="ecgS" role="status" style="margin:0"></p><label for="sAuto">Start and pause with the pedals<select id="sAuto"><option value="1">On</option><option value="0">Off</option></select></label><label for="sPc">Cards on the phone<select id="sPc"><option value="0">All but energy</option><option value="1">All cards</option></select></label><label for="sZip">ZIP code, for outside weather and air<span><input id="sZip" inputmode="numeric" maxlength="5" placeholder="5 digits" autocomplete="postal-code"></span></label><label for="sFire">Alpha 1 fire<select id="sFire"><option value="1">On</option><option value="0">Off</option></select></label><label for="sSnd">Cues<select id="sSnd"><option value="2">Beeps and voice</option><option value="1">Beeps only</option><option value="0">Off</option></select></label><label for="sPv">Push voice<select id="sPv"><option value="s">Drill sergeant</option><option value="c">Aerobics coach</option><option value="mix">Random each ride</option></select></label></div>
   <h3>Phone remote</h3>
   <p class="small" id="rmTx"></p>
   <div class="grid one" id="rmNew"><button type="button" class="qsb go" id="rmMake">Make a code (on the laptop)</button><label for="rmIn">Or type the code from your laptop (on the phone)<span><input id="rmIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK"></span></label><button type="button" class="qsb" id="rmJoin">Link</button></div>
@@ -535,6 +536,7 @@ body:not(.onfoot) .tiles .pw .rows #p10::after,body:not(.onfoot) .tiles .pw .row
 <dialog class="sheet" id="dPre" aria-labelledby="dPreH">
   <header><h2 id="dPreH">Before you ride</h2><button class="x" data-close aria-label="Close">✕</button></header>
   <form id="preForm">
+    <div id="preB" hidden><button type="button" id="preBh"><i class="led"></i><b>Heart rate</b><span></span></button><button type="button" id="preBp"><i class="led"></i><b>Power</b><span></span></button><button type="button" id="preBr"><i class="led"></i><b>Room</b><span></span></button></div><p class="small" id="preBm" role="status" style="margin:4px 0 0"></p>
     <div class="grid one"><label for="preKg">Weight today<span><input id="preKg" type="number" inputmode="decimal" step="0.1" min="30" max="200" required><u>kg</u></span></label></div>
     <p class="preQ">Sleep last night <i>1 bad · 5 best</i></p><div class="pre5" id="preSl"></div>
     <p class="preQ">Resting heart rate this morning <i>1 bad (high) · 5 best (low)</i></p><div class="pre5" id="preRh"></div>
@@ -585,6 +587,7 @@ body:not(.onfoot) .tiles .pw .rows #p10::after,body:not(.onfoot) .tiles .pw .row
   <div class="ctl" style="grid-template-columns:1fr;margin-top:0"><button id="bH" class="pair"><i class="led" id="lH"></i>Connect heart rate</button></div>
   <h3>Environment</h3><p class="small" style="margin-top:0">Room temperature and humidity.</p>
   <div class="ctl" style="grid-template-columns:1fr;margin-top:0"><button id="bR" class="pair"><i class="led" id="lR"></i><span id="bRt">Connect environment</span></button></div>
+  <p class="small">To have all three connect by themselves on the Before you ride screen, turn this on once in Chrome: open <b>chrome://flags/#enable-web-bluetooth-new-permissions-backend</b>, pick Enabled, relaunch Chrome, then connect each one here a last time.</p>
 </dialog>
 
 <dialog class="sheet" id="dLive" aria-labelledby="dLiveH">
@@ -672,6 +675,8 @@ body:not(.onfoot) .tiles .pw .rows #p10::after,body:not(.onfoot) .tiles .pw .row
   </ul>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>1.00</b> The Before you ride screen shows your chest strap, trainer and room sensor and whether each is connected. With one Chrome setting on (see Bluetooth) they connect there by themselves; without it, tap each one.</li>
+    <li><b>0.99</b> Can record the Polar H10's raw ECG on bike rides, for the Lab (Settings → Record ECG, off at first). It runs in the background and saves as a second file after the ride. If heart rate drops out, the ECG turns itself off so your ride is not affected. It uses more of the strap's battery.</li>
     <li><b>0.98</b> Average watts now show a small tenth. The map follows you as soon as you press Play, and 3D keeps you in the middle from the start. Move the map or tap Whole route to look around; tap the follow button to come back. A second tap no longer turns following off.</li>
     <li><b>0.97</b> After a bike ride of about 2 hours or more, one question: did you do a lactate test at the end? Your watts all stay in the numbers. The answer is saved in the ride file for the Lab.</li>
     <li><b>0.96</b> Bigger small text on the cards and the chart. Over LT1, the phone says when alpha 1 is coming back up, with no guess at the minutes.</li>
@@ -800,7 +805,7 @@ function pwIn() { const n = Date.now(); live.pb.push([n, live.pw, live.cad]); if
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.98', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 1.00', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -1002,13 +1007,14 @@ const lacTxt = v => v > 4 ? '> 4' : v.toFixed(1), LAC_STEP = 0.1, lacStep = (A, 
 
 // ---- Bluetooth
 const BT = navigator.bluetooth;
+function btKeep(dev, kind) { if (dev._dk) return; dev._dk = kind; dev.addEventListener('gattserverdisconnected', () => { if (kind === 'h') ecgLost(); live[kind === 'p' ? 'pDrop' : 'hDrop'] = true; logEv((kind === 'p' ? 'power' : 'hr') + ' disconnected'); $(kind === 'p' ? 'dP' : 'dH').className = 'dot wait'; $(kind === 'p' ? 'lP' : 'lH').className = 'led wait'; msg((kind === 'p' ? 'Power' : 'Heart rate') + ' dropped, reconnecting…'); setTimeout(() => attach(dev, kind, 1), 1500); }); }
 async function connect(kind) {
   if (!BT) { msg('Bluetooth is not available here. Open this page in Chrome on Android (not inside another app).'); return; }
   try {
     const opts = kind === 'p' ? { filters: [{ services: ['cycling_power'] }, { services: ['fitness_machine'] }], optionalServices: ['cycling_power', 'fitness_machine', 'battery_service', 'device_information'] }
-                              : { filters: [{ services: ['heart_rate'] }], optionalServices: ['battery_service', 'device_information'] };
+                              : { filters: [{ services: ['heart_rate'] }], optionalServices: ['battery_service', 'device_information', PMD(0)] };
     const dev = await BT.requestDevice(opts);
-    dev.addEventListener('gattserverdisconnected', () => { live[kind === 'p' ? 'pDrop' : 'hDrop'] = true; logEv((kind === 'p' ? 'power' : 'hr') + ' disconnected'); $(kind === 'p' ? 'dP' : 'dH').className = 'dot wait'; $(kind === 'p' ? 'lP' : 'lH').className = 'led wait'; msg((kind === 'p' ? 'Power' : 'Heart rate') + ' dropped, reconnecting…'); setTimeout(() => attach(dev, kind, 1), 1500); });
+    btKeep(dev, kind); btMine(kind, dev);
     await attach(dev, kind, 0);
   } catch (e) { if (e.name !== 'NotFoundError') msg('Could not connect: ' + e.message); }
 }
@@ -1025,12 +1031,56 @@ async function attach(dev, kind, tries) {
     }
     live[kind === 'p' ? 'pDrop' : 'hDrop'] = false; devs[kind === 'p' ? 'power' : 'hr'] = dev.name || ''; logEv((kind === 'p' ? 'power' : 'hr') + ' connected: ' + (dev.name || '')); if (ride && ride.meta) ride.meta.devices = Object.assign({}, devs);
     try { const bl = await (await (await g.getPrimaryService('battery_service')).getCharacteristic('battery_level')).readValue(); const pc = bl.getUint8(0); devs[(kind === 'p' ? 'power' : 'hr') + 'Battery'] = pc; logEv((kind === 'p' ? 'power' : 'hr') + ' battery ' + pc + '%'); if (pc <= 20) setTimeout(() => msg((dev.name || 'Sensor') + ' battery is low: ' + pc + '%.'), 1500); } catch (e) {}
+    if (kind === 'h') { live.hG = g; live.hGat = Date.now(); }
     devInfo(g, kind, dev);   /* 0.78: exact model for the Devices card */
     $(kind === 'p' ? 'dP' : 'dH').className = 'dot on'; $(kind === 'p' ? 'lP' : 'lH').className = 'led on'; $(kind === 'p' ? 'dP' : 'dH').title = dev.name || ''; msg('');
   } catch (e) {
+    if (tries < 0) throw e;   /* the automatic connection tries again itself */
     if (tries < 6) setTimeout(() => attach(dev, kind, tries + 1), 2000 * (tries + 1)); else msg('Lost ' + (dev.name || 'device') + '. Tap Connect again.');
   }
 }
+/* 0.99 (he asked, 23 Dec): the Polar H10's raw ECG on bike rides, for the Lab. Off unless switched on in Settings; nothing on the ride screen. It never touches the ride's own data or its FIT: a separate file is saved after the ride.
+   Polar Measurement Data service (Polar's BLE SDK, online_measurement.pdf): control point 5C81, data 5C82. Start = 2, type 0 (ECG), rate 130 Hz, 14 bit; stop = 3, 0.
+   A data frame: type 0, 8 bytes strap time of its LAST sample (ns), frame type 0, then 3-byte signed samples in microvolts.
+   Heart rate comes first: it starts 5 s after the strap is connected; if heart rate goes quiet for 5 s, or the strap drops twice, ECG stays off for the rest of the ride. */
+const PMD = k => 'fb005c8' + k + '-02e7-f387-1cad-8acd2d8df0c8', EC = { on: false, busy: false, next: 0, tries: 0, drops: 0, dead: 0, ride: 0, b: [], s: [], n: 0, gaps: 0, saved: {} }, ECG_HZ = 130;
+let ecgDbP = null;
+const ecgDb = () => ecgDbP = ecgDbP || new Promise((ok, no) => { const q = indexedDB.open('driftLiveEcg', 1); q.onupgradeneeded = () => q.result.createObjectStore('c', { autoIncrement: true }).createIndex('ride', 'ride'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+const ecgTx = async (mode, fn) => { const db = await ecgDb(); return new Promise((ok, no) => { const x = db.transaction('c', mode), q = fn(x.objectStore('c')); x.oncomplete = () => ok(q && q.result); x.onerror = x.onabort = () => no(x.error); }); };
+const ecgWant = () => !!(S.ecg && ride && !ride.done && !ride.review && !demo && !rp && !VID && !WATCH && (!ride.mode || ride.mode === 'ride') && ride.start && EC.dead !== ride.start && (timer || Date.now() - ((ride.stops || []).slice(-1)[0] || 0) < 12e5));
+function ecgLost() { live.hG = null; if (!EC.on) return; EC.on = false; EC.next = Date.now() + 5000; ecgFlush(); if (++EC.drops >= 2) ecgDead('strap dropped twice'); }
+function ecgDead(why) { EC.dead = EC.ride; EC.why = why; logEv('ecg off: ' + why); }
+/* kept in the browser's database every 10 s or so, so a crash or reload loses little */
+let ecgQ = Promise.resolve();
+function ecgFlush() { if (!EC.b.length) return ecgQ; const c = { ride: EC.ride, conn: EC.conn, b: EC.b, s: Int16Array.from(EC.s) }; EC.b = []; EC.s = []; return ecgQ = ecgQ.then(() => ecgTx('readwrite', o => o.add(c))).catch(() => { (EC.mem = EC.mem || []).push(c); }); }
+function onEcg(v) { if (!EC.on || v.byteLength < 13 || v.getUint8(0) !== 0 || v.getUint8(9) !== 0) return; const now = Date.now(), ns = v.getBigUint64(1, true); if (EC.t0 == null) { EC.t0 = ns; EC.conn = now; }
+  const ms = Number(ns - EC.t0) / 1e6, n = Math.floor((v.byteLength - 10) / 3), miss = EC.last == null ? 0 : ms - EC.last - n * 1000 / ECG_HZ; if (miss > 100) { EC.gaps++; if (EC.gaps <= 40) logEv('ecg gap ' + (miss / 1000).toFixed(1) + ' s'); } EC.last = ms; EC.at = now;
+  for (let i = 0, o = 10; i < n; i++, o += 3) EC.s.push(Math.max(-32768, Math.min(32767, v.getUint16(o, true) | (v.getInt8(o + 2) << 16)))); EC.b.push([now, ms, n]); EC.n += n; if (EC.b.length >= 18) ecgFlush(); }
+const ecgEv = e => { try { onEcg(e.target.value); } catch (x) {} };
+async function ecgOn() { const g = live.hG; EC.busy = true; EC.next = Date.now() + 15000; EC.tries++; if (EC.ride !== ride.start) Object.assign(EC, { ride: ride.start, n: 0, gaps: 0, drops: 0, tries: 1, why: '' });
+  try { const sv = await g.getPrimaryService(PMD(0)), ct = await sv.getCharacteristic(PMD(1)), da = await sv.getCharacteristic(PMD(2));
+    ct.addEventListener('characteristicvaluechanged', e => { const q = e.target.value; if (q.byteLength > 3 && q.getUint8(0) === 0xf0 && q.getUint8(1) === 2 && q.getUint8(3)) logEv('ecg start answer ' + q.getUint8(3)); });
+    await ct.startNotifications(); da.removeEventListener('characteristicvaluechanged', ecgEv); da.addEventListener('characteristicvaluechanged', ecgEv); await da.startNotifications();
+    EC.t0 = EC.last = null; EC.at = EC.onAt = Date.now(); EC.ct = ct; EC.da = da; EC.on = true; const cmd = Uint8Array.of(2, 0, 0, 1, ECG_HZ, 0, 1, 1, 14, 0); await (ct.writeValueWithResponse ? ct.writeValueWithResponse(cmd) : ct.writeValue(cmd)); logEv('ecg on');
+  } catch (e) { EC.on = false; if (EC.tries >= 3 || e.name === 'NotFoundError' || e.name === 'SecurityError') ecgDead(e.name === 'NotFoundError' ? 'strap has no ECG' : e.name === 'SecurityError' ? 'connect the strap again' : 'did not start'); }
+  EC.busy = false; }
+async function ecgOff() { const was = EC.on; EC.on = false; const q = ecgFlush(); if (was && live.hG && EC.ct) { try { const c = Uint8Array.of(3, 0); await (EC.ct.writeValueWithResponse ? EC.ct.writeValueWithResponse(c) : EC.ct.writeValue(c)); await EC.da.stopNotifications(); } catch (e) {} } return q; }
+setInterval(() => { const n = Date.now(), w = ecgWant();
+  if (EC.on && !EC.busy) { if (!w || EC.ride !== ride.start) ecgOff(); else if (n - live.hrAt > 5000 && n - EC.onAt > 8000) { ecgDead('heart rate went quiet'); ecgOff(); } else if (n - EC.at > 12000) { logEv('ecg quiet'); EC.next = n + 5000; if (EC.tries >= 3) ecgDead('no data'); ecgOff(); } }
+  else if (w && !EC.busy && live.hG && !live.hDrop && n - live.hGat > 5000 && n - live.hrAt < 2500 && n > EC.next) ecgOn(); ecgShow(); }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) ecgFlush(); });
+function ecgShow() { const e = $('ecgS'); if (!e || !$('dSet').open) return; const now = ride && EC.ride === ride.start; e.textContent = !S.ecg ? '' : EC.on ? 'Recording: ' + Math.floor(EC.n / ECG_HZ / 60) + ' min ' + Math.floor(EC.n / ECG_HZ % 60) + ' s, ' + EC.gaps + (EC.gaps === 1 ? ' gap.' : ' gaps.') : now && EC.dead === ride.start ? 'Off for this ride: ' + EC.why + '.' : 'Starts by itself on your next bike ride with the Polar H10.'; }
+/* the file: blocks are [ms of the first sample from fitStart, samples, ms missing before it (-1 = a new connection), connection, ms it arrived]; samples are 16-bit little-endian microvolts in base64.
+   Strap clock to this device's clock: the quickest arrival within 5 min either side, since a packet can be late but never early */
+function ecgFile(r, L) { const fit0 = Math.floor(r.start / 1000) * 1000, dt = 1000 / ECG_HZ, B = [], cs = []; let n = 0; L.sort((a, b) => a.b[0][0] - b.b[0][0]); for (const c of L) { let k = cs.indexOf(c.conn); if (k < 0) k = cs.push(c.conn) - 1; for (const q of c.b) B.push({ a: q[0], ms: q[1], n: q[2], c: k }); n += c.s.length; }
+  const out = []; for (let i = 0; i < B.length; i++) { const q = B[i]; if (i % 60 === 0 || B[i - 1].c !== q.c) {   /* worked out every 60 blocks (34 s) */ let m = Infinity; for (let j = Math.max(0, i - 540); j < Math.min(B.length, i + 600); j++) if (B[j].c === q.c) m = Math.min(m, B[j].a - B[j].ms); q.o = m; } else q.o = B[i - 1].o; const v = B[i - 1], miss = !v || v.c !== q.c ? -1 : Math.round(q.ms - v.ms - q.n * dt); out.push([Math.round(q.ms + q.o - (q.n - 1) * dt - fit0), q.n, miss > 100 || miss === -1 ? miss : 0, q.c, q.a - fit0]); }
+  const all = new Int16Array(n); let o = 0; for (const c of L) { all.set(c.s, o); o += c.s.length; } const u = new Uint8Array(all.buffer); let s = ''; for (let i = 0; i < u.length; i += 32766) s += btoa(String.fromCharCode.apply(null, u.subarray(i, i + 32766)));
+  return JSON.stringify({ format: 'drift-live-ecg', v: 1, app: 'Drift Lab Live', device: devs.hr || '', rideStart: r.start, fitStart: fit0, unit: 'uV', hz: ECG_HZ, n, blockFields: ['t', 'n', 'missingBefore', 'conn', 'arrived'], blocks: out, samples: s }); }
+/* after the ride's own file. The last 5 rides' traces stay in the browser in case the file is lost */
+async function ecgSave(r, name) { try { if (EC.saved[r.start]) return; if (EC.ride === r.start) await ecgOff(); await ecgQ; let L = []; try { L = await ecgTx('readonly', o => o.index('ride').getAll(r.start)); } catch (e) {} L = L.concat((EC.mem || []).filter(c => c.ride === r.start)); if (!L.length) return; EC.saved[r.start] = 1;
+    lastFiles.ecg = new File([ecgFile(r, L)], name + ' ECG.json', { type: 'application/json' }); setTimeout(() => { download(lastFiles.ecg); showSaved(); }, 1200);
+    try { const K = await ecgTx('readonly', o => o.index('ride').getAllKeys()), all = await ecgTx('readonly', o => o.index('ride').getAll()), R = [...new Set(all.map(c => c.ride))].sort((a, b) => a - b).slice(0, -5); if (R.length) await ecgTx('readwrite', o => { all.forEach((c, i) => { if (R.includes(c.ride)) o.delete(K[i]); }); }); } catch (e) {}
+  } catch (e) { msg('Your ride is saved, but the ECG file could not be made: ' + e.message); } }
 function onHr(v) {   // Heart Rate Measurement: flags, HR (8 or 16 bit), optional energy, then RR intervals in 1/1024 s
   const f = v.getUint8(0); let o = 1; live.hr = f & 1 ? v.getUint16(o, true) : v.getUint8(o); o += f & 1 ? 2 : 1; if (f & 8) o += 2; live.hrAt = Date.now(); live.hb.push([live.hrAt, live.hr]); if (live.hb.length > 40) live.hb.shift(); if (rec()) ride.raw.hr.push([Date.now() - ride.start, live.hr]);
   if (f & 16) for (; o + 1 < v.byteLength; o += 2) { const rr = v.getUint16(o, true) / 1024 * 1000; live.rr.push([Date.now(), rr]); if (morn && morn.on) morn.rr.push([Date.now(), rr]); if (ride && timer && !demo) ride.rr.push([Date.now() - ride.start, Math.round(rr * 10) / 10]); }
@@ -2075,7 +2125,7 @@ document.body.classList.toggle('mute', !!S.mute);
 if (S.mute) S.sndH = false; if (S.quiet) S.quietH = false; document.body.classList.toggle('shalf', !!S.sndH); document.body.classList.toggle('qhalf', !!S.quietH);   /* 0.54: each button goes on, half, off */
 $('sndB').onclick = () => { if (S.mute) { S.mute = false; S.sndH = false; } else if (S.sndH) { S.mute = true; S.sndH = false; } else S.sndH = true; document.body.classList.toggle('mute', !!S.mute); document.body.classList.toggle('shalf', !!S.sndH); msg(S.mute ? 'Sound off.' : S.sndH ? 'Half sound: yellow, red, LT2, fuel and drop-outs still speak; green is a beep; push lines half as often; no streak lines.' : 'Sound on.'); keepS(); if (S.mute) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} } else { audioOn(); beep(880, 1); } };   /* 0.46: one tap in the alpha 1 card mutes or unmutes every beep and voice */
 $('qDot').onclick = $('qDot2').onclick = () => { if (S.quiet) { S.quiet = false; S.quietH = false; } else if (S.quietH) { S.quiet = true; S.quietH = false; } else S.quietH = true; document.body.classList.toggle('quiet', !!S.quiet); document.body.classList.toggle('qhalf', !!S.quietH); msg(S.quiet ? 'Words off.' : S.quietH ? 'Half words: shown only in yellow and red; no green banners; CLI words hidden.' : 'Words on.'); keepS(); if (ride) render(); else fitChart(); };
-$('sPv').value = S.pv || 's'; $('sAuto').value = S.auto === false ? '0' : '1'; $('sAuto').onchange = () => { S.auto = $('sAuto').value === '1'; keepS(); };
+$('sPv').value = S.pv || 's'; $('sEcg').value = S.ecg ? '1' : '0'; $('sEcg').onchange = () => { S.ecg = $('sEcg').value === '1'; keepS(); ecgShow(); }; $('sAuto').value = S.auto === false ? '0' : '1'; $('sAuto').onchange = () => { S.auto = $('sAuto').value === '1'; keepS(); };
 $('sPv').onchange = () => { S.pv = $('sPv').value; keepS(); };
 $('sZip').value = S.zip || ''; $('sZip').onchange = () => { const z = $('sZip').value.trim(); if (z && !/^\d{5}$/.test(z)) { msg('A ZIP code is 5 digits.'); $('sZip').value = S.zip || ''; return; }
   S.zip = z; delete S.zipLL; keepS(); Object.assign(OUT, { t: null, h: null, aqi: null, err: '' }); if (z) outGet(true).then(() => msg(S.zipLL ? 'Outside weather for ' + S.zipLL.n + '.' : 'No place found for ZIP ' + z + '.')); else { try { envDraw(ride); } catch (e) {} } };   /* 0.80 (he asked) */
@@ -2110,7 +2160,7 @@ document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { if (b
 /* 0.84 (he asked): before a new ride, today's weight (kg) and two 1–5 ratings, sleep and resting heart rate (1 bad, 5 best); poor ratings lengthen recovery */
 let preNext = null, preFor = false;   /* preFor: asked on the phone, for a ride on the laptop */
 function preOpen(far) { preFor = far === true; if (armed && !preFor) { armed = 0; $('bGo').textContent = 'Start'; } rideSOff(); $('preKg').value = S.kg; for (const k of ['preSl', 'preRh', 'preLg', 'preSt']) { const e = $(k); e.innerHTML = [1, 2, 3, 4, 5].map(v => '<button type="button" data-v="' + v + '">' + v + '</button>').join('');
-    e.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; e.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); preShow(); }; } preShow(); $('dPre').showModal(); }
+    e.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; e.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); preShow(); }; } preShow(); $('dPre').showModal(); preAuto(); }
 /* 0.90 (he asked): once all four are answered, the readiness and the real recovery factor show here until Start */
 const preGet = () => ({ sl: preVal('preSl'), rh: preVal('preRh'), lg: preVal('preLg'), st: preVal('preSt') });
 function preShow() { const p = preGet(), all = p.sl && p.rh && p.lg && p.st, e = $('preR'), was = e.hidden; e.hidden = !all; if (!all) return; const q = preReady(p), x = Math.round((preFactor(p) - 1) * 100);
@@ -2144,8 +2194,8 @@ $('bEnd').onclick = () => {
 };
 function saveRide(r, again) {
   const name = 'Drift Lab Live ' + (r.mode && r.mode !== 'ride' ? r.mode + ' ' : '') + new Date(r.start).toLocaleString('sv').slice(0, 16).replace(':', '-').replace(' ', ' ');
-  lastFiles = { fit: new File([buildFit(r)], name + '.fit', { type: 'application/octet-stream' }), json: new File([JSON.stringify(r)], name + '.json', { type: 'application/json' }) };
-  download(lastFiles.fit); showSaved(); keepCheck(r); if (!again) setTimeout(showSum, 300);
+  lastFiles = { ecg: EC.saved[r.start] && lastFiles ? lastFiles.ecg : null, fit: new File([buildFit(r)], name + '.fit', { type: 'application/octet-stream' }), json: new File([JSON.stringify(r)], name + '.json', { type: 'application/json' }) };
+  download(lastFiles.fit); showSaved(); keepCheck(r); ecgSave(r, name); if (!again) setTimeout(showSum, 300);
 }
 /* 0.97 (he asked, 23 Dec): after a bike ride of about 2 h or more (1:50 on), one yes/no question: a lactate test at the end? The answer goes into the ride log ("lactate test: yes" / "lactate test: no"),
    so into the FIT, where the Lab reads it. No watts are taken out. The file waits for the answer, but saves by itself after 45 s; a later answer then saves the file again. */
@@ -2166,11 +2216,11 @@ let lastFiles = null;
 function download(f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 function showSaved() {
   const m = $('msg'); m.innerHTML = '';
-  const t = document.createElement('span'); t.textContent = 'Saved ' + lastFiles.fit.name + ' to Downloads. '; m.appendChild(t);
+  const t = document.createElement('span'); t.textContent = 'Saved ' + lastFiles.fit.name + ' to Downloads' + (lastFiles.ecg ? ', and the ECG file' : '') + '. '; m.appendChild(t);
   const add = (label, fn) => { const b = document.createElement('button'); b.className = 'mini'; b.textContent = label; b.onclick = fn; m.appendChild(b); };
   if (navigator.canShare && navigator.canShare({ files: [lastFiles.fit] })) add('Share FIT…', () => navigator.share({ files: [lastFiles.fit], title: lastFiles.fit.name }).catch(() => {}));
   add('Save full data (.json)', () => download(lastFiles.json));
-  add('FIT again', () => download(lastFiles.fit));
+  add('FIT again', () => download(lastFiles.fit)); if (lastFiles.ecg) add('ECG again', () => download(lastFiles.ecg));
 }
 /* 0.90 (he asked): the pre-ride answers go into the saved FIT as named fields on the session, so any FIT reader shows them and this app reads them back */
 const PRE_N = [['rd', 'Readiness (0-100%)', '%'], ['pn', 'Recovery penalty (1.00 = none)', 'x'], ['sl', 'Sleep last night (1 bad - 5 best)', 'of 5'], ['rh', 'Resting heart rate (1 high - 5 low)', 'of 5'], ['lg', 'Legs (1 sore - 5 fresh)', 'of 5'], ['st', 'Life stress (1 a lot - 5 none)', 'of 5'], ['kg', 'Weight before the ride', 'kg']];
@@ -2714,9 +2764,26 @@ async function roomAttach(dev, again) { try { const g = await dev.gatt.connect()
     clearInterval(room.iv); let n = 0; const ask = async () => { if (!dev.gatt.connected) return; try { const alt = c1 && Date.now() - room.at > 9000 && n++ % 2; await (alt ? c1 : c2).writeValue(roomCmd(0xaa, alt ? 0x0a : 0x01)); } catch (e) {} roomShow(); };
     room.iv = setInterval(ask, 3000); ask(); logEv('room sensor connected'); if (!again) msg('Environment sensor connected.');
   } catch (e) { if (dev.gatt && dev.gatt.connected === false && room.dev === dev) setTimeout(() => roomAttach(dev, 1), 4000); if (!again) msg('Environment sensor: ' + (e && e.message || e)); roomShow(); } }
+async function roomUse(dev, quiet) { room.dev = dev; roomShow(); devInfo(null, 'r', dev); if (!dev._dk) { dev._dk = 'r'; dev.addEventListener('gattserverdisconnected', () => { clearInterval(room.iv); roomShow(); if (room.dev === dev) setTimeout(() => roomAttach(dev, 1), 2000); }); } await roomAttach(dev, quiet); }
+/* 1.00 (he asked, 23 Dec): the strap, the trainer and the room sensor on the "Before you ride" screen: they connect by themselves there and show it.
+   Chrome lets a page find its earlier devices (getDevices) only with chrome://flags/#enable-web-bluetooth-new-permissions-backend on; without it each one is a tap, once per opening of the page. */
+const BK = 'driftLiveDevices', btIds = () => { try { return JSON.parse(localStorage.getItem(BK) || '{}'); } catch (e) { return {}; } }, AU = {};
+function btMine(k, dev) { const o = btIds(); if (dev.id && o[k] !== dev.id) { o[k] = dev.id; try { localStorage.setItem(BK, JSON.stringify(o)); } catch (e) {} } }
+const btOn = k => k === 'r' ? !!(room.t != null && Date.now() - room.at < 60000) : /\bon\b/.test($(k === 'p' ? 'lP' : 'lH').className), btHas = k => btOn(k) || (k === 'r' ? !!room.dev : /\bwait\b/.test($(k === 'p' ? 'lP' : 'lH').className));
+const btSeen = (dev, ms) => new Promise(ok => { if (!dev.watchAdvertisements) return ok(false); const c = new AbortController(); let done = 0; const end = v => { if (done) return; done = 1; clearTimeout(q); dev.removeEventListener('advertisementreceived', got); try { c.abort(); } catch (e) {} ok(v); }, got = () => end(true), q = setTimeout(() => end(false), ms); dev.addEventListener('advertisementreceived', got); dev.watchAdvertisements({ signal: c.signal }).catch(() => end(false)); });
+let auTo = 0;   /* it goes on looking for a minute after the screen closes, or after Resume */
+async function btAuto(k, dev) { if (AU[k]) return; AU[k] = 1; preBt();
+  while (($('dPre').open || Date.now() < auTo) && !btHas(k)) { await btSeen(dev, 8000); if (btHas(k)) break; try { if (k === 'r') { await dev.gatt.connect(); await roomUse(dev, 1); } else { btKeep(dev, k); await attach(dev, k, -1); } break; } catch (e) { await new Promise(q => setTimeout(q, 2000)); } }
+  AU[k] = 0; preBt(); }
+const preKinds = () => preFor || !BT ? [] : foot() ? ['h'] : ['h', 'p', 'r'];
+async function preAuto() { const K = preKinds(); $('preB').hidden = !K.length; $('preBm').textContent = ''; preBt(); btFind(K); }
+async function btFind(K) { if (!K.length || !BT || !BT.getDevices) return; let L = []; try { L = await BT.getDevices(); } catch (e) {} const o = btIds(); for (const k of K) { const d = L.find(x => x.id === o[k]); if (d && !btHas(k)) btAuto(k, d); } }
+function preBt() { if (!$('dPre').open) return; const K = preKinds(); for (const k of ['h', 'p', 'r']) { const b = $('preB' + k); b.hidden = !K.includes(k); const on = btOn(k), w = !on && (AU[k] || btHas(k)), bat = k === 'h' ? devs.hrBattery : k === 'p' ? devs.powerBattery : room.bat, tx = on ? 'Connected' + (bat != null ? ' · ' + bat + '%' : '') : w ? 'Connecting…' : 'Tap to connect', c = 'led' + (on ? ' on' : w ? ' wait' : ''); if (b.children[0].className !== c) b.children[0].className = c; if (b.children[2].textContent !== tx) b.children[2].textContent = tx; } }
+setInterval(preBt, 500); $('dPre').addEventListener('close', () => { auTo = Date.now() + 60000; });
+$('bGo').addEventListener('click', () => { if (ride && !ride.done && !ride.review && ride.t > 0 && !demo && !VID && !WATCH) { auTo = Date.now() + 60000; btFind(foot() ? ['h'] : ['h', 'p', 'r']); } });
+for (const k of ['h', 'p', 'r']) $('preB' + k).onclick = async () => { if (btOn(k)) return; $('preBm').textContent = ''; $('msg').textContent = ''; await (k === 'r' ? $('bR').onclick() : connect(k)); preBt(); if (!btHas(k)) $('preBm').textContent = $('msg').textContent; };
 $('bR').onclick = async () => { if (!navigator.bluetooth) { msg('This browser has no Bluetooth. Use Chrome.'); return; }
-  try { const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'GVH5' }, { namePrefix: 'Govee' }], optionalServices: [GV.svc] }); room.dev = dev; roomShow(); devInfo(null, 'r', dev);
-    dev.addEventListener('gattserverdisconnected', () => { clearInterval(room.iv); roomShow(); if (room.dev === dev) setTimeout(() => roomAttach(dev, 1), 2000); }); await roomAttach(dev, 0);
+  try { const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'GVH5' }, { namePrefix: 'Govee' }], optionalServices: [GV.svc] }); btMine('r', dev); await roomUse(dev, 0);
   } catch (e) { if (e && e.name !== 'NotFoundError') msg('Environment sensor: ' + (e.message || e)); } };
 $('bBt').onclick = () => $('dBt').showModal();
 setInterval(() => { for (const k of ['P', 'H', 'R']) { const c = $('l' + k).className; if ($('l' + k + '2').className !== c) $('l' + k + '2').className = c; } }, 700);
@@ -2724,7 +2791,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261223111706'; let updAt = 0;
+const BUILD = '20261223135515'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
@@ -2791,7 +2858,7 @@ window.addEventListener('online', () => { if (RM.code) rmOpen(); });
 /* linked in 0.89, before the two sides had a role: the wide screen is the laptop */
 setTimeout(() => { try { RM.code = rmClean(localStorage.getItem('driftLiveLink')); RM.role = localStorage.getItem('driftLiveLinkRole') || (innerWidth >= 900 ? 'host' : 'phone'); } catch (e) {} rmUi(); if (RM.code) { rmOpen(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } }, 300);
 setTimeout(updCheck, 1500); document.addEventListener('visibilitychange', () => { if (!document.hidden) updCheck(); });
-window.__driftTest = { BUILD, RM, rmOpen, rmSet, rmGot, live, on: () => [!!armed, !!timer], rideSOn, rideSOff, keepS, S: () => S, sweatGH, sweatOf, envDraw, vidMake, roomParse, roomCmd, room,  durab: (t) => durab(ride, t), checkA: () => checkA(ride), mornLight, rmssd, showSum, onHr, onCps, onPos, buildFit, openFit, analyse, pushCheck, cue, streak, streakTick, nameShow, zone: z => { zone = z; }, ride: () => ride, setRide: r => { ride = r; } };   /* lets a test feed fake sensor packets */
+window.__driftTest = { EC, ecgFile, BUILD, RM, rmOpen, rmSet, rmGot, live, on: () => [!!armed, !!timer], rideSOn, rideSOff, keepS, S: () => S, sweatGH, sweatOf, envDraw, vidMake, roomParse, roomCmd, room,  durab: (t) => durab(ride, t), checkA: () => checkA(ride), mornLight, rmssd, showSum, onHr, onCps, onPos, buildFit, openFit, analyse, pushCheck, cue, streak, streakTick, nameShow, zone: z => { zone = z; }, ride: () => ride, setRide: r => { ride = r; } };   /* lets a test feed fake sensor packets */
 // ---- 0.78 (he asked): Devices card, watch live (link, privacy, viewers, chat, replay). Firebase Realtime Database over plain REST with anonymous sign-in: no library.
 const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* Devices: each sensor's exact model from its own Device Information (manufacturer + model number); heart rate first, trainer, room sensor last */
