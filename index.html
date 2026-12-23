@@ -542,6 +542,12 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
     <div class="grid" style="margin-top:12px"><button type="button" class="qsb" id="preSkip">Skip</button><button type="submit" class="qsb go">Start ride</button></div>
   </form>
 </dialog>
+<dialog class="sheet" id="dLac" aria-labelledby="dLacH">
+  <header><h2 id="dLacH">Lactate test at the end?</h2><button class="x" data-close aria-label="Close without answering">✕</button></header>
+  <p>Did you do a lactate test at the end of this ride?</p>
+  <div class="grid"><button type="button" class="qsb" id="lacNo">No</button><button type="button" class="qsb go" id="lacYes">Yes</button></div>
+  <p class="small" style="margin-top:12px">All your watts stay in the numbers either way. With Yes, a small change in the last few minutes is read as the test, not as fading. Your ride file saves when you answer, or by itself after 45 seconds.</p>
+</dialog>
 <dialog class="sheet" id="dQs" aria-labelledby="dQsH">
   <header><h2 id="dQsH">Welcome to Drift Lab Live</h2><button class="x" data-close aria-label="Close">✕</button></header>
   <div id="qsAsk">
@@ -663,6 +669,7 @@ body.watch .ctl,body.watch .foot,body.watch #sndB,body.watch .qdots{display:none
   </ul>
   <h3>Change log</h3>
   <ol class="log" reversed>
+    <li><b>0.97</b> After a bike ride of about 2 hours or more, one question: did you do a lactate test at the end? Your watts all stay in the numbers. The answer is saved in the ride file for the Lab.</li>
     <li><b>0.96</b> Bigger small text on the cards and the chart. Over LT1, the phone says when alpha 1 is coming back up, with no guess at the minutes.</li>
     <li><b>0.95</b> The breathing line no longer mistakes your pedalling for breathing. When alpha 1 drops out, load and recovery keep the last good weight, like the zones do. The phone no longer guesses the minutes to LT1; it says when alpha 1 is drifting down.</li>
     <li><b>0.94</b> LT2 is now LT1 ÷ 0.835 (it was 0.85), the same as the Drift Lab. LT2 and FatMax read about 2% higher. Hold any card and the formula at the top now also shows the sum with your own numbers in it.</li>
@@ -789,7 +796,7 @@ function pwIn() { const n = Date.now(); live.pb.push([n, live.pw, live.cad]); if
 let ride = null, timer = null, wake = null, demo = null;
 const newRide = () => (zone = null, pushAt = -1e9, serAt = -1e9, pushGap = 600, gAt = null, gMil = 0, ridePv = Math.random() < 0.5 ? 's' : 'c', setTimeout(() => nameShow(), 0), { v: 3, start: Date.now(), t: 0, segs: [], p: [], h: [], c: [], rr: [], alpha: [], lac: [], art: [], br: [], brRaw: [],
   mode: S.mode, sp: [], gr: [], d: [], al: [], ll: [],
-  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.96', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
+  raw: { p: [], hr: [], cr: [], gps: [] }, log: [], meta: { app: 'Drift Lab Live 0.97', settings: Object.assign({}, S), devices: Object.assign({}, devs), ua: navigator.userAgent } });
 const devs = {};
 const logEv = s => { if (ride && !demo) (ride.log = ride.log || []).push([Date.now() - ride.start, s]); };
 const rec = () => ride && timer && !demo && ride.raw;
@@ -2128,10 +2135,27 @@ $('bEnd').onclick = () => {
   if (demo) { msg('Demo stopped.'); if (ride.t >= 600) setTimeout(showSum, 300); return; }
   ride.done = true; save(); try { localStorage.setItem('driftLiveLast', JSON.stringify(ride)); } catch (e) {} if (ride.t >= 300 && !ride.review) recKeep(ride, ride.t);
   rmState(true, null, true); $('bGo').textContent = 'Start';   /* 0.89 (PC8): it said Resume after Finish, but a tap starts a new ride */
-  lockMode(); const name = 'Drift Lab Live ' + (ride.mode && ride.mode !== 'ride' ? ride.mode + ' ' : '') + new Date(ride.start).toLocaleString('sv').slice(0, 16).replace(':', '-').replace(' ', ' ');
-  lastFiles = { fit: new File([buildFit(ride)], name + '.fit', { type: 'application/octet-stream' }), json: new File([JSON.stringify(ride)], name + '.json', { type: 'application/json' }) };
-  download(lastFiles.fit); showSaved(); keepCheck(ride); setTimeout(showSum, 300);
+  lockMode(); lacAsk(ride, saveRide);
 };
+function saveRide(r, again) {
+  const name = 'Drift Lab Live ' + (r.mode && r.mode !== 'ride' ? r.mode + ' ' : '') + new Date(r.start).toLocaleString('sv').slice(0, 16).replace(':', '-').replace(' ', ' ');
+  lastFiles = { fit: new File([buildFit(r)], name + '.fit', { type: 'application/octet-stream' }), json: new File([JSON.stringify(r)], name + '.json', { type: 'application/json' }) };
+  download(lastFiles.fit); showSaved(); keepCheck(r); if (!again) setTimeout(showSum, 300);
+}
+/* 0.97 (he asked, 23 Dec): after a bike ride of about 2 h or more (1:50 on), one yes/no question: a lactate test at the end? The answer goes into the ride log ("lactate test: yes" / "lactate test: no"),
+   so into the FIT, where the Lab reads it. No watts are taken out. The file waits for the answer, but saves by itself after 45 s; a later answer then saves the file again. */
+const LAC_T = 6600, lacAns = r => { const e = ((r && r.log) || []).filter(q => q && /^lactate test: (yes|no)$/.test(q[1])).pop(); return e ? e[1].slice(14) : null; };
+function lacAsk(r, save) {
+  if (demo || r.review || (r.mode && r.mode !== 'ride') || r.t < LAC_T || lacAns(r)) return save(r);
+  const d = $('dLac'); let saved = 0; const keep = a => { clearTimeout(tm); if (a) { (r.log = r.log || []).push([Math.max(0, ((r.stops || []).slice(-1)[0] || Date.now()) - r.start), 'lactate test: ' + a]); try { if (ride === r) localStorage.setItem('driftLiveLast', JSON.stringify(r)); } catch (e) {} } if (!saved || a) save(r); saved = 1; };
+  const tm = setTimeout(() => { save(r, true); saved = 1; }, 45000);
+  let ans = null; $('lacYes').onclick = () => { ans = 'yes'; d.close(); }; $('lacNo').onclick = () => { ans = 'no'; d.close(); };
+  d.onclose = () => { d.onclose = null; const s = saved; keep(ans); if (s && !ans) setTimeout(showSum, 300); }; d.showModal();
+}
+/* the summary's line: with a test, a change in the last 5 minutes is the test, not fading */
+function lacLine(r, T) { const a = lacAns(r); if (a !== 'yes') return ''; const av = (x, y) => { const L = (r.p || []).slice(Math.max(0, x), y).filter(v => v != null); return L.length ? L.reduce((s, v) => s + v, 0) / L.length : null; }, e = av(T - 300, T), b = av(T - 1500, T - 300), d = e != null && b != null ? Math.round(e - b) : 0;
+  return '<p class="small" id="sumLac"><b>Lactate test at the end.</b> ' + (Math.abs(d) >= 3 ? 'Your last 5 minutes were ' + Math.abs(d) + ' W ' + (d < 0 ? 'lower' : 'higher') + (Math.abs(d) <= 25 ? ': that was the test, not ' + (d < 0 ? 'fading' : 'a push') + '.' : '.') + ' ' : '') + 'All your watts are still counted.</p>'; }
+
 // ---- saving: a standard .fit (any app: Garmin Connect, Strava, intervals.icu, the Lab) and the full data as .json
 let lastFiles = null;
 function download(f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
@@ -2430,7 +2454,7 @@ function showSum() {
   const box = (l, v, s) => '<div><small>' + l + '</small><b>' + v + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>';
   const prev = checkList().filter(x => x.start !== r.start && (x.mode || 'ride') === (r.mode || 'ride')).slice(-5);
   let h = '<p class="small" style="margin-top:0">' + when + ' · ' + mm(T) + (demo ? ' · demo' : '') + '</p>';
-  h += '<div class="sumv ' + cls + '"><b>' + head + '</b><span>' + next + '</span></div>';
+  h += '<div class="sumv ' + cls + '"><b>' + head + '</b><span>' + next + '</span></div>' + lacLine(r, T);
   h += '<h3>Zones</h3><div class="zbar"><i style="width:' + pc('g') + '%;background:var(--g)"></i><i style="width:' + pc('y') + '%;background:var(--y)"></i><i style="width:' + pc('r') + '%;background:var(--r)"></i></div>';
   h += '<p class="small" style="margin:0 0 6px">Green ' + mm(zc.g) + ' · Orange ' + mm(zc.y) + ' · Red ' + mm(zc.r) + '</p>';
   h += '<div class="sg2">' + box(foot0 ? 'Pace' : 'Power', $('pa').textContent + (foot0 ? ' /mi' : ' W'), foot0 ? 'moving average' : 'average') + (foot0 ? box('Distance', $('p30').textContent, $('cadd').textContent) : '') + box('Heart rate', H.length ? Math.round(mean(H)) : '–', 'average · peak ' + (H.length ? Math.max(...H) : '–'))
@@ -2695,7 +2719,7 @@ $('room').onclick = () => { const f = S.tF == null ? /^en-US/i.test(navigator.la
 
 // ---- 0.71 (he asked): update check. Chrome may keep a saved copy of the page for a while, so on opening (and when the page comes back into view)
 // the app fetches itself fresh and, if that copy is a newer build, reloads onto it. Never during a ride; an unfinished ride waits.
-const BUILD = '20261222183400'; let updAt = 0;
+const BUILD = '20261223102948'; let updAt = 0;
 function updCheck() { if (VID || !/^https?:/.test(location.protocol) || Date.now() - updAt < 300000) return; updAt = Date.now();
   fetch(location.pathname + '?u=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(s => { const m = /const BUILD = '(\d{14})'/.exec(s); if (!m || !(m[1] > BUILD)) return;
     const u = new URL(location.href); if (u.searchParams.get('b') === m[1]) return;   /* already tried this build: do not loop */
